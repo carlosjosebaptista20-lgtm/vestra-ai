@@ -1,6 +1,7 @@
 /* Vestra AI — canales (líneas de WhatsApp Business).
- * Registrar un número aquí NO lo conecta con Meta. La conexión real (Embedded Signup,
- * phone_number_id, token de sistema) se hará en el backend. Por eso el estado inicial es "pending".
+ * Registrar un número aquí NO lo conecta con Meta: queda "pending". La conexión real la hace el servidor
+ * (función agent-chat, acción wa_connect) tras comprobar el token con Meta; la base de datos impide
+ * que el navegador marque una línea como conectada o cambie su phone_number_id.
  */
 (function (V) {
   const S = V.services;
@@ -43,11 +44,22 @@
       return repo.update(id, { label: label.trim() });
     },
 
+    /** Conecta la línea con Meta. Los datos van al servidor, que los comprueba con Meta y guarda el token
+     *  donde el navegador no puede leerlo. Aquí no se marca nada como conectado. */
+    async connect(id, { phone_number_id, waba_id, access_token, pin }) {
+      const clean = (v) => String(v || '').replace(/\D/g, '');
+      if (clean(phone_number_id).length < 8) throw new V.ServiceError('Pega el identificador del número de teléfono (Phone number ID).');
+      if (clean(waba_id).length < 8) throw new V.ServiceError('Pega el identificador de la cuenta de WhatsApp Business (WhatsApp Business Account ID).');
+      if (String(access_token || '').trim().length < 50) throw new V.ServiceError('Pega el token de acceso completo.');
+      if (pin && clean(pin).length !== 6) throw new V.ServiceError('El PIN tiene 6 dígitos.');
+      return S._db().invoke('agent-chat', { action: 'wa_connect', channel_id: id, phone_number_id: clean(phone_number_id), waba_id: clean(waba_id), access_token: String(access_token).trim(), pin: clean(pin) || undefined });
+    },
+
     async setPaused(id, paused) {
       const c = await repo.get(id);
       if (!c) throw new V.ServiceError('Línea no encontrada.');
-      // Al reactivar vuelve a "pendiente" hasta que el backend confirme la conexión real
-      const r = await repo.update(id, { status: paused ? 'paused' : 'pending' });
+      // Al reactivar: vuelve a "conectada" si el servidor ya la verificó con Meta; si no, queda pendiente
+      const r = await repo.update(id, { status: paused ? 'paused' : (c.phone_number_id ? 'connected' : 'pending') });
       S._audit(paused ? 'channel.pause' : 'channel.resume', c.number, c.organization_id);
       return r;
     },

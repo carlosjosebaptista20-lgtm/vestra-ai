@@ -35,9 +35,17 @@
       if (text.length > 4096) throw new V.ServiceError('El mensaje supera el máximo de 4096 caracteres de WhatsApp.');
       const c = await repo.get(id);
       if (!c) throw new V.ServiceError('Conversación no encontrada.');
-      const wa = V.integrations.status('whatsapp');
-      const m = { id: V.utils.uid('msg'), from: 'operator', author: S._actor(), text, at: new Date().toISOString(), delivery: wa === 'connected' ? 'sent' : 'queued' };
-      return repo.update(id, { messages: [...c.messages, m], status: 'human', updated_at: m.at, unread: false });
+      // Se guarda "En cola"; solo el servidor lo marca como enviado cuando Meta lo acepta
+      const m = { id: V.utils.uid('msg'), from: 'operator', author: S._actor(), text, at: new Date().toISOString(), delivery: 'queued' };
+      const r = await repo.update(id, { messages: [...c.messages, m], status: 'human', updated_at: m.at, unread: false });
+      const ch = c.channel_id ? S._db().get('channels', c.channel_id) : null;
+      if (ch && ch.status === 'connected') {
+        const db = S._db();
+        if (db.flush) await db.flush(); // el mensaje tiene que estar guardado antes de enviarlo
+        const res = await db.invoke('agent-chat', { action: 'wa_send', conversation_id: id });
+        if (res && res.failed) throw new V.ServiceError(`Guardado, pero WhatsApp no lo envió: ${res.error || 'error de Meta'}`);
+      }
+      return r;
     },
 
     async setStatus(id, status) {

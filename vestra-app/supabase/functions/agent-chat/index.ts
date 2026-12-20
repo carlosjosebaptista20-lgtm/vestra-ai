@@ -1,5 +1,10 @@
-// Vestra AI — Edge Function "agent-chat": chat de PRUEBA de un agente desde su ficha.
-// - Exige un usuario autenticado (JWT de Supabase Auth).
+// Vestra AI — Edge Function "agent-chat": el cerebro de los agentes.
+// 1) Chat de PRUEBA desde la ficha del agente (usuario autenticado).
+// 2) Webhook de WhatsApp (Meta Cloud API): recibe mensajes y responde con el agente de la línea.
+//    Requiere "Verify JWT" DESACTIVADO en esta función (Meta no envía sesión); cada petición se valida aquí:
+//    las del panel con la sesión del usuario, las de Meta con la firma X-Hub-Signature-256 (META_APP_SECRET).
+// 3) Acciones del panel: conectar una línea (wa_connect) y enviar mensajes del operador (wa_send).
+// - El chat de prueba exige un usuario autenticado (JWT de Supabase Auth).
 // - Lee y escribe CON LOS PERMISOS DEL USUARIO (RLS): solo datos de su organización.
 // - Claves solo en secretos del servidor (OPENAI_API_KEY). Nunca llegan al navegador.
 // - Si el agente tiene las herramientas activas, consulta disponibilidad, crea/busca/cancela citas
@@ -327,7 +332,29 @@ function sanitizeDraft(d: any) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+
+  // ---- Webhook de Meta (WhatsApp). Meta no envía sesión: se verifica con el token de verificación y la firma.
+  if (req.method === 'GET') {
+    const u = new URL(req.url);
+    if (u.searchParams.get('hub.mode') === 'subscribe') {
+      const vt = secret('WHATSAPP_VERIFY_TOKEN');
+      if (vt && u.searchParams.get('hub.verify_token') === vt) return new Response(u.searchParams.get('hub.challenge') || '', { status: 200 });
+      return new Response('forbidden', { status: 403 });
+    }
+    return json({ error: 'Método no permitido.' }, 405);
+  }
   if (req.method !== 'POST') return json({ error: 'Método no permitido.' }, 405);
+  const sigHeader = req.headers.get('x-hub-signature-256');
+  if (sigHeader) {
+    const raw = new Uint8Array(await req.arrayBuffer());
+    if (!(await validSignature(raw, sigHeader))) return new Response('invalid signature', { status: 401 });
+    let body: any; try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { return new Response('bad request', { status: 400 }); }
+    // Se responde a Meta enseguida y se procesa en segundo plano (si no, Meta reintenta)
+    const work = handleWhatsApp(body).catch((e) => console.error('wa_error', e));
+    const rt = (globalThis as any).EdgeRuntime;
+    if (rt?.waitUntil) rt.waitUntil(work); else await work;
+    return new Response('ok', { status: 200 });
+  }
 
   const key = secret('OPENAI_API_KEY');
   if (!key) return json({ error: 'Falta la clave de OpenAI en el servidor (secreto OPENAI_API_KEY).', code: 'no_ai_key' }, 503);
@@ -338,9 +365,13 @@ Deno.serve(async (req) => {
   const { data: userData, error: userErr } = await sb.auth.getUser(authHeader.replace(/^Bearer\s+/i, ''));
   if (userErr || !userData?.user) return json({ error: 'Inicia sesión para probar el agente.' }, 401);
 
-  let payload: { action?: string; agent_id?: string; organization_id?: string; draft?: Record<string, unknown>; messages?: Msg[]; audio?: string; mime?: string };
+  let payload: { action?: string; agent_id?: string; organization_id?: string; draft?: Record<string, unknown>; messages?: Msg[]; audio?: string; mime?: string; [k: string]: unknown };
   try { payload = await req.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
   const UUID = /^[0-9a-f-]{36}$/i;
+
+  // ---- Acciones de WhatsApp desde el panel (con la sesión del usuario)
+  if (payload.action === 'wa_connect') return waConnect(sb, payload);
+  if (payload.action === 'wa_send') return waSend(sb, payload);
   const agentId = String(payload.agent_id || '');
   const draftOrgId = String(payload.organization_id || '');
   // Se puede probar un agente guardado (agent_id) o uno sin guardar (organization_id + draft)
@@ -378,6 +409,16 @@ Deno.serve(async (req) => {
   }
 
   const history = Array.isArray(payload.messages) ? payload.messages : [];
+  const turns = buildTurns(history);
+  if (!turns.length || turns[turns.length - 1].role !== 'user') return json({ error: 'Escribe un mensaje.' }, 400);
+
+  const r = await runAgent({ key, sb, agent, org, turns, source: 'test', agentId: UUID.test(agentId) ? agentId : null });
+  if (!r.ok) return json({ error: r.error, code: 'ai_error', actions: r.actions }, 502);
+  return json({ reply: r.reply, model: r.model, latency_ms: r.latency_ms, usage: r.usage, actions: r.actions, tools: r.tools });
+});
+
+/* Historial del chat → mensajes para el modelo (texto acotado; solo las imágenes más recientes) */
+function buildTurns(history: Msg[]) {
   const validImage = (s: unknown) => typeof s === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length <= MAX_IMAGE_CHARS;
   const cleaned = history
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && (m.content.trim() || (m.role === 'user' && validImage(m.image))))
@@ -392,8 +433,18 @@ Deno.serve(async (req) => {
     }
     return { role: m.role, content: text };
   }).reverse();
-  if (!turns.length || turns[turns.length - 1].role !== 'user') return json({ error: 'Escribe un mensaje.' }, 400);
+  return turns;
+}
 
+type AgentResult =
+  | { ok: true; reply: string; model: string; latency_ms: number; usage: { prompt_tokens: number; completion_tokens: number; total_tokens: number }; actions: { tool: string; ok: boolean; label: string }[]; tools: string[] }
+  | { ok: false; status: number; error: string; actions: { tool: string; ok: boolean; label: string }[] };
+
+/* Ejecuta el agente: instrucciones + herramientas + OpenAI. Lo usan el chat de prueba y WhatsApp.
+   `sb` es el cliente con el que actúan las herramientas: el del usuario (RLS) en la prueba, o el del servidor
+   en WhatsApp. En ambos casos cada consulta va filtrada por organization_id = org.id. */
+async function runAgent(o: { key: string; sb: any; agent: any; org: { id: string; name: string }; turns: any[]; source: 'test' | 'whatsapp'; agentId: string | null; extra?: string }): Promise<AgentResult> {
+  const { key, sb, agent, org, turns } = o;
   // Herramientas: agenda y contactos de Vestra, según lo que el agente tenga activado
   const enabled = { agenda: !!agent.tools?.calendar, clientes: !!agent.tools?.sheets };
   const names = [
@@ -404,11 +455,11 @@ Deno.serve(async (req) => {
   const tools = names.map((n) => ({ type: 'function', function: { name: n, description: TOOL_DEFS[n].description, parameters: TOOL_DEFS[n].parameters } }));
 
   const model = secret('OPENAI_MODEL') || 'gpt-6.1-terra';
-  const messages: any[] = [{ role: 'system', content: buildSystemPrompt(agent, org.name, enabled) }, ...turns];
+  const messages: any[] = [{ role: 'system', content: buildSystemPrompt(agent, org.name, enabled) + (o.extra ? `\n\n${o.extra}` : '') }, ...turns];
   const actions: { tool: string; ok: boolean; label: string }[] = [];
   const usage = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
   let calls = 0;
-  const saveUsage = () => calls ? recordUsage({ organization_id: org.id, agent_id: UUID.test(agentId) ? agentId : null, source: 'test', model: usedModel, prompt_tokens: usage.prompt_tokens, completion_tokens: usage.completion_tokens, calls }) : Promise.resolve();
+  const saveUsage = () => calls ? recordUsage({ organization_id: org.id, agent_id: o.agentId, source: o.source, model: usedModel, prompt_tokens: usage.prompt_tokens, completion_tokens: usage.completion_tokens, calls }) : Promise.resolve();
   let useTemp = true; let reply = ''; let usedModel = model;
   const started = Date.now();
 
@@ -427,7 +478,7 @@ Deno.serve(async (req) => {
       console.error('openai_error', res.status, msg);
       await saveUsage(); // lo ya gastado en rondas anteriores también cuenta
       if (res.status === 429 && /quota|billing|credit/i.test(msg)) await reportOutOfCredit(msg);
-      return json({ error: friendly, code: 'ai_error', actions }, 502);
+      return { ok: false, status: res.status, error: friendly, actions };
     }
     usedModel = res.data?.model || model; calls++;
     const u = res.data?.usage; if (u) { usage.prompt_tokens += u.prompt_tokens || 0; usage.completion_tokens += u.completion_tokens || 0; usage.total_tokens += u.total_tokens || 0; }
@@ -451,5 +502,247 @@ Deno.serve(async (req) => {
   }
   if (!reply) reply = '(El modelo no devolvió texto.)';
   await saveUsage();
-  return json({ reply, model: usedModel, latency_ms: Date.now() - started, usage, actions, tools: names });
-});
+  return { ok: true, reply, model: usedModel, latency_ms: Date.now() - started, usage, actions, tools: names };
+}
+
+/* =====================================================================================
+   WhatsApp (API oficial de Meta, Cloud API)
+   - Meta envía cada mensaje al webhook; la línea se identifica por phone_number_id → channels → organización.
+   - Se guarda el contacto, la conversación y el mensaje en las tablas de Vestra (siempre con organization_id).
+   - Si la conversación está en modo IA y la línea tiene un agente activo, el agente responde por WhatsApp.
+   - El token de Meta de cada línea vive en channel_secrets (solo servidor). Nunca llega al navegador.
+   ===================================================================================== */
+const graphBase = () => `https://graph.facebook.com/${secret('META_GRAPH_VERSION') || 'v23.0'}`;
+async function graph(path: string, token: string, body?: unknown) {
+  const r = await fetch(`${graphBase()}/${path}`, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, data, error: data?.error?.message as string | undefined };
+}
+const digits = (s: unknown) => String(s || '').replace(/\D/g, '');
+
+/** Firma de Meta: HMAC-SHA256 del cuerpo exacto con el App Secret (secreto META_APP_SECRET) */
+async function validSignature(raw: Uint8Array, header: string) {
+  const appSecret = secret('META_APP_SECRET');
+  if (!appSecret || !header.startsWith('sha256=')) return false;
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(appSecret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', k, raw));
+  const hex = Array.from(mac, (b) => b.toString(16).padStart(2, '0')).join('');
+  const given = header.slice(7).toLowerCase();
+  if (given.length !== hex.length) return false;
+  let diff = 0; for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ given.charCodeAt(i);
+  return diff === 0;
+}
+
+/** Descarga un archivo de WhatsApp (imagen / audio) con el token de la línea */
+async function downloadMedia(mediaId: string, token: string, maxBytes: number) {
+  const meta = await graph(encodeURIComponent(mediaId), token);
+  if (!meta.ok || !meta.data?.url) throw new Error(meta.error || 'No se pudo obtener el archivo de WhatsApp.');
+  if (Number(meta.data.file_size) > maxBytes) throw new Error('Archivo demasiado grande.');
+  const r = await fetch(meta.data.url, { headers: { Authorization: `Bearer ${token}` } });
+  if (!r.ok) throw new Error(`Descarga fallida (${r.status}).`);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  if (buf.length > maxBytes) throw new Error('Archivo demasiado grande.');
+  let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return { b64: btoa(bin), mime: String(meta.data.mime_type || r.headers.get('content-type') || '').split(';')[0] };
+}
+
+const DELIVERY: Record<string, string> = { sent: 'sent', delivered: 'delivered', read: 'read', failed: 'failed' };
+
+async function handleWhatsApp(body: any) {
+  if (body?.object !== 'whatsapp_business_account') return;
+  const admin = adminClient(); if (!admin) { console.error('wa_no_service_key'); return; }
+  for (const entry of body.entry || []) for (const change of entry.changes || []) {
+    if (change.field !== 'messages') continue;
+    const v = change.value || {};
+    const pnid = String(v.metadata?.phone_number_id || '');
+    if (!pnid) continue;
+    const { data: channel } = await admin.from('channels').select('id, organization_id, number, status, phone_number_id').eq('phone_number_id', pnid).maybeSingle();
+    if (!channel) { console.warn('wa_unknown_number', pnid); continue; }
+    // Estado de entrega de lo que enviamos (enviado → entregado → leído / fallido)
+    for (const st of v.statuses || []) {
+      const d = DELIVERY[st.status]; if (!d || !st.id) continue;
+      let q = admin.from('messages').update({ delivery: d }).eq('wa_message_id', st.id).eq('organization_id', channel.organization_id);
+      if (d !== 'read' && d !== 'failed') q = q.neq('delivery', 'read');
+      await q;
+      if (d === 'failed') console.error('wa_delivery_failed', JSON.stringify(st.errors || []).slice(0, 500));
+    }
+    for (const m of v.messages || []) {
+      try { await handleInbound(admin, channel, m, v.contacts || []); } catch (e) { console.error('wa_inbound_error', e); }
+    }
+  }
+}
+
+async function handleInbound(admin: any, channel: any, m: any, waContacts: any[]) {
+  const orgId = channel.organization_id;
+  if (!m?.id || !m?.from) return;
+  // Meta puede reenviar el mismo mensaje: nunca se procesa dos veces
+  const { data: dup } = await admin.from('messages').select('id').eq('wa_message_id', m.id).maybeSingle();
+  if (dup) return;
+
+  const { data: tok } = await admin.from('channel_secrets').select('access_token').eq('channel_id', channel.id).maybeSingle();
+  const token: string | undefined = tok?.access_token;
+  const { data: org } = await admin.from('organizations').select('id, name, status').eq('id', orgId).maybeSingle();
+  if (!org) return;
+  const { data: usable } = await admin.rpc('org_is_usable', { p_org: orgId });
+  const key = secret('OPENAI_API_KEY');
+
+  // ---- Contenido del mensaje
+  let text = ''; let image: string | undefined;
+  try {
+    switch (m.type) {
+      case 'text': text = m.text?.body || ''; break;
+      case 'button': text = m.button?.text || ''; break;
+      case 'interactive': text = m.interactive?.button_reply?.title || m.interactive?.list_reply?.title || ''; break;
+      case 'location': text = `[Ubicación] ${m.location?.name || ''} ${m.location?.address || ''} (${m.location?.latitude}, ${m.location?.longitude})`.trim(); break;
+      case 'image': {
+        text = m.image?.caption || '';
+        if (token && m.image?.id) { const f = await downloadMedia(m.image.id, token, 5_000_000); image = `data:${/^image\/(png|jpe?g|webp|gif)$/.test(f.mime) ? f.mime : 'image/jpeg'};base64,${f.b64}`; }
+        break;
+      }
+      case 'audio': {
+        if (token && key && m.audio?.id) { const f = await downloadMedia(m.audio.id, token, 16_000_000); const t = await transcribe(key, f.b64, f.mime || 'audio/ogg'); text = `[Nota de voz] ${t.text}`; }
+        else text = '[Nota de voz]';
+        break;
+      }
+      default: text = `[${m.type || 'mensaje'} no compatible: el cliente envió un tipo de contenido que el agente no puede leer]`;
+    }
+  } catch (e) { console.error('wa_media_error', e); text = text || `[${m.type} que no se pudo abrir]`; }
+  const shown = (text || (image ? '[Imagen]' : '')).slice(0, 4000) || '[Mensaje vacío]';
+
+  // ---- Contacto (sin duplicar por teléfono)
+  const phone = `+${digits(m.from)}`;
+  const profileName = waContacts.find((c: any) => c.wa_id === m.from)?.profile?.name || null;
+  let { data: contact } = await admin.from('contacts').select('id, name, phone').eq('organization_id', orgId).eq('phone', phone).maybeSingle();
+  if (!contact) {
+    const all = (await admin.from('contacts').select('id, name, phone').eq('organization_id', orgId).limit(5000)).data || [];
+    contact = all.find((c: any) => digits(c.phone).endsWith(digits(m.from).slice(-9))) || null;
+  }
+  if (!contact) {
+    const ins = await admin.from('contacts').insert({ organization_id: orgId, phone, name: profileName, source: 'WhatsApp', stage: 'new', score: 0, summary: '' }).select('id, name, phone').single();
+    if (ins.error) { console.error('wa_contact_error', ins.error.message); return; }
+    contact = ins.data;
+  } else if (!contact.name && profileName) {
+    await admin.from('contacts').update({ name: profileName }).eq('id', contact.id).eq('organization_id', orgId);
+  }
+
+  // ---- Agente de la línea y conversación
+  const { data: agent } = await admin.from('agents').select('*').eq('organization_id', orgId).eq('channel_id', channel.id).eq('status', 'active').order('created_at').limit(1).maybeSingle();
+  let { data: conv } = await admin.from('conversations').select('id, status, unread, agent_id').eq('organization_id', orgId).eq('contact_id', contact.id).eq('channel_id', channel.id).order('updated_at', { ascending: false }).limit(1).maybeSingle();
+  const now = new Date().toISOString();
+  if (!conv) {
+    const ins = await admin.from('conversations').insert({ organization_id: orgId, contact_id: contact.id, channel_id: channel.id, agent_id: agent?.id || null, status: 'ai', unread: 1, updated_at: now }).select('id, status, unread, agent_id').single();
+    if (ins.error) { console.error('wa_conv_error', ins.error.message); return; }
+    conv = ins.data;
+  } else {
+    // Una conversación resuelta se reabre con el agente
+    const status = conv.status === 'resolved' ? 'ai' : conv.status;
+    await admin.from('conversations').update({ status, unread: (conv.unread || 0) + 1, updated_at: now }).eq('id', conv.id);
+    conv.status = status;
+  }
+  const insMsg = await admin.from('messages').insert({ organization_id: orgId, conversation_id: conv.id, sender: 'contact', text: shown, delivery: 'delivered', wa_message_id: m.id });
+  if (insMsg.error) { console.error('wa_msg_error', insMsg.error.message); return; }
+
+  // ---- ¿Responde el agente?
+  if (!token || channel.status !== 'connected' || conv.status !== 'ai' || !agent || !key || org.status === 'suspended' || usable === false) return;
+
+  // Marca como leído y muestra "escribiendo…" mientras piensa (si falla, no importa)
+  graph(`${channel.phone_number_id}/messages`, token, { messaging_product: 'whatsapp', status: 'read', message_id: m.id, typing_indicator: { type: 'text' } }).catch(() => {});
+
+  const { data: recent } = await admin.from('messages').select('sender, text').eq('conversation_id', conv.id).order('created_at', { ascending: false }).limit(20);
+  const history: Msg[] = (recent || []).reverse().filter((x: any) => x.sender !== 'system')
+    .map((x: any) => ({ role: x.sender === 'contact' ? 'user' : 'assistant', content: String(x.text || '') }) as Msg);
+  if (image && history.length) history[history.length - 1].image = image;
+  const turns = buildTurns(history);
+  if (!turns.length || turns[turns.length - 1].role !== 'user') return;
+
+  const extra = `## Cliente de esta conversación (WhatsApp)\n- Teléfono: ${phone}${contact.name ? `\n- Nombre en WhatsApp: ${contact.name}` : ''}\n- Usa este teléfono para citas y registros; no se lo pidas. Confirma el nombre si vas a reservar.`;
+  const r = await runAgent({ key, sb: admin, agent, org, turns, source: 'whatsapp', agentId: agent.id, extra });
+  if (!r.ok) {
+    // No se inventa una respuesta: la conversación pasa al equipo y se avisa al negocio
+    await admin.from('conversations').update({ status: 'handoff', updated_at: new Date().toISOString() }).eq('id', conv.id);
+    await admin.from('notifications').insert({ scope: 'org', organization_id: orgId, tone: 'error', title: 'El agente no pudo responder en WhatsApp', body: `${contact.name || phone}: ${r.error}`.slice(0, 300), href: 'cliente/conversaciones.html' });
+    return;
+  }
+  const sent = await graph(`${channel.phone_number_id}/messages`, token, { messaging_product: 'whatsapp', recipient_type: 'individual', to: digits(m.from), type: 'text', text: { body: r.reply.slice(0, 4096), preview_url: false } });
+  if (!sent.ok) console.error('wa_send_error', sent.status, sent.error);
+  await admin.from('messages').insert({
+    organization_id: orgId, conversation_id: conv.id, sender: 'ai', text: r.reply.slice(0, 4096),
+    delivery: sent.ok ? 'sent' : 'failed', wa_message_id: sent.data?.messages?.[0]?.id || null,
+    latency_ms: r.latency_ms, tokens_in: r.usage.prompt_tokens, tokens_out: r.usage.completion_tokens,
+  });
+  await admin.from('conversations').update({ updated_at: new Date().toISOString(), agent_id: agent.id }).eq('id', conv.id);
+}
+
+/** Conectar una línea: el dueño pega los datos de su cuenta de Meta; el servidor los comprueba con Meta antes de guardarlos */
+async function waConnect(sb: any, p: any) {
+  const channelId = String(p.channel_id || ''); const pnid = digits(p.phone_number_id); const waba = digits(p.waba_id);
+  const token = String(p.access_token || '').trim(); const pin = digits(p.pin);
+  if (!/^[0-9a-f-]{36}$/i.test(channelId)) return json({ error: 'Línea no válida.' }, 400);
+  if (pnid.length < 8 || waba.length < 8) return json({ error: 'Revisa el identificador del número y el de la cuenta de WhatsApp Business (solo números).' }, 400);
+  if (token.length < 50 || /\s/.test(token)) return json({ error: 'El token de acceso no parece válido.' }, 400);
+  const { data: channel } = await sb.from('channels').select('id, organization_id, number').eq('id', channelId).maybeSingle();
+  if (!channel) return json({ error: 'Línea no encontrada en tu empresa.' }, 404);
+  const { data: allowed } = await sb.rpc('has_org_role', { org: channel.organization_id, roles: ['org_owner', 'org_admin'] });
+  if (!allowed) return json({ error: 'Solo el propietario o un administrador de la empresa puede conectar líneas.' }, 403);
+  const admin = adminClient(); if (!admin) return json({ error: 'Falta la configuración del servidor.' }, 503);
+
+  // 1) El token debe dar acceso a ESE número, y el número debe coincidir con el registrado
+  const info = await graph(`${pnid}?fields=display_phone_number,verified_name,quality_rating`, token);
+  if (!info.ok) return json({ error: `Meta rechazó los datos: ${info.error || info.status}` }, 400);
+  const shown = digits(info.data.display_phone_number);
+  if (!shown || !digits(channel.number).endsWith(shown.slice(-9))) return json({ error: `Ese identificador corresponde al número ${info.data.display_phone_number}, no a ${channel.number}.` }, 400);
+  // 2) El número debe pertenecer a esa cuenta de WhatsApp Business
+  const nums = await graph(`${waba}/phone_numbers?fields=id&limit=100`, token);
+  if (!nums.ok) return json({ error: `No se pudo leer la cuenta de WhatsApp Business: ${nums.error || nums.status}` }, 400);
+  if (!(nums.data?.data || []).some((x: any) => String(x.id) === pnid)) return json({ error: 'Ese número no pertenece a esa cuenta de WhatsApp Business.' }, 400);
+  // 3) Ningún otro negocio de Vestra puede tener ya ese número
+  const { data: taken } = await admin.from('channels').select('id').eq('phone_number_id', pnid).neq('id', channelId).maybeSingle();
+  if (taken) return json({ error: 'Ese número ya está conectado en otra cuenta de Vestra.' }, 409);
+  // 4) Registro del número (solo si Meta lo pide: números nuevos con PIN de verificación en dos pasos)
+  if (pin) {
+    const reg = await graph(`${pnid}/register`, token, { messaging_product: 'whatsapp', pin });
+    if (!reg.ok) return json({ error: `Meta no registró el número: ${reg.error || reg.status}` }, 400);
+  }
+  // 5) Suscribir la app de Vestra a la cuenta para recibir los mensajes en el webhook
+  const sub = await graph(`${waba}/subscribed_apps`, token, {});
+  if (!sub.ok) return json({ error: `No se pudo activar la recepción de mensajes: ${sub.error || sub.status}` }, 400);
+
+  const s1 = await admin.from('channel_secrets').upsert({ channel_id: channelId, organization_id: channel.organization_id, access_token: token, updated_at: new Date().toISOString() });
+  if (s1.error) return json({ error: s1.error.message }, 500);
+  const s2 = await admin.from('channels').update({ phone_number_id: pnid, waba_id: waba, status: 'connected' }).eq('id', channelId);
+  if (s2.error) return json({ error: s2.error.message }, 500);
+  await admin.from('org_integrations').upsert({ organization_id: channel.organization_id, provider: 'whatsapp', status: 'connected', settings: { verified_name: info.data.verified_name || '', quality: info.data.quality_rating || '' }, updated_at: new Date().toISOString() });
+  await sb.rpc('log_audit', { p_action: 'channel.connect', p_resource: channel.number, p_org: channel.organization_id });
+  return json({ ok: true, display_phone_number: info.data.display_phone_number, verified_name: info.data.verified_name || '' });
+}
+
+/** Envía por WhatsApp los mensajes del operador que están en cola en una conversación */
+async function waSend(sb: any, p: any) {
+  const convId = String(p.conversation_id || '');
+  if (!/^[0-9a-f-]{36}$/i.test(convId)) return json({ error: 'Conversación no válida.' }, 400);
+  // RLS: solo se ve si el usuario pertenece a la empresa
+  const { data: conv } = await sb.from('conversations').select('id, organization_id, contact_id, channel_id').eq('id', convId).maybeSingle();
+  if (!conv) return json({ error: 'Conversación no encontrada.' }, 404);
+  const admin = adminClient(); if (!admin) return json({ error: 'Falta la configuración del servidor.' }, 503);
+  const { data: channel } = conv.channel_id ? await admin.from('channels').select('id, status, phone_number_id').eq('id', conv.channel_id).eq('organization_id', conv.organization_id).maybeSingle() : { data: null };
+  if (!channel || channel.status !== 'connected') return json({ error: 'La línea de WhatsApp de esta conversación no está conectada.', code: 'not_connected' }, 409);
+  const { data: tok } = await admin.from('channel_secrets').select('access_token').eq('channel_id', channel.id).maybeSingle();
+  if (!tok) return json({ error: 'La línea no tiene token de Meta.', code: 'not_connected' }, 409);
+  const { data: contact } = await admin.from('contacts').select('phone').eq('id', conv.contact_id).maybeSingle();
+  // Meta solo permite texto libre dentro de las 24 h siguientes al último mensaje del cliente
+  const { data: last } = await admin.from('messages').select('created_at').eq('conversation_id', convId).eq('sender', 'contact').order('created_at', { ascending: false }).limit(1).maybeSingle();
+  const inWindow = last && Date.now() - Date.parse(last.created_at) < 24 * 3600 * 1000;
+  const { data: queued } = await admin.from('messages').select('id, text').eq('conversation_id', convId).eq('sender', 'operator').eq('delivery', 'queued').order('created_at').limit(20);
+  let sent = 0; let failed = 0; let error = '';
+  for (const msg of queued || []) {
+    if (!inWindow) { failed++; error = 'Han pasado más de 24 h desde el último mensaje del cliente: Meta solo permite escribirle con una plantilla aprobada.'; await admin.from('messages').update({ delivery: 'failed' }).eq('id', msg.id); continue; }
+    const r = await graph(`${channel.phone_number_id}/messages`, tok.access_token, { messaging_product: 'whatsapp', recipient_type: 'individual', to: digits(contact?.phone), type: 'text', text: { body: String(msg.text).slice(0, 4096), preview_url: false } });
+    if (r.ok) { sent++; await admin.from('messages').update({ delivery: 'sent', wa_message_id: r.data?.messages?.[0]?.id || null }).eq('id', msg.id); }
+    else { failed++; error = r.error || `Meta respondió ${r.status}`; await admin.from('messages').update({ delivery: 'failed' }).eq('id', msg.id); }
+  }
+  return json({ sent, failed, error: error || undefined });
+}

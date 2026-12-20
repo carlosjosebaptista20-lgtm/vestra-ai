@@ -1,6 +1,6 @@
 /* Panel del cliente — Canales de WhatsApp.
- * Registrar un número guarda la línea como "Pendiente de conexión". La verificación real con Meta
- * (Embedded Signup, phone_number_id, token) se hará en el backend. */
+ * Registrar un número guarda la línea como "Pendiente de conexión". «Conectar con Meta» envía los datos
+ * de la cuenta al servidor, que los verifica con Meta y guarda el token fuera del alcance del navegador. */
 Vestra.page(async () => {
   const V = Vestra; const U = V.utils; const UI = V.ui; const $ = U.$; const C = UI.C; const esc = U.esc;
   const CH = V.services.channels;
@@ -56,6 +56,25 @@ Vestra.page(async () => {
     if (r) { UI.toast('Número registrado. Pendiente de conexión con Meta.'); await load(); }
   }
 
+  async function connect(c) {
+    const r = await UI.modal({
+      title: `Conectar ${c.number} con WhatsApp`,
+      description: 'Copia estos datos de tu cuenta de Meta (developers.facebook.com → tu app → WhatsApp → Configuración de la API). Vestra los comprueba con Meta y guarda el token en el servidor: nunca queda en el navegador.',
+      fields: [
+        { name: 'phone_number_id', label: 'Identificador del número (Phone number ID)', placeholder: '123456789012345', required: true, mono: true },
+        { name: 'waba_id', label: 'Identificador de la cuenta de WhatsApp Business (WABA ID)', placeholder: '123456789012345', required: true, mono: true },
+        { name: 'access_token', label: 'Token de acceso permanente', type: 'password', placeholder: 'EAAG…', required: true, mono: true, hint: 'Usa un token de usuario del sistema (System User) con permisos whatsapp_business_messaging y whatsapp_business_management. El token temporal de prueba caduca en 24 h.' },
+        { name: 'pin', label: 'PIN de 6 dígitos (opcional)', placeholder: 'Solo si Meta pide registrar el número', mono: true, hint: 'Necesario para números reales nuevos (verificación en dos pasos). Déjalo vacío con el número de prueba de Meta.' },
+      ],
+      submitLabel: 'Conectar',
+      onSubmit: (v) => CH.connect(c.id, v),
+    });
+    if (r) {
+      UI.toast(`Línea conectada${r.verified_name ? ` (${r.verified_name})` : ''}. Asigna un agente activo y ya responderá por WhatsApp.`);
+      setTimeout(() => location.reload(), 1200);
+    }
+  }
+
   async function configure(c) {
     const linked = agents.filter((a) => a.channel_id === c.id);
     const r = await UI.modal({
@@ -63,7 +82,7 @@ Vestra.page(async () => {
       body: `<div class="flex flex-col gap-gutter-sm">${UI.dl([
         ['Estado', UI.statusBadge(CH.STATUS, c.status)], ['Proveedor', esc(c.provider)], ['Registrada', esc(U.fmt.date(c.created_at))],
         ['Agentes asignados', linked.length ? linked.map((a) => esc(a.name)).join(', ') : 'Ninguno'],
-      ])}${c.status === 'pending' ? `<p class="${C.hint}">Para recibir y enviar mensajes falta conectar la cuenta de WhatsApp Business con Meta. Esto se hará desde el backend (no se guardan tokens en el navegador).</p>` : ''}</div>`,
+      ].concat(c.phone_number_id ? [['Phone number ID', `<span class="font-mono">${esc(c.phone_number_id)}</span>`]] : []))}${c.status === 'pending' || c.status === 'error' ? `<p class="${C.hint}">Para recibir y responder mensajes falta conectar la línea con Meta: menú ⋯ → «Conectar con Meta». El token se guarda en el servidor, nunca en el navegador.</p>` : ''}${c.status === 'connected' && !linked.some((a) => a.status === 'active') ? `<p class="${C.hint}">La línea está conectada, pero ningún agente activo la tiene asignada: los mensajes se guardarán en Conversaciones sin respuesta automática.</p>` : ''}</div>`,
       fields: [{ name: 'label', label: 'Uso de la línea', value: c.label, required: true, disabled: !canWrite }],
       submitLabel: canWrite ? 'Guardar' : undefined,
       onSubmit: canWrite ? (v) => CH.update(c.id, v) : undefined,
@@ -77,9 +96,9 @@ Vestra.page(async () => {
     const c = list.find((x) => x.id === btn.closest('[data-id]').dataset.id);
     if (btn.dataset.act === 'config') return configure(c);
     V.layout.menu(btn, [
-      { label: 'Conectar con Meta', icon: 'plug', hidden: c.status !== 'pending', onClick: () => UI.requiresIntegration('whatsapp', 'Conectar la línea') },
-      { label: 'Pausar línea', icon: 'pause', hidden: c.status === 'paused', disabled: !canWrite, onClick: async () => { try { await CH.setPaused(c.id, true); UI.toast('Línea en pausa.'); load(); } catch (err) { UI.error(err); } } },
-      { label: 'Reanudar línea', icon: 'play', hidden: c.status !== 'paused', disabled: !canWrite, onClick: async () => { try { await CH.setPaused(c.id, false); UI.toast('Línea reanudada. Queda pendiente de conexión hasta que el backend la confirme.'); load(); } catch (err) { UI.error(err); } } },
+      { label: c.status === 'connected' ? 'Volver a conectar (cambiar token)' : 'Conectar con Meta', icon: 'plug', hidden: c.status === 'paused', disabled: !canWrite, onClick: () => connect(c) },
+      { label: 'Pausar línea', icon: 'pause', hidden: c.status === 'paused', disabled: !canWrite, onClick: async () => { try { await CH.setPaused(c.id, true); UI.toast('Línea en pausa: el agente deja de responder por ella.'); load(); } catch (err) { UI.error(err); } } },
+      { label: 'Reanudar línea', icon: 'play', hidden: c.status !== 'paused', disabled: !canWrite, onClick: async () => { try { await CH.setPaused(c.id, false); UI.toast(c.phone_number_id ? 'Línea reanudada.' : 'Línea reanudada. Falta conectarla con Meta.'); load(); } catch (err) { UI.error(err); } } },
       { label: 'Eliminar línea', icon: 'trash-2', danger: true, disabled: !canWrite, onClick: async () => {
         const linked = agents.filter((a) => a.channel_id === c.id);
         if (await UI.confirm({ title: `Eliminar ${c.number}`, message: linked.length ? `Los agentes ${linked.map((a) => a.name).join(', ')} quedarán sin número y se pausarán.` : 'La línea dejará de estar disponible para tus agentes.', confirmLabel: 'Eliminar', danger: true })) {
@@ -90,8 +109,8 @@ Vestra.page(async () => {
   $('#connect-btn').addEventListener('click', add);
 
   $('#integration-card').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">${UI.integrationCard('whatsapp')}
-    <article class="h-full ${C.card} p-gutter-lg flex flex-col gap-gutter-sm"><h3 class="font-title text-title-sm ${C.text}">Cómo se conectará</h3>
-    <ol class="list-decimal pl-5 flex flex-col gap-1 ${C.hint}"><li>Registras aquí tus números y los asignas a agentes.</li><li>El backend completa el alta con Meta (Embedded Signup) y guarda el token de forma segura.</li><li>Meta envía los mensajes entrantes al webhook del backend, que los asocia a tu organización.</li></ol></article></div>`;
+    <article class="h-full ${C.card} p-gutter-lg flex flex-col gap-gutter-sm"><h3 class="font-title text-title-sm ${C.text}">Cómo conectar tu WhatsApp</h3>
+    <ol class="list-decimal pl-5 flex flex-col gap-1 ${C.hint}"><li>Añade aquí el número de WhatsApp Business de tu negocio.</li><li>Menú ⋯ → «Conectar con Meta» y pega el Phone number ID, el WABA ID y el token de tu cuenta de Meta.</li><li>En la ficha del agente, asígnale esta línea y actívalo.</li><li>Listo: cada mensaje que llegue a ese número lo responde tu agente, y lo ves en Conversaciones.</li></ol></article></div>`;
 
   await load();
 });
