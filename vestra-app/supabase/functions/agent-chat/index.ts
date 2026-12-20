@@ -432,10 +432,10 @@ Deno.serve(async (req) => {
     usedModel = res.data?.model || model; calls++;
     const u = res.data?.usage; if (u) { usage.prompt_tokens += u.prompt_tokens || 0; usage.completion_tokens += u.completion_tokens || 0; usage.total_tokens += u.total_tokens || 0; }
     const msg = res.data?.choices?.[0]?.message || {};
-    const calls = msg.tool_calls || [];
-    if (!calls.length) { reply = (msg.content || '').trim(); break; }
-    messages.push({ role: 'assistant', content: msg.content || null, tool_calls: calls });
-    for (const call of calls) {
+    const toolCalls = msg.tool_calls || [];
+    if (!toolCalls.length) { reply = (msg.content || '').trim(); break; }
+    messages.push({ role: 'assistant', content: msg.content || null, tool_calls: toolCalls });
+    for (const call of toolCalls) {
       const name = call.function?.name;
       let args: any = {}; let out: any;
       try { args = JSON.parse(call.function?.arguments || '{}'); } catch { /* argumentos inválidos */ }
