@@ -553,9 +553,12 @@ async function validSignature(raw: Uint8Array, header: string) {
   return false;
 }
 
-/** API de Instagram con inicio de sesión de Instagram (cuentas profesionales sin página de Facebook) */
+/** Instagram sin página de Facebook. Apps nuevas: "inicio de sesión unificado" → graph.facebook.com con el token de
+ *  usuario del sistema y el ID de la cuenta de Instagram en la ruta. Tokens de "inicio de sesión de Instagram"
+ *  (empiezan por IG) → graph.instagram.com. */
 async function igGraph(path: string, token: string, body?: unknown) {
-  const r = await fetch(`https://graph.instagram.com/${secret('META_GRAPH_VERSION') || 'v25.0'}/${path}`, {
+  const host = token.startsWith('IG') ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
+  const r = await fetch(`${host}/${secret('META_GRAPH_VERSION') || 'v25.0'}/${path}`, {
     method: body === undefined ? 'GET' : 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -933,15 +936,25 @@ async function metaConnect(sb: any, p: any) {
 
 /** Conecta una cuenta profesional de Instagram con su propio token (API de Instagram con inicio de sesión de Instagram) */
 async function igConnect(sb: any, admin: any, channel: any, token: string) {
-  const me = await igGraph('me?fields=user_id,username', token);
-  if (!me.ok) return json({ error: `Instagram rechazó el token: ${me.error || me.status}` }, 400);
-  const igId = String(me.data?.user_id || '');
-  if (!igId) return json({ error: 'Ese token no es de una cuenta profesional de Instagram (empresa o creador).' }, 400);
-  const handle = me.data.username ? `@${me.data.username}` : channel.number;
+  let igId = ''; let username = '';
+  if (token.startsWith('IG')) {
+    const me = await igGraph('me?fields=user_id,username', token);
+    if (!me.ok) return json({ error: `Instagram rechazó el token: ${me.error || me.status}` }, 400);
+    igId = String(me.data?.user_id || ''); username = me.data?.username || '';
+  } else {
+    // Inicio de sesión unificado: cuentas de Instagram asignadas al usuario del sistema
+    const acc = await igGraph('me/assigned_instagram_accounts?fields=id,username', token);
+    if (!acc.ok) return json({ error: `Meta rechazó el token: ${acc.error || acc.status}` }, 400);
+    const list = Array.isArray(acc.data?.data) ? acc.data.data : [];
+    if (list.length > 1) return json({ error: 'Ese token tiene varias cuentas de Instagram asignadas. Genera un token solo con la cuenta que quieres conectar.' }, 400);
+    igId = String(list[0]?.id || ''); username = list[0]?.username || '';
+  }
+  if (!igId) return json({ error: 'Ese token no tiene ninguna cuenta profesional de Instagram (empresa o creador) asignada.' }, 400);
+  const handle = username ? `@${username}` : channel.number;
   const { data: taken } = await admin.from('channels').select('id').eq('ig_account_id', igId).neq('id', channel.id).limit(1).maybeSingle();
   if (taken) return json({ error: 'Esa cuenta de Instagram ya está conectada en otra línea de Vestra.' }, 409);
   // Suscribir la cuenta a la app de Vestra para recibir sus mensajes directos en el webhook
-  const sub = await igGraph('me/subscribed_apps?subscribed_fields=messages,messaging_postbacks,messaging_seen', token, {});
+  const sub = await igGraph(`${token.startsWith('IG') ? 'me' : igId}/subscribed_apps?subscribed_fields=messages,messaging_postbacks,messaging_seen`, token, {});
   if (!sub.ok) return json({ error: `No se pudo activar la recepción de mensajes: ${sub.error || sub.status}` }, 400);
 
   const s1 = await admin.from('channel_secrets').upsert({ channel_id: channel.id, organization_id: channel.organization_id, access_token: token, updated_at: new Date().toISOString() });
