@@ -14,6 +14,7 @@ create table if not exists channel_secrets (
 );
 alter table channel_secrets enable row level security;
 revoke all on channel_secrets from anon, authenticated;
+grant select, insert, update, delete on channel_secrets to service_role;
 
 -- ---------- Mensajes de WhatsApp sin duplicados ----------
 create unique index if not exists uq_messages_wa_id on messages(wa_message_id) where wa_message_id is not null;
