@@ -1,0 +1,281 @@
+Dejará de poder entrar al panel de tu organización. || They will no longer be able to access your organisation's panel. || Он больше не сможет входить в панель вашей организации. || Artık kuruluşunuzun paneline giremeyecek.
+Demasiados intentos. Espera unos minutos y vuelve a probar. || Too many attempts. Wait a few minutes and try again. || Слишком много попыток. Подождите несколько минут и попробуйте снова. || Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin.
+Derivar a una persona || Hand off to a person || Передать человеку || Bir kişiye devret
+Derivar ante solicitud explícita de humano || Hand off when a human is explicitly requested || Передавать по прямой просьбе позвать человека || Açıkça insan istendiğinde devret
+Describe el asunto (mín. 5 caracteres). || Describe the subject (min. 5 characters). || Опишите тему (мин. 5 символов). || Konuyu açıklayın (en az 5 karakter).
+Describe el rol, los límites y cuándo debe proponer una cita o derivar a una persona. || Describe the role, limits and when to offer an appointment or hand off to a person. || Опишите роль, рамки и когда предлагать запись или передавать человеку. || Rolü, sınırları ve ne zaman randevu önereceğini veya bir kişiye devredeceğini açıklayın.
+Describe el uso de la línea. || Describe what the line is used for. || Опишите назначение линии. || Hattın kullanımını açıklayın.
+Descripción || Description || Описание || Açıklama
+Descripción corta || Short description || Краткое описание || Kısa açıklama
+Desglose por agente de IA || Breakdown by AI agent || Разбивка по ИИ-агентам || Yapay zeka asistanına göre döküm
+Desglose por tipo de modelo || Breakdown by model type || Разбивка по типу модели || Model türüne göre döküm
+Detalle de empresa · Vestra AI || Company details · Vestra AI || Данные компании · Vestra AI || Şirket ayrıntıları · Vestra AI
+Detección de urgencia o dolor agudo || Urgency or acute pain detection || Распознавание срочности или острой боли || Acil durum veya akut ağrı tespiti
+Detener y enviar nota de voz || Stop and send voice note || Остановить и отправить голосовое || Durdur ve sesli notu gönder
+Devolver a la IA || Hand back to AI || Вернуть ИИ || Yapay zekaya geri ver
+Directo y breve || Direct and brief || Прямо и кратко || Doğrudan ve kısa
+Directorio de empresas || Company directory || Справочник компаний || Şirket dizini
+Directorio exportado. || Directory exported. || Справочник экспортирован. || Dizin dışa aktarıldı.
+Documento eliminado. || Document deleted. || Документ удалён. || Belge silindi.
+Documento no encontrado. || Document not found. || Документ не найден. || Belge bulunamadı.
+Documentos ( || Documents ( || Документы ( || Belgeler (
+Documentos añadidos || Documents added || Документы добавлены || Belgeler eklendi
+Documentos vinculados || Linked documents || Связанные документы || Bağlı belgeler
+Documentos y FAQs || Documents and FAQs || Документы и FAQ || Belgeler ve SSS
+Duplicar plan || Duplicate plan || Дублировать тариф || Planı çoğalt
+Duración (min) || Duration (min) || Длительность (мин) || Süre (dk)
+Duración en minutos || Duration in minutes || Длительность в минутах || Dakika cinsinden süre
+Duración entre 5 y 600 minutos. || Duration between 5 and 600 minutes. || Длительность от 5 до 600 минут. || Süre 5 ile 600 dakika arasında olmalı.
+Días de atención || Opening days || Рабочие дни || Çalışma günleri
+Días de prueba || Trial days || Дни пробного периода || Deneme günleri
+Días de prueba desde hoy || Trial days from today || Дней пробного периода с сегодняшнего дня || Bugünden itibaren deneme günleri
+Días de prueba gratis || Free trial days || Дни бесплатного периода || Ücretsiz deneme günleri
+Economía IA || AI economics || Экономика ИИ || Yapay zeka ekonomisi
+Editar agente || Edit agent || Изменить агента || Asistanı düzenle
+Editar automatización || Edit automation || Изменить автоматизацию || Otomasyonu düzenle
+Editar configuración || Edit settings || Изменить настройки || Ayarları düzenle
+Editar datos || Edit details || Изменить данные || Bilgileri düzenle
+Editar empresa || Edit company || Изменить компанию || Şirketi düzenle
+Editar precio y plan || Edit price and plan || Изменить цену и тариф || Fiyatı ve planı düzenle
+Educación || Education || Образование || Eğitim
+Ej. Alta de lead en CRM || E.g. New lead in CRM || Напр. Новый лид в CRM || Örn. CRM'e yeni potansiyel müşteri
+Ej. Asistente de Implantes || E.g. Implants Assistant || Напр. Ассистент по имплантам || Örn. İmplant Asistanı
+Ej. Asistente de Implantes y Estética || E.g. Implants and Aesthetics Assistant || Напр. Ассистент по имплантам и эстетике || Örn. İmplant ve Estetik Asistanı
+Ej. CRM HubSpot || E.g. HubSpot CRM || Напр. HubSpot CRM || Örn. HubSpot CRM
+Ej. Corte de pelo || E.g. Haircut || Напр. Стрижка || Örn. Saç kesimi
+Ej. Hola, ¿cuánto cuesta…? || E.g. Hi, how much is…? || Напр. Здравствуйте, сколько стоит…? || Örn. Merhaba, fiyatı ne kadar…?
+Ej. Línea principal · Citas || E.g. Main line · Appointments || Напр. Основная линия · Записи || Örn. Ana hat · Randevular
+Ej. Ortodoncia invisible || E.g. Invisible orthodontics || Напр. Невидимые элайнеры || Örn. Şeffaf plak tedavisi
+Ej. Para clínicas con varias sedes || E.g. For clinics with several locations || Напр. Для клиник с несколькими филиалами || Örn. Birden fazla şubesi olan klinikler için
+Ej. Revisar configuración del agente (ticket #1042) || E.g. Review agent settings (ticket #1042) || Напр. Проверить настройки агента (тикет #1042) || Örn. Asistan ayarlarını incele (talep #1042)
+Ej. Soporte dedicado || E.g. Dedicated support || Напр. Выделенная поддержка || Örn. Özel destek
+Ej. Sé más amable. Respuestas más cortas. No hables de la competencia. || E.g. Be friendlier. Shorter replies. Don't talk about competitors. || Напр. Будь дружелюбнее. Отвечай короче. Не говори о конкурентах. || Örn. Daha nazik ol. Daha kısa yanıt ver. Rakiplerden bahsetme.
+El acceso real se concederá con Supabase Auth y requerirá doble factor. Por ahora queda como invitación pendiente. || Real access will be granted with Supabase Auth and will require two-factor authentication. For now it stays as a pending invitation. || Реальный доступ будет выдан через Supabase Auth с двухфакторной защитой. Пока это ожидающее приглашение. || Gerçek erişim Supabase Auth ile ve iki adımlı doğrulamayla verilecek. Şimdilik bekleyen davet olarak kalır.
+El add-on no puede ser negativo. || The add-on cannot be negative. || Дополнение не может быть отрицательным. || Ek paket negatif olamaz.
+El agente dejará de responder en la cuenta del cliente. Quedará registrado en auditoría. || The agent will stop replying on the client's account. This will be logged in the audit trail. || Агент перестанет отвечать в аккаунте клиента. Это будет записано в аудит. || Asistan müşterinin hesabında yanıt vermeyi bırakacak. Bu denetime kaydedilecek.
+El agente dejará de responder y se perderá su configuración. Las conversaciones se conservan. || The agent will stop replying and its settings will be lost. Conversations are kept. || Агент перестанет отвечать, а его настройки будут потеряны. Разговоры сохранятся. || Asistan yanıt vermeyi bırakacak ve ayarları silinecek. Konuşmalar korunur.
+El agente no existe o no pertenece a tu organización. || The agent does not exist or does not belong to your organisation. || Агент не существует или не принадлежит вашей организации. || Asistan yok veya kuruluşunuza ait değil.
+El audio es demasiado corto. || The audio is too short. || Аудио слишком короткое. || Ses kaydı çok kısa.
+El aviso de cita o cliente nuevo y el recordatorio al cliente ya funcionan solos, sin configurar nada aquí. || New appointment or client alerts and client reminders already work on their own, with nothing to set up here. || Уведомления о новых записях и клиентах и напоминания клиентам уже работают сами, здесь ничего настраивать не нужно. || Yeni randevu veya müşteri bildirimleri ve müşteri hatırlatmaları zaten kendiliğinden çalışır; burada bir şey ayarlamanız gerekmez.
+El backend completa el alta con Meta (Embedded Signup) y guarda el token de forma segura. || The backend completes sign-up with Meta (Embedded Signup) and stores the token securely. || Сервер завершает подключение к Meta (Embedded Signup) и надёжно сохраняет токен. || Sunucu Meta kaydını (Embedded Signup) tamamlar ve token'ı güvenli şekilde saklar.
+El contacto no existe en tu organización. || The contact does not exist in your organisation. || Контакт не существует в вашей организации. || Kişi kuruluşunuzda yok.
+El contacto tiene conversaciones asociadas. Cámbialo a "Perdido" en lugar de eliminarlo. || The contact has linked conversations. Change it to "Lost" instead of deleting it. || У контакта есть разговоры. Вместо удаления переведите его в «Потерян». || Kişinin bağlı konuşmaları var. Silmek yerine "Kaybedildi" olarak değiştirin.
+El estado de un administrador se gestiona desde Supabase Auth. || An admin's status is managed from Supabase Auth. || Статус администратора управляется в Supabase Auth. || Yönetici durumu Supabase Auth'tan yönetilir.
+El identificador no existe o fue eliminado. || The ID does not exist or was deleted. || Идентификатор не существует или был удалён. || Kimlik yok veya silinmiş.
+El límite debe ser un número mayor o igual a 100. || The limit must be a number of 100 or more. || Лимит должен быть числом не меньше 100. || Sınır 100 veya daha büyük bir sayı olmalı.
+El mensaje supera el máximo de 4096 caracteres de WhatsApp. || The message exceeds WhatsApp's 4096-character limit. || Сообщение превышает лимит WhatsApp в 4096 символов. || Mesaj WhatsApp'ın 4096 karakter sınırını aşıyor.
+El navegador bloqueó la ventana emergente. || The browser blocked the pop-up window. || Браузер заблокировал всплывающее окно. || Tarayıcı açılır pencereyi engelledi.
+El navegador bloqueó la ventana. Usa el botón de descarga. || The browser blocked the window. Use the download button. || Браузер заблокировал окно. Используйте кнопку загрузки. || Tarayıcı pencereyi engelledi. İndirme düğmesini kullanın.
+El nombre comercial es obligatorio. || The trade name is required. || Коммерческое название обязательно. || Ticari ad zorunludur.
+El nombre debe tener al menos 3 caracteres. || The name must have at least 3 characters. || Имя должно содержать не менее 3 символов. || Ad en az 3 karakter olmalı.
+El rol del propietario no se puede cambiar. || The owner's role cannot be changed. || Роль владельца нельзя изменить. || Sahibin rolü değiştirilemez.
+El tipo define qué puede hacer el agente. Todos usan el mismo motor de Vestra: solo cambian las herramientas activas y los datos del negocio. || The type defines what the agent can do. All use the same Vestra engine: only the active tools and business data change. || Тип определяет, что умеет агент. Все используют один движок Vestra: меняются только активные инструменты и данные бизнеса. || Tür, asistanın neler yapabileceğini belirler. Hepsi aynı Vestra motorunu kullanır; yalnızca etkin araçlar ve işletme verileri değişir.
+El valor no puede ser negativo. || The value cannot be negative. || Значение не может быть отрицательным. || Değer negatif olamaz.
+Elegir plan || Choose plan || Выбрать тариф || Plan seç
+Elige cuándo se envía el recordatorio. || Choose when the reminder is sent. || Выберите, когда отправлять напоминание. || Hatırlatmanın ne zaman gönderileceğini seçin.
+Elige cuántos días de prueba gratis tiene y, si quieres, un precio especial. Su responsable queda como invitación pendiente. || Choose how many free trial days it gets and, if you like, a special price. Its owner stays as a pending invitation. || Выберите количество дней бесплатного периода и, при желании, особую цену. Ответственный останется ожидающим приглашением. || Kaç gün ücretsiz deneme olacağını ve isterseniz özel bir fiyat seçin. Sorumlusu bekleyen davet olarak kalır.
+Elige el plan que quieres. Recibiremos tu solicitud y te contactaremos para activarlo (el pago online llegará pronto). Tus datos se conservan. || Choose the plan you want. We'll receive your request and contact you to activate it (online payment coming soon). Your data is kept. || Выберите нужный тариф. Мы получим заявку и свяжемся с вами для активации (онлайн-оплата скоро появится). Ваши данные сохраняются. || İstediğiniz planı seçin. Talebinizi alıp etkinleştirmek için sizinle iletişime geçeceğiz (online ödeme yakında). Verileriniz korunur.
+Elige la contraseña con la que entrarás a partir de ahora. || Choose the password you'll use from now on. || Выберите пароль для входа в дальнейшем. || Bundan sonra kullanacağınız şifreyi seçin.
+Elige la fecha. || Choose the date. || Выберите дату. || Tarihi seçin.
+Elige la hora. || Choose the time. || Выберите время. || Saati seçin.
+Elige tu plan || Choose your plan || Выберите тариф || Planınızı seçin
+Elige un archivo de imagen. || Choose an image file. || Выберите файл изображения. || Bir görsel dosyası seçin.
+Elige un disparador. || Choose a trigger. || Выберите триггер. || Bir tetikleyici seçin.
+Elige un plan para seguir{0}. || Choose a plan to continue{0}. || Выберите тариф, чтобы продолжить{0}. || Devam etmek için bir plan seçin{0}.
+Elige un servicio… || Choose a service… || Выберите услугу… || Bir hizmet seçin…
+Elige una conversación de la lista para ver el hilo. || Pick a conversation from the list to see the thread. || Выберите разговор из списка, чтобы увидеть переписку. || Mesajları görmek için listeden bir konuşma seçin.
+Eliminar "{0}" || Delete "{0}" || Удалить «{0}» || "{0}" sil
+Eliminar línea || Delete line || Удалить линию || Hattı sil
+Email corporativo || Work email || Рабочий email || İş e-postası
+Email de contacto || Contact email || Контактный email || İletişim e-postası
+Email de contacto no válido. || Invalid contact email. || Неверный контактный email. || Geçersiz iletişim e-postası.
+Email de soporte || Support email || Email поддержки || Destek e-postası
+Email de soporte no válido. || Invalid support email. || Неверный email поддержки. || Geçersiz destek e-postası.
+Email de tu cuenta || Your account email || Email вашего аккаунта || Hesap e-postanız
+Email no válido. || Invalid email. || Неверный email. || Geçersiz e-posta.
+Email o contraseña incorrectos. || Incorrect email or password. || Неверный email или пароль. || E-posta veya şifre hatalı.
+Email · 24 h || Email · 24 h || Email · 24 ч || E-posta · 24 sa
+Emitir un reembolso || Issue a refund || Оформить возврат || İade yap
+Empezar prueba gratis || Start free trial || Начать бесплатный период || Ücretsiz denemeyi başlat
+Empieza en blanco y elige tú las herramientas. || Start from scratch and pick the tools yourself. || Начните с нуля и выберите инструменты сами. || Sıfırdan başlayın ve araçları kendiniz seçin.
+Empresa no encontrada || Company not found || Компания не найдена || Şirket bulunamadı
+Empresas multi-sector con mayor actividad en los últimos 30 días || Most active companies across sectors in the last 30 days || Самые активные компании разных отраслей за последние 30 дней || Son 30 günde en aktif şirketler (tüm sektörler)
+Empático || Empathetic || Чуткий || Empatik
+En cola, sin enviar || Queued, not sent || В очереди, не отправлено || Kuyrukta, gönderilmedi
+En la ficha del agente, escríbele como un cliente ("quiero cita el martes") y confirma. || In the agent's page, write to it as a client would ("I want an appointment on Tuesday") and confirm. || На странице агента напишите как клиент («хочу записаться во вторник») и подтвердите. || Asistan sayfasında ona müşteri gibi yazın ("salı günü randevu istiyorum") ve onaylayın.
+En línea || Online || В сети || Çevrimiçi
+En pausa || Paused || Приостановлен || Duraklatıldı
+En pausa (1) || Paused (1) || Приостановлены (1) || Duraklatılan (1)
+En producción el precio también debe crearse o actualizarse en la pasarela de pagos. || In production the price must also be created or updated in the payment gateway. || В рабочей среде цену также нужно создать или обновить в платёжном шлюзе. || Canlı ortamda fiyat ödeme altyapısında da oluşturulmalı veya güncellenmelidir.
+En prueba || On trial || Пробный период || Denemede
+En revisión || Under review || На проверке || İncelemede
+Entorno global · Datos reales || Global environment · Live data || Глобальная среда · Реальные данные || Genel ortam · Gerçek veriler
+Entra al panel de un cliente para ver y operar su cuenta como administrador de su organización. El acceso y todas las acciones quedan registrados en la auditoría. || Enter a client's panel to view and operate their account as their organisation's admin. Access and every action are logged in the audit trail. || Войдите в панель клиента, чтобы видеть и управлять его аккаунтом как администратор его организации. Доступ и все действия записываются в аудит. || Bir müşterinin paneline girerek hesabını kuruluş yöneticisi olarak görün ve yönetin. Erişim ve tüm işlemler denetime kaydedilir.
+Entrantes + respuestas del periodo || Incoming + replies in the period || Входящие + ответы за период || Dönem içindeki gelen + yanıtlar
+Entrar en modo soporte || Enter support mode || Войти в режим поддержки || Destek moduna gir
+Entrenar base de conocimiento || Train knowledge base || Обучить базу знаний || Bilgi bankasını eğit
+Enviado el {0}. || Sent on {0}. || Отправлено {0}. || {0} tarihinde gönderildi.
+Enviar enlace || Send link || Отправить ссылку || Bağlantı gönder
+Enviar invitaciones por email || Send invitations by email || Отправлять приглашения по email || Davetleri e-postayla gönder
+Enviar prueba || Send test || Отправить тест || Test gönder
+Enviar respuesta || Send reply || Отправить ответ || Yanıt gönder
+Envía eventos (cita creada, lead cualificado, conversación derivada…) a tu CRM u otros sistemas, firmados desde el servidor. || Sends events (appointment created, lead qualified, conversation handed off…) to your CRM or other systems, signed by the server. || Отправляет события (создана запись, квалифицирован лид, разговор передан…) в вашу CRM или другие системы с подписью сервера. || Olayları (randevu oluşturuldu, potansiyel müşteri nitelendirildi, konuşma devredildi…) sunucu imzasıyla CRM'inize veya diğer sistemlere gönderir.
+Equipo administrativo || Admin team || Команда администраторов || Yönetim ekibi
+Equipo administrativo · Vestra AI || Admin team · Vestra AI || Команда администраторов · Vestra AI || Yönetim ekibi · Vestra AI
+Equipo con acceso || Team with access || Команда с доступом || Erişimi olan ekip
+Equipo y configuración || Team and settings || Команда и настройки || Ekip ve ayarlar
+Error de conexión || Connection error || Ошибка соединения || Bağlantı hatası
+Error desconocido || Unknown error || Неизвестная ошибка || Bilinmeyen hata
+Escribe el primer mensaje para empezar. || Write the first message to start. || Напишите первое сообщение, чтобы начать. || Başlamak için ilk mesajı yazın.
+Escribe la respuesta al cliente... || Write your reply to the client... || Напишите ответ клиенту... || Müşteriye yanıtınızı yazın...
+Escribe un mensaje de bienvenida para verlo aquí. || Write a welcome message to see it here. || Напишите приветствие, чтобы увидеть его здесь. || Burada görmek için bir karşılama mesajı yazın.
+Escribe un mensaje de prueba... || Write a test message... || Напишите тестовое сообщение... || Bir test mesajı yazın...
+Escribe un mensaje. || Write a message. || Напишите сообщение. || Bir mesaj yazın.
+Escribe una respuesta manual como operador... || Write a manual reply as operator... || Напишите ответ вручную как оператор... || Operatör olarak manuel bir yanıt yazın...
+Escribe una respuesta. || Write a reply. || Напишите ответ. || Bir yanıt yazın.
+Escribiendo… || Typing… || Печатает… || Yazıyor…
+Escríbele como lo haría un cliente por WhatsApp. Responde la IA real con lo que tienes ahora en el formulario (instrucciones, guías, servicios, precios y horario), aunque no lo hayas guardado ni tengas número. Es una prueba: la conversación no se guarda ni se envía a WhatsApp. || Write to it as a client would on WhatsApp. The real AI replies using what's currently in the form (instructions, guides, services, prices and hours), even if you haven't saved it or have no number. It's a test: the conversation is not saved or sent to WhatsApp. || Напишите так, как клиент написал бы в WhatsApp. Отвечает настоящий ИИ по данным формы (инструкции, правила, услуги, цены и график), даже если вы их не сохранили и номера нет. Это тест: разговор не сохраняется и не отправляется в WhatsApp. || Bir müşterinin WhatsApp'ta yazacağı gibi yazın. Gerçek yapay zeka, kaydetmemiş veya numaranız olmasa bile formdaki bilgilerle (talimatlar, kurallar, hizmetler, fiyatlar ve saatler) yanıt verir. Bu bir testtir: konuşma kaydedilmez ve WhatsApp'a gönderilmez.
+Ese email ya está en el equipo. || That email is already on the team. || Этот email уже есть в команде. || Bu e-posta zaten ekipte.
+Ese email ya pertenece al equipo. || That email already belongs to the team. || Этот email уже принадлежит команде. || Bu e-posta zaten ekibe ait.
+Ese número ya está registrado. || That number is already registered. || Этот номер уже зарегистрирован. || Bu numara zaten kayıtlı.
+Espacio de trabajo || Workspace || Рабочее пространство || Çalışma alanı
+Español || Spanish || Испанский || İspanyolca
+Español (ES) || Spanish (ES) || Испанский (ES) || İspanyolca (ES)
+Esperando cliente || Waiting for client || Ожидает клиента || Müşteri bekleniyor
+Esta acción no se puede deshacer. || This action cannot be undone. || Это действие нельзя отменить. || Bu işlem geri alınamaz.
+Esta acción se habilitará cuando la integración esté conectada desde el backend. || This action will be enabled once the integration is connected from the backend. || Это действие станет доступно после подключения интеграции на сервере. || Bu işlem, entegrasyon sunucudan bağlandığında etkinleşecek.
+Estado actualizado. || Status updated. || Статус обновлён. || Durum güncellendi.
+Estado de la suscripción de cada organización: plan, renovación, consumo de cuota y movimientos recientes. || Each organisation's subscription status: plan, renewal, quota usage and recent changes. || Статус подписки каждой организации: тариф, продление, расход квоты и последние изменения. || Her kuruluşun abonelik durumu: plan, yenileme, kota kullanımı ve son hareketler.
+Estado de las integraciones de la plataforma || Platform integrations status || Статус интеграций платформы || Platform entegrasyonlarının durumu
+Estado de los servicios externos de tu espacio. Ninguna credencial se guarda en el navegador. || Status of your workspace's external services. No credentials are stored in the browser. || Статус внешних сервисов вашего пространства. Учётные данные не хранятся в браузере. || Çalışma alanınızdaki harici hizmetlerin durumu. Tarayıcıda hiçbir kimlik bilgisi saklanmaz.
+Estado global de la plataforma || Global platform status || Общий статус платформы || Genel platform durumu
+Estado no válido. || Invalid status. || Неверный статус. || Geçersiz durum.
+Estado operativo || Operational status || Рабочий статус || Çalışma durumu
+Estadísticas y Consumo || Statistics and Usage || Статистика и расход || İstatistik ve Kullanım
+Estadísticas y consumo IA || Statistics and AI usage || Статистика и расход ИИ || İstatistik ve yapay zeka kullanımı
+Estadísticas y consumo · Vestra AI || Statistics and usage · Vestra AI || Статистика и расход · Vestra AI || İstatistik ve kullanım · Vestra AI
+Este campo es obligatorio. || This field is required. || Это поле обязательно. || Bu alan zorunludur.
+Este navegador no permite grabar audio. || This browser cannot record audio. || Этот браузер не поддерживает запись звука. || Bu tarayıcı ses kaydedemiyor.
+Estimados a partir de las conversaciones || Estimated from conversations || Оценка по разговорам || Konuşmalardan tahmin edildi
+Etapa CRM || CRM stage || Этап CRM || CRM aşaması
+Etiqueta de triaje prioridad alta || High-priority triage tag || Метка высокого приоритета || Yüksek öncelik etiketi
+Evento programado en agenda || Event scheduled in calendar || Событие запланировано в календаре || Ajandada planlanan etkinlik
+Evolución últimos 6 meses (EUR) || Last 6 months trend (EUR) || Динамика за 6 месяцев (EUR) || Son 6 ayın seyri (EUR)
+Exceso: {0} / 1.000 msgs || Overage: {0} / 1,000 msgs || Сверх лимита: {0} / 1000 сообщ. || Aşım: {0} / 1.000 mesaj
+Expira {0} · Facturación automática || Expires {0} · Automatic billing || Истекает {0} · Автоматическая оплата || Son kullanma {0} · Otomatik faturalama
+Exportadas {0} citas. || {0} appointments exported. || Экспортировано записей: {0}. || {0} randevu dışa aktarıldı.
+Exportados {0} contactos. || {0} contacts exported. || Экспортировано контактов: {0}. || {0} kişi dışa aktarıldı.
+Exportar CSV || Export CSV || Экспорт CSV || CSV dışa aktar
+Extra destacado || Featured extra || Выделенное дополнение || Öne çıkan ek
+Factura descargada. || Invoice downloaded. || Счёт загружен. || Fatura indirildi.
+Facturado (último ciclo) || Billed (last cycle) || Выставлено (последний цикл) || Faturalanan (son dönem)
+Facturas emitidas a las organizaciones y su estado de cobro. Los cobros automáticos se activarán al conectar la pasarela de pagos. || Invoices issued to organisations and their payment status. Automatic charges will start once the payment gateway is connected. || Счета организациям и статус их оплаты. Автоматические списания включатся после подключения платёжного шлюза. || Kuruluşlara kesilen faturalar ve tahsilat durumları. Otomatik tahsilat, ödeme altyapısı bağlandığında başlar.
+Facturas recientes || Recent invoices || Последние счета || Son faturalar
+Fallback y revisiones || Fallback and reviews || Резерв и проверки || Yedek ve incelemeler
+Fecha y hora || Date and time || Дата и время || Tarih ve saat
+Ficha del contacto || Contact details || Карточка контакта || Kişi kartı
+Filtrar por empresa || Filter by company || Фильтр по компании || Şirkete göre filtrele
+Filtrar por estado || Filter by status || Фильтр по статусу || Duruma göre filtrele
+Filtrar por plan || Filter by plan || Фильтр по тарифу || Plana göre filtrele
+Filtros de agentes || Agent filters || Фильтры агентов || Asistan filtreleri
+Fin de la prueba || Trial end || Конец пробного периода || Deneme sonu
+Fin prueba || Trial ends || Конец пробного || Deneme bitişi
+Formato no admitido || Unsupported format || Неподдерживаемый формат || Desteklenmeyen biçim
+Funcionan solos, sin herramientas externas: cada cita o cliente nuevo genera el aviso y el recordatorio se programa automáticamente. || They work on their own, without external tools: every new appointment or client triggers the alert and the reminder is scheduled automatically. || Работают сами, без внешних инструментов: каждая новая запись или клиент создаёт уведомление, а напоминание планируется автоматически. || Harici araç olmadan kendiliğinden çalışır: her yeni randevu veya müşteri bildirim oluşturur ve hatırlatma otomatik planlanır.
+Generar clave || Generate key || Создать ключ || Anahtar oluştur
+Generar clave API || Generate API key || Создать API-ключ || API anahtarı oluştur
+Gestiona los datos de tu organización, permisos de equipo y credenciales de acceso a la API. || Manage your organisation's details, team permissions and API access credentials. || Управляйте данными организации, правами команды и доступом к API. || Kuruluş bilgilerinizi, ekip izinlerini ve API erişim bilgilerini yönetin.
+Google Calendar y Sheets || Google Calendar and Sheets || Google Календарь и Таблицы || Google Takvim ve E-Tablolar
+Grabando… pulsa ■ para enviar || Recording… press ■ to send || Запись… нажмите ■ для отправки || Kaydediliyor… göndermek için ■ basın
+Grabar nota de voz || Record voice note || Записать голосовое || Sesli not kaydet
+Grabar nota de voz (máx. 1 min) || Record voice note (max. 1 min) || Записать голосовое (макс. 1 мин) || Sesli not kaydet (en fazla 1 dk)
+Gracias por probar Vestra. Tus agentes, citas y clientes están guardados: elige un plan para seguir usándolos{0}. || Thanks for trying Vestra. Your agents, appointments and clients are saved: choose a plan to keep using them{0}. || Спасибо, что попробовали Vestra. Ваши агенты, записи и клиенты сохранены: выберите тариф, чтобы продолжить{0}. || Vestra'yı denediğiniz için teşekkürler. Asistanlarınız, randevularınız ve müşterileriniz kayıtlı: kullanmaya devam etmek için bir plan seçin{0}.
+Gratis (0 €) || Free (€0) || Бесплатно (0 €) || Ücretsiz (0 €)
+Guarda cada cliente interesado en Contactos y Leads (sin duplicar por teléfono). || Saves every interested client in Contacts and Leads (no duplicates by phone). || Сохраняет каждого заинтересованного клиента в «Контактах и лидах» (без дублей по телефону). || İlgilenen her müşteriyi Kişiler ve Potansiyel Müşteriler'e kaydeder (telefona göre tekrarsız).
+Guardar avisos || Save alerts || Сохранить уведомления || Bildirimleri kaydet
+Guardar borrador || Save draft || Сохранить черновик || Taslağı kaydet
+Guardar cambios || Save changes || Сохранить изменения || Değişiklikleri kaydet
+Guardar cita || Save appointment || Сохранить запись || Randevuyu kaydet
+Guardar configuración || Save settings || Сохранить настройки || Ayarları kaydet
+Guardar contraseña || Save password || Сохранить пароль || Şifreyi kaydet
+Guardar precio || Save price || Сохранить цену || Fiyatı kaydet
+Guardar y activar || Save and activate || Сохранить и активировать || Kaydet ve etkinleştir
+Guardar y pausar || Save and pause || Сохранить и приостановить || Kaydet ve duraklat
+Guías de estilo || Style guides || Правила стиля || Üslup kuralları
+Ha ocurrido un error inesperado. || An unexpected error occurred. || Произошла непредвиденная ошибка. || Beklenmeyen bir hata oluştu.
+Habilitada · sin conectar || Enabled · not connected || Включена · не подключена || Etkin · bağlı değil
+Has tomado el control. La IA dejará de responder en esta conversación. || You've taken over. The AI will stop replying in this conversation. || Вы взяли управление. ИИ перестанет отвечать в этом разговоре. || Kontrolü aldınız. Yapay zeka bu konuşmada yanıt vermeyi bırakacak.
+Hasta {0} agentes de IA || Up to {0} AI agents || До {0} ИИ-агентов || {0} yapay zeka asistanına kadar
+Haz una reserva de prueba || Make a test booking || Сделайте тестовую запись || Test randevusu oluşturun
+Herramientas activas || Active tools || Активные инструменты || Etkin araçlar
+Historial de acciones administrativas y de clientes: cambios de plan, cuotas, accesos en modo soporte, altas y bajas. En producción será de solo inserción (inmutable). || History of admin and client actions: plan changes, quotas, support mode access, sign-ups and cancellations. In production it will be insert-only (immutable). || История действий администраторов и клиентов: смена тарифов, квоты, вход в режим поддержки, подключения и отключения. В рабочей среде журнал будет только на добавление (неизменяемый). || Yönetici ve müşteri işlemlerinin geçmişi: plan değişiklikleri, kotalar, destek modu erişimleri, kayıtlar ve iptaller. Canlı ortamda yalnızca eklemeli (değiştirilemez) olacak.
+Historial de facturas || Invoice history || История счетов || Fatura geçmişi
+Hola, soy el asistente de… ¿En qué puedo ayudarte? || Hi, I'm the assistant for… How can I help you? || Здравствуйте, я ассистент… Чем могу помочь? || Merhaba, ben … asistanıyım. Size nasıl yardımcı olabilirim?
+Horas de equipo ahorradas || Team hours saved || Сэкономлено часов команды || Kazanılan ekip saati
+Hostelería || Hospitality || Гостиничный и ресторанный бизнес || Konaklama ve yeme-içme
+IA activa || AI active || ИИ активен || Yapay zeka aktif
+IA real (servidor) || Real AI (server) || Настоящий ИИ (сервер) || Gerçek yapay zeka (sunucu)
+Identificador del proveedor (se valida al conectar). || Provider ID (validated on connection). || Идентификатор провайдера (проверяется при подключении). || Sağlayıcı kimliği (bağlanırken doğrulanır).
+Idioma por defecto || Default language || Язык по умолчанию || Varsayılan dil
+Imagen enviada || Image sent || Изображение отправлено || Görsel gönderildi
+Imagen lista: escribe tu pregunta (opcional) y envía. || Image ready: write your question (optional) and send. || Изображение готово: напишите вопрос (необязательно) и отправьте. || Görsel hazır: sorunuzu yazın (isteğe bağlı) ve gönderin.
+Impacto MRR || MRR impact || Влияние на MRR || MRR etkisi
+Importe (EUR) || Amount (EUR) || Сумма (EUR) || Tutar (EUR)
+Incluye fin de periodos de prueba || Includes trial period endings || Включая окончания пробных периодов || Deneme sürelerinin bitişleri dahil
+Incluye {0}. || Includes {0}. || Включает {0}. || {0} dahildir.
+Indexar documentos || Index documents || Индексировать документы || Belgeleri dizinle
+Indica el motivo del acceso (queda en auditoría). || Give the reason for access (logged in the audit trail). || Укажите причину доступа (записывается в аудит). || Erişim nedenini belirtin (denetime kaydedilir).
+Indica el nombre de la empresa. || Enter the company name. || Укажите название компании. || Şirket adını girin.
+Indica el nombre de tu empresa. || Enter your company name. || Укажите название вашей компании. || Şirketinizin adını girin.
+Indica el nombre del cliente. || Enter the client's name. || Укажите имя клиента. || Müşterinin adını girin.
+Indica el nombre del contacto. || Enter the contact's name. || Укажите имя контакта. || Kişinin adını girin.
+Indica el nombre del miembro. || Enter the member's name. || Укажите имя участника. || Üyenin adını girin.
+Indica el nombre del plan. || Enter the plan name. || Укажите название тарифа. || Plan adını girin.
+Indica el nombre. || Enter the name. || Укажите имя. || Adı girin.
+Indica el precio especial. || Enter the special price. || Укажите особую цену. || Özel fiyatı girin.
+Indica el servicio. || Enter the service. || Укажите услугу. || Hizmeti girin.
+Indica la persona de contacto. || Enter the contact person. || Укажите контактное лицо. || İlgili kişiyi girin.
+Indica que la cuenta necesita revisión de cuota o pago. || Flags that the account needs a quota or payment review. || Отмечает, что аккаунту нужна проверка квоты или оплаты. || Hesabın kota veya ödeme incelemesi gerektirdiğini belirtir.
+Indica tu nombre. || Enter your name. || Укажите ваше имя. || Adınızı girin.
+Indica un número de días entre 0 y 365. || Enter a number of days between 0 and 365. || Укажите число дней от 0 до 365. || 0 ile 365 arasında bir gün sayısı girin.
+Indica un precio válido (0 = gratis). || Enter a valid price (0 = free). || Укажите корректную цену (0 = бесплатно). || Geçerli bir fiyat girin (0 = ücretsiz).
+Indicaciones de tono y estilo que el agente cumple siempre. Pulsa una sugerencia para añadirla o escribe las tuyas, una por línea. || Tone and style rules the agent always follows. Tap a suggestion to add it or write your own, one per line. || Правила тона и стиля, которые агент всегда соблюдает. Нажмите на подсказку, чтобы добавить её, или напишите свои — по одному в строке. || Asistanın her zaman uyduğu ton ve üslup kuralları. Eklemek için bir öneriye dokunun veya her satıra bir tane olacak şekilde kendinizinkini yazın.
+Indicadores clave || Key metrics || Ключевые показатели || Temel göstergeler
+Indicadores de agentes || Agent metrics || Показатели агентов || Asistan göstergeleri
+Indicadores de canales || Channel metrics || Показатели каналов || Kanal göstergeleri
+Indicadores de cobro || Billing metrics || Показатели оплат || Tahsilat göstergeleri
+Indicadores de la agenda || Calendar metrics || Показатели календаря || Ajanda göstergeleri
+Indicadores de suscripción || Subscription metrics || Показатели подписок || Abonelik göstergeleri
+Indicadores ejecutivos || Executive metrics || Ключевые показатели для руководства || Yönetici göstergeleri
+Información básica y línea de WhatsApp Business desde la que operará. || Basic info and the WhatsApp Business line it will use. || Основная информация и линия WhatsApp Business, с которой он будет работать. || Temel bilgiler ve kullanacağı WhatsApp Business hattı.
+Informe exportado (cifras estimadas). || Report exported (estimated figures). || Отчёт экспортирован (оценочные данные). || Rapor dışa aktarıldı (tahmini rakamlar).
+Ingresos MRR vs. costo de inferencia || MRR revenue vs. inference cost || Доход MRR и затраты на инференс || MRR geliri ve çıkarım maliyeti
+Ingresos previstos (7 días) || Expected revenue (7 days) || Ожидаемый доход (7 дней) || Beklenen gelir (7 gün)
+Ingresos recurrentes, volumen agregado de mensajería en WhatsApp, costos de inferencia y salud de nodos. || Recurring revenue, total WhatsApp message volume, inference costs and node health. || Регулярный доход, общий объём сообщений в WhatsApp, затраты на инференс и состояние узлов. || Yinelenen gelir, toplam WhatsApp mesaj hacmi, çıkarım maliyetleri ve düğüm sağlığı.
+Iniciar sesión || Sign in || Войти || Giriş yap
+Iniciar sesión · Vestra AI || Sign in · Vestra AI || Вход · Vestra AI || Giriş · Vestra AI
+Instrucciones del sistema || System instructions || Системные инструкции || Sistem talimatları
+Integraciones conectadas || Connected integrations || Подключённые интеграции || Bağlı entegrasyonlar
+Integraciones de la plataforma || Platform integrations || Интеграции платформы || Platform entegrasyonları
+Intención || Intent || Намерение || Niyet
+Interés || Interest || Интерес || İlgi
+Interés detectado || Detected interest || Выявленный интерес || Tespit edilen ilgi
+Introduce un email válido. || Enter a valid email. || Введите корректный email. || Geçerli bir e-posta girin.
+Invitación creada (pendiente de envío). || Invitation created (pending sending). || Приглашение создано (ожидает отправки). || Davet oluşturuldu (gönderilmeyi bekliyor).
+Invitación creada. || Invitation created. || Приглашение создано. || Davet oluşturuldu.
+Invitación pendiente || Pending invitation || Ожидающее приглашение || Bekleyen davet
+Invitar administrador || Invite admin || Пригласить администратора || Yönetici davet et
+Invitar miembro || Invite member || Пригласить участника || Üye davet et
+Ir a mi panel || Go to my dashboard || Перейти в мою панель || Panelime git
+LLM {0} + Meta API {1} (estimado) || LLM {0} + Meta API {1} (estimated) || LLM {0} + Meta API {1} (оценка) || LLM {0} + Meta API {1} (tahmini)
+La URL debe empezar por https:// || The URL must start with https:// || URL должен начинаться с https:// || URL https:// ile başlamalı
+La agenda de citas y los contactos se guardan en la base de datos de Vestra, separados por negocio: no necesitas conectar ningún servicio externo. || Appointments and contacts are stored in Vestra's database, separated by business: you don't need to connect any external service. || Записи и контакты хранятся в базе данных Vestra отдельно для каждого бизнеса: подключать внешние сервисы не нужно. || Randevular ve kişiler, işletmeye göre ayrılmış şekilde Vestra veritabanında saklanır: harici bir hizmet bağlamanıza gerek yok.
+La cita no existe en tu organización. || The appointment does not exist in your organisation. || Записи нет в вашей организации. || Randevu kuruluşunuzda yok.
+La contraseña debe tener al menos 6 caracteres. || The password must have at least 6 characters. || Пароль должен содержать не менее 6 символов. || Şifre en az 6 karakter olmalı.
+La conversación no existe en tu organización. || The conversation does not exist in your organisation. || Разговора нет в вашей организации. || Konuşma kuruluşunuzda yok.
+La conversación se devolvió al agente de IA. || The conversation was handed back to the AI agent. || Разговор возвращён ИИ-агенту. || Konuşma yapay zeka asistanına geri verildi.
+La conversación vuelve al agente de IA. || The conversation goes back to the AI agent. || Разговор возвращается ИИ-агенту. || Konuşma yapay zeka asistanına döner.
+La cuenta pasará a estar en prueba gratis durante los días que indiques. || The account will be on a free trial for the number of days you set. || Аккаунт будет в бесплатном пробном периоде указанное число дней. || Hesap, belirttiğiniz gün sayısı boyunca ücretsiz denemede olacak.
+La cuenta vuelve a operar con normalidad. || The account is back to normal operation. || Аккаунт снова работает в обычном режиме. || Hesap normal çalışmaya döndü.
+La empresa no existe. || The company does not exist. || Компания не существует. || Şirket yok.
+La función agent-chat no está publicada en Supabase todavía. || The agent-chat function is not published in Supabase yet. || Функция agent-chat ещё не опубликована в Supabase. || agent-chat işlevi henüz Supabase'de yayınlanmadı.

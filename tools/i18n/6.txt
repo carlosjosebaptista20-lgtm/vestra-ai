@@ -1,0 +1,45 @@
+Gasto real en OpenAI || Real OpenAI spend || Реальные расходы OpenAI || Gerçek OpenAI harcaması
+Tokens que tus agentes han usado de verdad este mes, por empresa. Lo registra el servidor en cada respuesta. || Tokens your agents actually used this month, by company. The server records it on every reply. || Токены, реально израсходованные агентами в этом месяце, по компаниям. Сервер записывает их при каждом ответе. || Asistanlarınızın bu ay gerçekten kullandığı token'lar, şirkete göre. Sunucu her yanıtta kaydeder.
+Saldo y precios || Balance and prices || Баланс и цены || Bakiye ve fiyatlar
+Gasto este mes || Spend this month || Расходы за месяц || Bu ayki harcama
+Faltan los precios del modelo || Model prices missing || Не указаны цены модели || Model fiyatları eksik
+{0} llamadas a OpenAI || {0} OpenAI calls || {0} вызовов OpenAI || {0} OpenAI çağrısı
+Tokens reales (mes) || Real tokens (month) || Реальные токены (месяц) || Gerçek token (ay)
+Entrada {0} · salida {1} || Input {0} · output {1} || Вход {0} · выход {1} || Giriş {0} · çıkış {1}
+Saldo restante (aprox.) || Remaining balance (approx.) || Остаток баланса (прибл.) || Kalan bakiye (yaklaşık)
+Sin saldo apuntado || No balance entered || Баланс не указан || Bakiye girilmedi
+Gastado {0} de {1} desde el {2} || Spent {0} of {1} since {2} || Потрачено {0} из {1} с {2} || {2} tarihinden beri {1} bakiyenin {0} kadarı harcandı
+Apunta tu última recarga || Enter your last top-up || Укажите последнее пополнение || Son yüklemenizi girin
+Al ritmo actual || At the current rate || При текущем темпе || Mevcut hızla
++1 año || 1+ year || более года || 1 yıldan fazla
+{0} días || {0} days || {0} дн. || {0} gün
+Sin datos || No data || Нет данных || Veri yok
+{0}/día || {0}/day || {0}/день || {0}/gün
+Calculado con el gasto de los últimos 7 días || Based on spend over the last 7 days || По расходам за последние 7 дней || Son 7 günün harcamasına göre
+Te avisaremos en la campana al {0} % y al 100 %. || We'll alert you in the bell at {0}% and at 100%. || Мы предупредим вас в колокольчике при {0} % и при 100 %. || Zil simgesinde %{0} ve %100'de sizi uyaracağız.
+Llamadas || Calls || Вызовы || Çağrılar
+Gasto (USD) || Spend (USD) || Расходы (USD) || Harcama (USD)
+% del gasto || % of spend || % расходов || Harcamanın %'si
+Aún no hay consumo este mes. Aparecerá cuando tus agentes respondan. || No usage this month yet. It will appear when your agents reply. || В этом месяце расходов пока нет. Они появятся, когда агенты начнут отвечать. || Bu ay henüz kullanım yok. Asistanlarınız yanıt verdiğinde görünecek.
+OpenAI rechazó respuestas por saldo o límite el {0}. Revisa tu cuenta de OpenAI. || OpenAI rejected replies due to balance or limits on {0}. Check your OpenAI account. || OpenAI отклонил ответы из-за баланса или лимита {0}. Проверьте аккаунт OpenAI. || OpenAI {0} tarihinde bakiye veya sınır nedeniyle yanıtları reddetti. OpenAI hesabınızı kontrol edin.
+Configura los precios de tu modelo para ver el gasto en dólares (pulsa «Saldo y precios»). || Set your model's prices to see spend in dollars (click "Balance and prices"). || Укажите цены модели, чтобы видеть расходы в долларах (нажмите «Баланс и цены»). || Harcamayı dolar olarak görmek için model fiyatlarını girin ("Bakiye ve fiyatlar"a tıklayın).
+Apunta el saldo que cargaste en OpenAI para recibir un aviso antes de que se acabe. || Enter the balance you loaded in OpenAI to get an alert before it runs out. || Укажите баланс, пополненный в OpenAI, чтобы получить предупреждение до его окончания. || Bitmeden uyarı almak için OpenAI'ye yüklediğiniz bakiyeyi girin.
+Saldo y precios de OpenAI || OpenAI balance and prices || Баланс и цены OpenAI || OpenAI bakiyesi ve fiyatları
+OpenAI no deja consultar tu saldo desde fuera. Apunta lo que cargaste y desde cuándo, y Vestra te avisará según lo que gasten tus agentes. Los precios están en la página de precios de OpenAI para tu modelo. || OpenAI doesn't let apps check your balance. Enter what you loaded and since when, and Vestra will alert you based on what your agents spend. Prices are on OpenAI's pricing page for your model. || OpenAI не позволяет проверять баланс извне. Укажите сумму пополнения и дату, и Vestra предупредит вас по расходам агентов. Цены вашей модели есть на странице цен OpenAI. || OpenAI bakiyenizin dışarıdan sorgulanmasına izin vermez. Yüklediğiniz tutarı ve tarihini girin; Vestra asistanlarınızın harcamasına göre sizi uyarır. Fiyatlar, modelinizin OpenAI fiyat sayfasında yer alır.
+Precio entrada (USD / 1M tokens) || Input price (USD / 1M tokens) || Цена входа (USD / 1M токенов) || Giriş fiyatı (USD / 1M token)
+Precio salida (USD / 1M tokens) || Output price (USD / 1M tokens) || Цена выхода (USD / 1M токенов) || Çıkış fiyatı (USD / 1M token)
+Saldo cargado en OpenAI (USD) || Balance loaded in OpenAI (USD) || Пополнено в OpenAI (USD) || OpenAI'ye yüklenen bakiye (USD)
+Vacío = sin aviso de saldo. || Empty = no balance alert. || Пусто = без предупреждения о балансе. || Boş = bakiye uyarısı yok.
+Fecha de esa recarga || Date of that top-up || Дата пополнения || Yükleme tarihi
+Avisarme al (%) || Alert me at (%) || Предупредить при (%) || Şu oranda uyar (%)
+Saldo y precios guardados. || Balance and prices saved. || Баланс и цены сохранены. || Bakiye ve fiyatlar kaydedildi.
+Estimación por mensajes con tarifas de referencia. El gasto real de OpenAI está arriba. || Estimate by messages at reference rates. Real OpenAI spend is above. || Оценка по сообщениям по справочным тарифам. Реальные расходы OpenAI — выше. || Referans fiyatlarla mesaj bazlı tahmin. Gerçek OpenAI harcaması yukarıda.
+Gasto real en OpenAI este mes: ${0} ({1} tokens). || Real OpenAI spend this month: ${0} ({1} tokens). || Реальные расходы OpenAI за месяц: ${0} ({1} токенов). || Bu ay gerçek OpenAI harcaması: ${0} ({1} token).
+Para ver el gasto real en OpenAI, configura los precios del modelo en Consumo de IA. || To see real OpenAI spend, set the model prices in AI usage. || Чтобы видеть реальные расходы OpenAI, укажите цены модели в разделе «Расход ИИ». || Gerçek OpenAI harcamasını görmek için Yapay zeka kullanımı bölümünde model fiyatlarını girin.
+Solo el administrador maestro. || Master admin only. || Только для главного администратора. || Yalnızca ana yönetici.
+El aviso debe estar entre 10 y 100 %. || The alert must be between 10 and 100%. || Порог должен быть от 10 до 100 %. || Uyarı %10 ile %100 arasında olmalı.
+Fecha de recarga no válida. || Invalid top-up date. || Неверная дата пополнения. || Geçersiz yükleme tarihi.
+{0}: indica un número positivo. || {0}: enter a positive number. || {0}: укажите положительное число. || {0}: pozitif bir sayı girin.
+Precio de entrada || Input price || Цена входа || Giriş fiyatı
+Precio de salida || Output price || Цена выхода || Çıkış fiyatı
+Saldo || Balance || Баланс || Bakiye

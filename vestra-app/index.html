@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Vestra AI</title>
+  <script>try{if(localStorage.getItem('vestra:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+
+    <!-- Panel de marca -->
+    <section class="hidden lg:flex flex-col justify-between p-gutter-xl bg-azul-noche text-light-on-primary">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></div>
+        <span class="font-headline text-title-sm">Vestra AI</span>
+      </div>
+      <div class="flex flex-col gap-gutter-base max-w-md">
+        <h1 class="font-headline text-display-lg">Agentes de IA para WhatsApp, con control total.</h1>
+        <p class="font-body text-body-md text-lavanda">Atiende, cualifica y agenda 24/7. Supervisa cada conversación, el consumo y los resultados desde un solo panel.</p>
+      </div>
+      <p class="font-mono text-mono-sm text-lavanda">v<span data-version></span></p>
+    </section>
+
+    <!-- Formulario -->
+    <main class="flex items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between lg:hidden">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary"><i data-lucide="sparkles" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></div>
+            <span class="font-headline text-title-sm">Vestra AI</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="form-title" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Iniciar sesión</h2>
+          <p id="form-sub" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Accede a tu panel de agentes de IA.</p>
+        </div>
+
+        <form id="login-form" novalidate class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-base">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Email</span>
+            <input name="email" type="email" autocomplete="username" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="flex items-center justify-between"><span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Contraseña</span>
+              <button type="button" id="forgot-btn" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">¿La olvidaste?</button></span>
+            <div class="relative">
+              <input name="password" type="password" autocomplete="current-password" required minlength="6" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm pr-10 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" id="toggle-pw" aria-label="Mostrar contraseña" class="absolute right-2 top-1/2 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted"><i data-lucide="eye" class="w-4 h-4 stroke-[1.75]"></i></button>
+            </div>
+          </label>
+          <p id="login-error" hidden role="alert" class="font-body text-body-sm text-error"></p>
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change disabled:opacity-50">
+            <span>Entrar</span><i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <form id="signup-form" hidden novalidate class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-base">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Tu nombre</span>
+            <input name="name" type="text" autocomplete="name" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Nombre de tu empresa</span>
+            <input name="company" type="text" autocomplete="organization" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Email</span>
+            <input name="email" type="email" autocomplete="username" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Contraseña (mínimo 6 caracteres)</span>
+            <input name="password" type="password" autocomplete="new-password" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <p id="signup-msg" hidden role="alert" class="font-body text-body-sm"></p>
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change disabled:opacity-50"><span>Empezar prueba gratis</span><i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></button>
+        </form>
+
+        <form id="company-form" hidden novalidate class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-base">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Nombre de tu empresa</span>
+            <input name="company" type="text" autocomplete="organization" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <p id="company-msg" hidden role="alert" class="font-body text-body-sm text-error"></p>
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change disabled:opacity-50"><span>Crear mi empresa</span><i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></button>
+        </form>
+
+        <form id="newpass-form" hidden novalidate class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-base">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Nueva contraseña (mínimo 6 caracteres)</span>
+            <input name="password" type="password" autocomplete="new-password" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <p id="newpass-msg" hidden role="alert" class="font-body text-body-sm"></p>
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change disabled:opacity-50"><span>Guardar contraseña</span></button>
+        </form>
+
+        <p id="auth-switch" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-center"></p>
+        <div id="lang-box" class="flex items-center justify-center gap-gutter-sm font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted"><i data-lucide="languages" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></div>
+
+        <form id="reset-form" hidden novalidate class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-base">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Email de tu cuenta</span>
+            <input name="email" type="email" required class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <p id="reset-msg" hidden role="status" class="font-body text-body-sm"></p>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button type="button" id="back-login" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Volver al inicio de sesión</button>
+            <button type="submit" class="px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover font-label text-label-lg">Enviar enlace</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/i18n.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/session.js"></script>
+  <script src="assets/js/adapters/supabase.js"></script>
+  <script src="assets/js/services/base.js"></script>
+  <script src="assets/js/integrations/registry.js"></script>
+  <script src="assets/js/services/auth.js"></script>
+  <script src="assets/js/components/ui.js"></script>
+  <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+"{0}" activado. Responderá cuando su canal de WhatsApp esté conectado. || "{0}" activated. It will reply once its WhatsApp channel is connected. || «{0}» активирован. Он начнёт отвечать, когда будет подключён канал WhatsApp. || "{0}" etkinleştirildi. WhatsApp kanalı bağlandığında yanıt verecek.
+"{0}" en pausa. || "{0}" paused. || «{0}» приостановлен. || "{0}" duraklatıldı.
+% del costo || % of cost || % от затрат || maliyetin %'si
+(prueba {0} días) || ({0}-day trial) || (пробный период {0} дн.) || ({0} günlük deneme)
+(sin conectar) || (not connected) || (не подключено) || (bağlı değil)
+(suspendida) || (suspended) || (приостановлена) || (askıya alındı)
+(tú) || (you) || (вы) || (siz)
+, solo visibles para tu negocio. || , visible only to your business. || , видны только вашему бизнесу. || , yalnızca işletmeniz görebilir.
+, tipo de evento y datos de la conversación. Las ejecuciones y errores se mostrarán aquí. || , event type and conversation data. Runs and errors will appear here. || , тип события и данные разговора. Запуски и ошибки будут показаны здесь. || , olay türü ve konuşma verileri. Çalıştırmalar ve hatalar burada görünecek.
+0 = la prueba termina ahora. || 0 = the trial ends now. || 0 = пробный период заканчивается сейчас. || 0 = deneme şimdi biter.
+0 = sin prueba (activa desde hoy). || 0 = no trial (active from today). || 0 = без пробного периода (активна с сегодняшнего дня). || 0 = deneme yok (bugünden itibaren aktif).
+0.3 · Preciso || 0.3 · Precise || 0.3 · Точный || 0.3 · Kesin
+1 día antes || 1 day before || За 1 день || 1 gün önce
+1 hora antes || 1 hour before || За 1 час || 1 saat önce
+1. Identidad y canal || 1. Identity and channel || 1. Профиль и канал || 1. Kimlik ve kanal
+2 horas antes || 2 hours before || За 2 часа || 2 saat önce
+2. Personalidad y comportamiento || 2. Personality and behaviour || 2. Характер и поведение || 2. Kişilik ve davranış
+3 horas antes || 3 hours before || За 3 часа || 3 saat önce
+3. Conocimiento y reglas de derivación || 3. Knowledge and handoff rules || 3. Знания и правила передачи || 3. Bilgi ve devretme kuralları
+30 días || 30 days || 30 дней || 30 gün
+30 minutos antes || 30 minutes before || За 30 минут || 30 dakika önce
+4. Tipo, herramientas, servicios y horario || 4. Type, tools, services and hours || 4. Тип, инструменты, услуги и график || 4. Tür, araçlar, hizmetler ve çalışma saatleri
+7 días || 7 days || 7 дней || 7 gün
+90 días || 90 days || 90 дней || 90 gün
+ARR estimado {0} · {1} cuentas facturables || Estimated ARR {0} · {1} billable accounts || Оценка ARR {0} · {1} платных аккаунтов || Tahmini ARR {0} · {1} faturalanabilir hesap
+Abrir agente || Open agent || Открыть агента || Asistanı aç
+Abrir conversación || Open conversation || Открыть разговор || Konuşmayı aç
+Abrir menú || Open menu || Открыть меню || Menüyü aç
+Accede a tu panel de agentes de IA. || Sign in to your AI agents dashboard. || Войдите в панель ваших ИИ-агентов. || Yapay zeka asistanları panelinize giriş yapın.
+Acceder como cliente || Access as client || Войти как клиент || Müşteri olarak eriş
+Acceso restringido al panel de administración maestra. || Restricted access to the master admin panel. || Доступ к главной панели администратора ограничен. || Ana yönetim paneline erişim kısıtlıdır.
+Acceso retirado. || Access removed. || Доступ отозван. || Erişim kaldırıldı.
+Acceso total, incluida la configuración global y el equipo. || Full access, including global settings and the team. || Полный доступ, включая глобальные настройки и команду. || Genel ayarlar ve ekip dahil tam erişim.
+Acciones del panel maestro vía Edge Functions con auditoría. || Master panel actions via audited Edge Functions. || Действия главной панели через Edge Functions с аудитом. || Ana panel işlemleri denetimli Edge Functions ile.
+Acción || Action || Действие || İşlem
+Activar (fin de prueba) || Activate (end trial) || Активировать (завершить пробный период) || Etkinleştir (denemeyi bitir)
+Activar cuenta || Activate account || Активировать аккаунт || Hesabı etkinleştir
+Actividad reciente de conversaciones || Recent conversation activity || Последняя активность разговоров || Son konuşma etkinliği
+Actividad y soporte || Activity and support || Активность и поддержка || Etkinlik ve destek
+Activos (4) || Active (4) || Активные (4) || Aktif (4)
+Actualizar el método de pago || Update payment method || Обновить способ оплаты || Ödeme yöntemini güncelle
+Add-on mensual (€) || Monthly add-on (€) || Ежемесячное дополнение (€) || Aylık ek paket (€)
+Adjuntar imagen || Attach image || Прикрепить изображение || Görsel ekle
+Admin maestro || Master admin || Главный админ || Ana yönetici
+Administra tu suscripción activa, método de pago corporativo e historial de facturas emitidas. || Manage your active subscription, company payment method and invoice history. || Управляйте активной подпиской, корпоративным способом оплаты и историей счетов. || Aktif aboneliğinizi, kurumsal ödeme yönteminizi ve fatura geçmişinizi yönetin.
+Administra tus asistentes conversacionales, su número de WhatsApp vinculado, personalidad y reglas de derivación. || Manage your conversational assistants, their linked WhatsApp number, personality and handoff rules. || Управляйте вашими ассистентами, привязанным номером WhatsApp, характером и правилами передачи. || Sohbet asistanlarınızı, bağlı WhatsApp numaralarını, kişiliklerini ve devretme kurallarını yönetin.
+Afecta a la cuenta de {0}. La acción queda registrada en auditoría. || Affects the account of {0}. The action is logged in the audit trail. || Затрагивает аккаунт {0}. Действие записывается в журнал аудита. || {0} hesabını etkiler. İşlem denetim kaydına yazılır.
+Agenda (manual) || Calendar (manual) || Календарь (вручную) || Ajanda (manuel)
+Agenda de citas || Appointments calendar || Календарь записей || Randevu ajandası
+Agenda de citas · Vestra AI || Appointments · Vestra AI || Записи · Vestra AI || Randevular · Vestra AI
+Agente IA || AI agent || ИИ-агент || Yapay zeka asistanı
+Agente asignado || Assigned agent || Назначенный агент || Atanan asistan
+Agente de citas || Appointments agent || Агент записи || Randevu asistanı
+Agente de información || Information agent || Информационный агент || Bilgi asistanı
+Agente de ventas || Sales agent || Агент продаж || Satış asistanı
+Agente eliminado. || Agent deleted. || Агент удалён. || Asistan silindi.
+Agente guardado y activado correctamente en el canal de WhatsApp seleccionado. || Agent saved and activated on the selected WhatsApp channel. || Агент сохранён и активирован на выбранном канале WhatsApp. || Asistan kaydedildi ve seçilen WhatsApp kanalında etkinleştirildi.
+Agente guardado y activado en el canal de WhatsApp seleccionado. || Agent saved and activated on the selected WhatsApp channel. || Агент сохранён и активирован на выбранном канале WhatsApp. || Asistan kaydedildi ve seçilen WhatsApp kanalında etkinleştirildi.
+Agente guardado y marcado como activo. Empezará a responder cuando WhatsApp Cloud API esté conectado. || Agent saved and marked as active. It will start replying once WhatsApp Cloud API is connected. || Агент сохранён и отмечен как активный. Он начнёт отвечать после подключения WhatsApp Cloud API. || Asistan kaydedildi ve aktif olarak işaretlendi. WhatsApp Cloud API bağlandığında yanıt vermeye başlayacak.
+Agente no encontrado. || Agent not found. || Агент не найден. || Asistan bulunamadı.
+Agente pausado. || Agent paused. || Агент приостановлен. || Asistan duraklatıldı.
+Agente reanudado. || Agent resumed. || Агент возобновлён. || Asistan devam ettirildi.
+Agentes (vacío = ilimitado) || Agents (empty = unlimited) || Агенты (пусто = без ограничений) || Asistanlar (boş = sınırsız)
+Agentes activos || Active agents || Активные агенты || Aktif asistanlar
+Agentes asignados || Assigned agents || Назначенные агенты || Atanan asistanlar
+Agentes de IA || AI agents || ИИ-агенты || Yapay zeka asistanları
+Agentes de IA ({0} activos / {1}) || AI agents ({0} active / {1}) || ИИ-агенты ({0} активных / {1}) || Yapay zeka asistanları ({0} aktif / {1})
+Agentes de IA para WhatsApp, con control total. || AI agents for WhatsApp, fully under your control. || ИИ-агенты для WhatsApp под вашим полным контролем. || WhatsApp için tam kontrolünüzde yapay zeka asistanları.
+Agentes de IA · Vestra AI || AI agents · Vestra AI || ИИ-агенты · Vestra AI || Yapay zeka asistanları · Vestra AI
+Agentes desplegados || Deployed agents || Развёрнутые агенты || Yayındaki asistanlar
+Agentes ilimitados || Unlimited agents || Без ограничения агентов || Sınırsız asistan
+Agentes totales || Total agents || Всего агентов || Toplam asistan
+Agentes vinculados || Linked agents || Связанные агенты || Bağlı asistanlar
+Agentes · Vestra AI || Agents · Vestra AI || Агенты · Vestra AI || Asistanlar · Vestra AI
+Ahora estás en el plan {0}. || You are now on the {0} plan. || Теперь у вас тариф {0}. || Artık {0} planındasınız.
+Ahora le quedan {0} {1} (termina el {2}). || {0} {1} left now (ends on {2}). || Теперь осталось {0} {1} (заканчивается {2}). || Şimdi {0} {1} kaldı ({2} tarihinde bitiyor).
+Aislamiento por || Isolation by || Изоляция по || Ayırma ölçütü:
+Ajusta el tono de voz, las instrucciones del sistema y el saludo inicial. || Adjust the tone of voice, system instructions and opening greeting. || Настройте тон, системные инструкции и приветствие. || Ses tonunu, sistem talimatlarını ve karşılama mesajını ayarlayın.
+Ajustar cuota || Adjust quota || Изменить квоту || Kotayı ayarla
+Ajustar plan || Adjust plan || Изменить тариф || Planı ayarla
+Ajuste de cuota a {0} mensajes || Quota adjusted to {0} messages || Квота изменена на {0} сообщений || Kota {0} mesaja ayarlandı
+Al final || At the end || В конце || Sonunda
+Almacenamiento de documentos || Document storage || Хранилище документов || Belge depolama
+Almacenamiento de documentos (MB) || Document storage (MB) || Хранилище документов (МБ) || Belge depolama (MB)
+Alta de cliente || New client || Новый клиент || Yeni müşteri
+Amigo, cliente fundador… || Friend, founding customer… || Друг, первый клиент… || Arkadaş, kurucu müşteri…
+Analítica y Cuenta || Analytics and Account || Аналитика и аккаунт || Analitik ve Hesap
+Aparece en la campana del panel con cliente, servicio y hora. || Shows in the panel bell with client, service and time. || Появляется в колокольчике панели с клиентом, услугой и временем. || Panel zilinde müşteri, hizmet ve saatle görünür.
+Aparecerán aquí cuando se emita el primer cobro. || They will appear here once the first charge is made. || Появятся здесь после первого списания. || İlk tahsilat yapıldığında burada görünecek.
+Aparecerán aquí cuando tus agentes empiecen a atender por WhatsApp. || They will appear here once your agents start answering on WhatsApp. || Появятся здесь, когда ваши агенты начнут отвечать в WhatsApp. || Asistanlarınız WhatsApp'ta yanıt vermeye başladığında burada görünecek.
+Aplicar ajuste || Apply adjustment || Применить изменение || Ayarı uygula
+Archivar plan || Archive plan || Архивировать тариф || Planı arşivle
+Archivos rechazados || Rejected files || Отклонённые файлы || Reddedilen dosyalar
+Arrastra archivos aquí o haz clic para seleccionarlos || Drag files here or click to select them || Перетащите файлы сюда или нажмите, чтобы выбрать || Dosyaları buraya sürükleyin veya seçmek için tıklayın
+Asigna un número de WhatsApp antes de activar el agente. || Assign a WhatsApp number before activating the agent. || Назначьте номер WhatsApp перед активацией агента. || Asistanı etkinleştirmeden önce bir WhatsApp numarası atayın.
+Asigna un número de WhatsApp para activarlo. || Assign a WhatsApp number to activate it. || Назначьте номер WhatsApp, чтобы активировать его. || Etkinleştirmek için bir WhatsApp numarası atayın.
+Asignar más tarde || Assign later || Назначить позже || Daha sonra ata
+Atención al cliente y soporte || Customer service and support || Обслуживание клиентов и поддержка || Müşteri hizmetleri ve destek
+Atiende incidencias de clientes con control de prioridad, responsable y tiempo de respuesta (SLA). || Handle client issues with priority, owner and response time (SLA) tracking. || Обрабатывайте обращения клиентов с приоритетом, ответственным и сроком ответа (SLA). || Müşteri sorunlarını öncelik, sorumlu ve yanıt süresi (SLA) takibiyle yönetin.
+Atiende, cualifica y agenda 24/7. Supervisa cada conversación, el consumo y los resultados desde un solo panel. || Answer, qualify and book 24/7. Monitor every conversation, usage and results from one panel. || Отвечайте, квалифицируйте и записывайте 24/7. Следите за каждым разговором, расходом и результатами в одной панели. || 7/24 yanıtlayın, nitelendirin ve randevu alın. Her konuşmayı, kullanımı ve sonuçları tek panelden izleyin.
+Auditoría || Audit log || Аудит || Denetim
+Auditoría · Vestra AI || Audit log · Vestra AI || Аудит · Vestra AI || Denetim · Vestra AI
+Autenticación, base de datos PostgreSQL con RLS por organization_id, Storage y Realtime. || Authentication, PostgreSQL database with RLS by organization_id, Storage and Realtime. || Аутентификация, база PostgreSQL с RLS по organization_id, Storage и Realtime. || Kimlik doğrulama, organization_id'ye göre RLS'li PostgreSQL veritabanı, Storage ve Realtime.
+Auto-recarga desactivada || Auto-recharge off || Автопополнение выключено || Otomatik yükleme kapalı
+Automatizaciones configuradas || Configured automations || Настроенные автоматизации || Yapılandırılmış otomasyonlar
+Automatizaciones · Vestra AI || Automations · Vestra AI || Автоматизации · Vestra AI || Otomasyonlar · Vestra AI
+Automatización || Automation || Автоматизация || Otomasyon
+Automatización actualizada. || Automation updated. || Автоматизация обновлена. || Otomasyon güncellendi.
+Automatización creada (sin conectar). || Automation created (not connected). || Автоматизация создана (не подключена). || Otomasyon oluşturuldu (bağlı değil).
+Automatización deshabilitada. || Automation disabled. || Автоматизация отключена. || Otomasyon devre dışı bırakıldı.
+Automatización eliminada. || Automation deleted. || Автоматизация удалена. || Otomasyon silindi.
+Automatización habilitada. Se ejecutará cuando el motor esté conectado. || Automation enabled. It will run once the engine is connected. || Автоматизация включена. Она будет работать после подключения движка. || Otomasyon etkinleştirildi. Motor bağlandığında çalışacak.
+Automoción || Automotive || Автомобили || Otomotiv
+Avisarme de cada cita nueva || Notify me of every new appointment || Уведомлять о каждой новой записи || Her yeni randevuda bana bildir
+Avisarme de cada cliente nuevo || Notify me of every new client || Уведомлять о каждом новом клиенте || Her yeni müşteride bana bildir
+Avisos guardados. Se aplican a las citas nuevas y a las que cambien. || Alerts saved. They apply to new and changed appointments. || Уведомления сохранены. Применяются к новым и изменённым записям. || Bildirimler kaydedildi. Yeni ve değişen randevulara uygulanır.
+Avisos y recordatorios || Alerts and reminders || Уведомления и напоминания || Bildirimler ve hatırlatmalar
+Añadida a mano || Added manually || Добавлена вручную || Elle eklendi
+Añadir administradores requiere el servidor. Por ahora se da de alta desde el SQL de Supabase. || Adding admins requires the server. For now they are added from Supabase SQL. || Добавление администраторов требует сервера. Пока их добавляют через SQL в Supabase. || Yönetici eklemek sunucu gerektirir. Şimdilik Supabase SQL üzerinden eklenir.
+Añadir número || Add number || Добавить номер || Numara ekle
+Añadir número ({0}/{1}) || Add number ({0}/{1}) || Добавить номер ({0}/{1}) || Numara ekle ({0}/{1})
+Añadir número de WhatsApp || Add WhatsApp number || Добавить номер WhatsApp || WhatsApp numarası ekle
+Añadir servicio || Add service || Добавить услугу || Hizmet ekle
+Añádelos si quieres que el agente informe precios. || Add them if you want the agent to share prices. || Добавьте их, если хотите, чтобы агент сообщал цены. || Asistanın fiyat bildirmesini istiyorsanız ekleyin.
+Aún no hay contactos || No contacts yet || Контактов пока нет || Henüz kişi yok
+Aún no hay conversaciones || No conversations yet || Разговоров пока нет || Henüz konuşma yok
+Aún no hay documentos. || No documents yet. || Документов пока нет. || Henüz belge yok.
+Bandeja de WhatsApp || WhatsApp inbox || Входящие WhatsApp || WhatsApp gelen kutusu
+Base de conocimiento || Knowledge base || База знаний || Bilgi bankası
+Base de conocimiento (RAG) || Knowledge base (RAG) || База знаний (RAG) || Bilgi bankası (RAG)
+Base de conocimiento · Vestra AI || Knowledge base · Vestra AI || База знаний · Vestra AI || Bilgi bankası · Vestra AI
+Borrador (1) || Draft (1) || Черновик (1) || Taslak (1)
+Borrador creado. Completa la personalidad y el conocimiento. || Draft created. Complete the personality and knowledge. || Черновик создан. Заполните характер и знания. || Taslak oluşturuldu. Kişiliği ve bilgiyi tamamlayın.
+Borrador guardado. Actívalo cuando tenga un número asignado. || Draft saved. Activate it once it has a number assigned. || Черновик сохранён. Активируйте его, когда будет назначен номер. || Taslak kaydedildi. Numara atandığında etkinleştirin.
+Buscar acción, operador o recurso... || Search action, operator or resource... || Поиск действия, оператора или ресурса... || İşlem, operatör veya kaynak ara...
+Buscar agente o empresa... || Search agent or company... || Поиск агента или компании... || Asistan veya şirket ara...
+Buscar agentes || Search agents || Поиск агентов || Asistan ara
+Buscar cliente, teléfono o servicio... || Search client, phone or service... || Поиск клиента, телефона или услуги... || Müşteri, telefon veya hizmet ara...
+Buscar contacto o teléfono... || Search contact or phone... || Поиск контакта или телефона... || Kişi veya telefon ara...
+Buscar contactos || Search contacts || Поиск контактов || Kişi ara
+Buscar conversaciones || Search conversations || Поиск разговоров || Konuşma ara
+Buscar documento... || Search document... || Поиск документа... || Belge ara...
+Buscar empresa... || Search company... || Поиск компании... || Şirket ara...
+Buscar factura o empresa... || Search invoice or company... || Поиск счёта или компании... || Fatura veya şirket ara...
+Buscar número o empresa... || Search number or company... || Поиск номера или компании... || Numara veya şirket ara...
+Buscar por empresa, sector o dominio... || Search by company, sector or domain... || Поиск по компании, отрасли или домену... || Şirket, sektör veya alan adına göre ara...
+Buscar por nombre o canal... || Search by name or channel... || Поиск по имени или каналу... || Ad veya kanala göre ara...
+Buscar por nombre o servicio... || Search by name or service... || Поиск по имени или услуге... || Ad veya hizmete göre ara...
+CRM de Contactos y Leads || Contacts and Leads CRM || CRM контактов и лидов || Kişiler ve Potansiyel Müşteriler CRM
+Cada evento se enviará desde el backend (nunca desde el navegador) como POST firmado con || Each event will be sent from the backend (never from the browser) as a POST signed with || Каждое событие будет отправляться с сервера (никогда из браузера) как POST, подписанный || Her olay tarayıcıdan değil, sunucudan imzalı bir POST olarak gönderilecek; imza:
+Cada negocio conecta su propia cuenta de Google (OAuth). Los agentes de citas usan su calendario y su hoja; nunca los de otro cliente. || Each business connects its own Google account (OAuth). Appointment agents use its calendar and sheet, never another client's. || Каждый бизнес подключает свой аккаунт Google (OAuth). Агенты записи используют его календарь и таблицу, а не чужие. || Her işletme kendi Google hesabını (OAuth) bağlar. Randevu asistanları yalnızca o işletmenin takvimini ve tablosunu kullanır.
+Cada persona que reserva aparece en Contactos y Leads, sin duplicados. || Everyone who books appears in Contacts and Leads, without duplicates. || Каждый записавшийся появляется в «Контактах и лидах» без дублей. || Randevu alan herkes Kişiler ve Potansiyel Müşteriler'de, tekrarsız görünür.
+Cada servicio necesita una duración en minutos y un precio válido (o vacío). || Each service needs a duration in minutes and a valid price (or empty). || Каждой услуге нужна длительность в минутах и корректная цена (или пусто). || Her hizmetin dakika cinsinden süresi ve geçerli bir fiyatı (veya boş) olmalı.
+Cambia el filtro o la búsqueda. || Change the filter or search. || Измените фильтр или поиск. || Filtreyi veya aramayı değiştirin.
+Cambiar de plan || Change plan || Сменить тариф || Plan değiştir
+Cambiar de usuario || Switch user || Сменить пользователя || Kullanıcı değiştir
+Cambiar modo claro u oscuro || Toggle light or dark mode || Переключить светлую/тёмную тему || Açık/koyu modu değiştir
+Cambiar plan || Change plan || Сменить тариф || Plan değiştir
+Cambiar rol || Change role || Сменить роль || Rolü değiştir
+Cambios guardados. El agente queda en pausa. || Changes saved. The agent is paused. || Изменения сохранены. Агент приостановлен. || Değişiklikler kaydedildi. Asistan duraklatıldı.
+Canal de WhatsApp || WhatsApp channel || Канал WhatsApp || WhatsApp kanalı
+Canales WA || WA channels || Каналы WA || WA kanalları
+Canales WhatsApp || WhatsApp channels || Каналы WhatsApp || WhatsApp kanalları
+Canales WhatsApp · Vestra AI || WhatsApp channels · Vestra AI || Каналы WhatsApp · Vestra AI || WhatsApp kanalları · Vestra AI
+Canales de WhatsApp || WhatsApp channels || Каналы WhatsApp || WhatsApp kanalları
+Canales e integraciones || Channels and integrations || Каналы и интеграции || Kanallar ve entegrasyonlar
+Canales e integraciones · Vestra AI || Channels and integrations · Vestra AI || Каналы и интеграции · Vestra AI || Kanallar ve entegrasyonlar · Vestra AI
+Cancelaciones (30 días) || Cancellations (30 days) || Отмены (30 дней) || İptaller (30 gün)
+Cancelado (la cita se canceló o cambió). || Cancelled (the appointment was cancelled or changed). || Отменено (запись отменена или изменена). || İptal edildi (randevu iptal edildi veya değişti).
+Cancelar cita || Cancel appointment || Отменить запись || Randevuyu iptal et
+Candidatas a upgrade o add-on || Upgrade or add-on candidates || Кандидаты на повышение тарифа или дополнение || Yükseltme veya ek paket adayları
+Catálogo de planes y suscripciones || Plans and subscriptions catalogue || Каталог тарифов и подписок || Plan ve abonelik kataloğu
+Cerrar aviso || Close notice || Закрыть уведомление || Bildirimi kapat
+Cerrar menú || Close menu || Закрыть меню || Menüyü kapat
+Cerrar panel || Close panel || Закрыть панель || Paneli kapat
+Cerrar sesión || Sign out || Выйти || Çıkış yap
+Cerrar ventana || Close window || Закрыть окно || Pencereyi kapat
+Cita agendada || Appointment booked || Запись создана || Randevu alındı
+Cita cancelada. || Appointment cancelled. || Запись отменена. || Randevu iptal edildi.
+Cita completada. El contacto pasa a "Cliente". || Appointment completed. The contact becomes "Client". || Запись выполнена. Контакт становится «Клиентом». || Randevu tamamlandı. Kişi "Müşteri" oldu.
+Cita guardada en tu agenda. || Appointment saved to your calendar. || Запись сохранена в календаре. || Randevu ajandanıza kaydedildi.
+Cita no encontrada en tu organización. || Appointment not found in your organisation. || Запись не найдена в вашей организации. || Randevu kuruluşunuzda bulunamadı.
+Citas agendadas || Booked appointments || Записи || Alınan randevular
+Citas hoy || Appointments today || Записи сегодня || Bugünkü randevular
+Clave copiada. || Key copied. || Ключ скопирован. || Anahtar kopyalandı.
+Clave no encontrada. || Key not found. || Ключ не найден. || Anahtar bulunamadı.
+Clave revocada. || Key revoked. || Ключ отозван. || Anahtar iptal edildi.
+Claves API y webhooks || API keys and webhooks || API-ключи и вебхуки || API anahtarları ve webhook'lar
+Claves de proveedor (servidor) || Provider keys (server) || Ключи провайдеров (сервер) || Sağlayıcı anahtarları (sunucu)
+Claves para conectar tu CRM o sistemas externos con la API de Vestra. El secreto completo solo se muestra una vez, al crearla. || Keys to connect your CRM or external systems with the Vestra API. The full secret is shown only once, when created. || Ключи для подключения CRM или внешних систем к API Vestra. Полный секрет показывается только один раз — при создании. || CRM'inizi veya harici sistemleri Vestra API'ye bağlamak için anahtarlar. Tam gizli anahtar yalnızca oluşturulurken bir kez gösterilir.
+Clientes con mayor volumen || Highest-volume clients || Клиенты с наибольшим объёмом || En yüksek hacimli müşteriler
+Clientes · Vestra AI || Clients · Vestra AI || Клиенты · Vestra AI || Müşteriler · Vestra AI
+Clientes, planes, suscripciones, cuotas y modo soporte. || Clients, plans, subscriptions, quotas and support mode. || Клиенты, тарифы, подписки, квоты и режим поддержки. || Müşteriler, planlar, abonelikler, kotalar ve destek modu.
+Clínica / Salud || Clinic / Health || Клиника / Здоровье || Klinik / Sağlık
+Cobrado (histórico) || Collected (all time) || Получено (всего) || Tahsil edilen (toplam)
+Cobros fallidos || Failed charges || Неудачные списания || Başarısız tahsilatlar
+Como administrador de Vestra, el cambio se aplica al instante en esta empresa. || As a Vestra admin, the change applies instantly to this company. || Как администратор Vestra, изменение применяется к этой компании мгновенно. || Vestra yöneticisi olarak değişiklik bu şirkete anında uygulanır.
+Comparativa entre atención autónoma por IA y derivación a equipo humano || AI autonomous handling vs. handoff to the human team || Сравнение автономной работы ИИ и передачи команде || Yapay zekanın kendi başına yanıtı ile ekibe devretme karşılaştırması
+Conecta tu WhatsApp || Connect your WhatsApp || Подключите WhatsApp || WhatsApp'ınızı bağlayın
+Conectadas con Meta || Connected to Meta || Подключены к Meta || Meta'ya bağlı
+Conectado a la base de datos (Supabase) || Connected to the database (Supabase) || Подключено к базе данных (Supabase) || Veritabanına bağlı (Supabase)
+Conectar con Meta || Connect with Meta || Подключить к Meta || Meta ile bağlan
+Conectar la línea || Connect the line || Подключить линию || Hattı bağla
+Configura cuotas mensuales, precios por nivel y supervisa los cambios de suscripción en tiempo real. || Set monthly quotas and tier prices, and monitor subscription changes in real time. || Настраивайте ежемесячные квоты, цены тарифов и следите за изменениями подписок в реальном времени. || Aylık kotaları ve kademe fiyatlarını ayarlayın, abonelik değişikliklerini anlık izleyin.
+Configura tu agente || Set up your agent || Настройте агента || Asistanınızı kurun
+Configuración || Settings || Настройки || Ayarlar
+Configuración de la cuenta || Account settings || Настройки аккаунта || Hesap ayarları
+Configuración global || Global settings || Глобальные настройки || Genel ayarlar
+Configuración global · Vestra AI || Global settings · Vestra AI || Глобальные настройки · Vestra AI || Genel ayarlar · Vestra AI
+Configuración guardada. || Settings saved. || Настройки сохранены. || Ayarlar kaydedildi.
+Configuración pendiente || Setup pending || Настройка не завершена || Kurulum bekliyor
+Configuración · Vestra AI || Settings · Vestra AI || Настройки · Vestra AI || Ayarlar · Vestra AI
+Configurar agente · Vestra AI || Configure agent · Vestra AI || Настройка агента · Vestra AI || Asistanı yapılandır · Vestra AI
+Configurar avisos → || Set up alerts → || Настроить уведомления → || Bildirimleri ayarla →
+Confirma tu email: te enviamos un enlace al registrarte. || Confirm your email: we sent you a link when you signed up. || Подтвердите email: мы отправили ссылку при регистрации. || E-postanızı onaylayın: kaydolurken size bir bağlantı gönderdik.
+Confirmación de reserva por IA || AI booking confirmation || Подтверждение записи ИИ || Yapay zeka randevu onayı
+Confirmación y seguimiento de citas || Appointment confirmation and follow-up || Подтверждение и сопровождение записей || Randevu onayı ve takibi
+Confirmar cambio || Confirm change || Подтвердить изменение || Değişikliği onayla
+Conocimiento y Flujos || Knowledge and Flows || Знания и сценарии || Bilgi ve Akışlar
+Conservar las mías || Keep mine || Оставить мои || Benimkini koru
+Consola Maestra || Master Console || Главная консоль || Ana Konsol
+Consulta huecos libres y crea, busca o cancela citas en tu Agenda de Vestra. || Checks free slots and creates, finds or cancels appointments in your Vestra calendar. || Проверяет свободное время и создаёт, ищет или отменяет записи в календаре Vestra. || Vestra ajandanızda boş saatleri kontrol eder, randevu oluşturur, bulur veya iptal eder.
+Consultar ejecuciones || View runs || Просмотреть запуски || Çalıştırmaları görüntüle
+Consumo de IA || AI usage || Расход ИИ || Yapay zeka kullanımı
+Consumo de IA · Vestra AI || AI usage · Vestra AI || Расход ИИ · Vestra AI || Yapay zeka kullanımı · Vestra AI
+Consumo de mensajes || Message usage || Расход сообщений || Mesaj kullanımı
+Consumo de tokens, tasa de resolución y tiempo medio de respuesta || Token usage, resolution rate and average response time || Расход токенов, доля решённых и среднее время ответа || Token kullanımı, çözüm oranı ve ortalama yanıt süresi
+Consumo diario de mensajes || Daily message usage || Ежедневный расход сообщений || Günlük mesaj kullanımı
+Consumo mensual: {0}% de {1} msgs || Monthly usage: {0}% of {1} msgs || Расход за месяц: {0}% из {1} сообщ. || Aylık kullanım: {1} mesajın %{0}'i
+Consumo por modelo de IA || Usage by AI model || Расход по моделям ИИ || Yapay zeka modeline göre kullanım
+Consumo por organización || Usage by organisation || Расход по организациям || Kuruluşa göre kullanım
+Contacto actualizado. || Contact updated. || Контакт обновлён. || Kişi güncellendi.
+Contacto creado. || Contact created. || Контакт создан. || Kişi oluşturuldu.
+Contacto desconocido || Unknown contact || Неизвестный контакт || Bilinmeyen kişi
+Contacto eliminado. || Contact deleted. || Контакт удалён. || Kişi silindi.
+Contactos y Leads || Contacts and Leads || Контакты и лиды || Kişiler ve Potansiyel Müşteriler
+Contactos y leads · Vestra AI || Contacts and leads · Vestra AI || Контакты и лиды · Vestra AI || Kişiler ve potansiyel müşteriler · Vestra AI
+Contraseña || Password || Пароль || Şifre
+Contraseña (mínimo 6 caracteres) || Password (at least 6 characters) || Пароль (минимум 6 символов) || Şifre (en az 6 karakter)
+Contrato previsto || Expected contract || Ожидаемый контракт || Beklenen sözleşme
+Conversaciones totales || Total conversations || Всего разговоров || Toplam konuşma
+Conversaciones · Vestra AI || Conversations · Vestra AI || Разговоры · Vestra AI || Konuşmalar · Vestra AI
+Conversación derivada a humano || Conversation handed off to a human || Разговор передан человеку || Konuşma bir insana devredildi
+Conversación marcada como resuelta. || Conversation marked as resolved. || Разговор отмечен как решённый. || Konuşma çözüldü olarak işaretlendi.
+Conversación no encontrada. || Conversation not found. || Разговор не найден. || Konuşma bulunamadı.
+Conversación resuelta || Conversation resolved || Разговор решён || Konuşma çözüldü
+Copia informativa generada en el navegador. La factura con validez fiscal la emite el sistema de cobro. || Informational copy generated in the browser. The legally valid invoice is issued by the billing system. || Информационная копия, созданная в браузере. Официальный счёт выставляет платёжная система. || Tarayıcıda oluşturulan bilgilendirme kopyası. Yasal fatura ödeme sistemi tarafından kesilir.
+Copia tu clave ahora || Copy your key now || Скопируйте ключ сейчас || Anahtarınızı şimdi kopyalayın
+Costo IA + Meta || AI + Meta cost || Затраты ИИ + Meta || Yapay zeka + Meta maliyeti
+Costo IA + Meta ≈ {0}/mes || AI + Meta cost ≈ {0}/month || Затраты ИИ + Meta ≈ {0}/мес. || Yapay zeka + Meta maliyeti ≈ {0}/ay
+Costo LLM || LLM cost || Затраты LLM || LLM maliyeti
+Costo LLM (est.) || LLM cost (est.) || Затраты LLM (оценка) || LLM maliyeti (tah.)
+Costo Meta Cloud API (est.) || Meta Cloud API cost (est.) || Затраты Meta Cloud API (оценка) || Meta Cloud API maliyeti (tah.)
+Costo directo IA + Meta || Direct AI + Meta cost || Прямые затраты ИИ + Meta || Doğrudan yapay zeka + Meta maliyeti
+Costo por tipo de modelo || Cost by model type || Затраты по типу модели || Model türüne göre maliyet
+Costo sin ingreso || Cost without revenue || Затраты без дохода || Gelirsiz maliyet
+Costo total || Total cost || Общие затраты || Toplam maliyet
+Costos directos de IA y de WhatsApp frente a ingresos, por modelo y por cliente. Estimación con tarifas de referencia hasta conectar la facturación real de proveedores. || Direct AI and WhatsApp costs versus revenue, by model and by client. Estimated with reference rates until real provider billing is connected. || Прямые затраты на ИИ и WhatsApp в сравнении с доходом, по моделям и клиентам. Оценка по справочным тарифам до подключения реальных счетов провайдеров. || Model ve müşteriye göre gelire karşı doğrudan yapay zeka ve WhatsApp maliyetleri. Gerçek sağlayıcı faturaları bağlanana kadar referans fiyatlarla tahmin.
+Costos y márgenes || Costs and margins || Затраты и маржа || Maliyetler ve kâr marjları
+Costos y márgenes · Vestra AI || Costs and margins · Vestra AI || Затраты и маржа · Vestra AI || Maliyetler ve kâr marjları · Vestra AI
+Crea agentes para ver su consumo. || Create agents to see their usage. || Создайте агентов, чтобы видеть их расход. || Kullanımı görmek için asistan oluşturun.
+Crea tu cuenta en un minuto, sin tarjeta. Dentro te espera un agente de ejemplo listo para probar. || Create your account in a minute, no card needed. A sample agent ready to try is waiting inside. || Создайте аккаунт за минуту, без карты. Внутри вас ждёт готовый к тесту пример агента. || Hesabınızı bir dakikada, kartsız oluşturun. İçeride denemeye hazır örnek bir asistan sizi bekliyor.
+Crea tu primer agente de IA para atender por WhatsApp. || Create your first AI agent to answer on WhatsApp. || Создайте первого ИИ-агента для ответов в WhatsApp. || WhatsApp'ta yanıt verecek ilk yapay zeka asistanınızı oluşturun.
+Crea una para decidir qué eventos de tus agentes deben disparar procesos externos. || Create one to decide which agent events trigger external processes. || Создайте её, чтобы выбрать, какие события агентов запускают внешние процессы. || Hangi asistan olaylarının harici süreçleri tetikleyeceğine karar vermek için bir tane oluşturun.
+Creado "{0}" como borrador. || "{0}" created as a draft. || «{0}» создан как черновик. || "{0}" taslak olarak oluşturuldu.
+Crear agente || Create agent || Создать агента || Asistan oluştur
+Crear automatización || Create automation || Создать автоматизацию || Otomasyon oluştur
+Crear contacto || Create contact || Создать контакт || Kişi oluştur
+Crear empresa || Create company || Создать компанию || Şirket oluştur
+Crear invitación || Create invitation || Создать приглашение || Davet oluştur
+Crear mi empresa || Create my company || Создать мою компанию || Şirketimi oluştur
+Crear nuevo agente de IA || Create new AI agent || Создать нового ИИ-агента || Yeni yapay zeka asistanı oluştur
+Crear nuevo plan || Create new plan || Создать новый тариф || Yeni plan oluştur
+Crear plan || Create plan || Создать тариф || Plan oluştur
+Crear ticket || Create ticket || Создать тикет || Talep oluştur
+Crear ticket de soporte || Create support ticket || Создать тикет поддержки || Destek talebi oluştur
+Crear y configurar || Create and configure || Создать и настроить || Oluştur ve yapılandır
+Cualifica interesados, resuelve objeciones y registra cada lead. || Qualifies prospects, handles objections and records every lead. || Квалифицирует интересующихся, отвечает на возражения и сохраняет каждого лида. || İlgilenenleri nitelendirir, itirazları yanıtlar ve her potansiyel müşteriyi kaydeder.
+Cualificación de leads y agenda || Lead qualification and booking || Квалификация лидов и запись || Potansiyel müşteri nitelendirme ve randevu
+Cuando alguien nuevo escribe o reserva por primera vez. || When someone new writes or books for the first time. || Когда кто-то новый пишет или записывается впервые. || Yeni biri ilk kez yazdığında veya randevu aldığında.
+Cuenta gratis || Free account || Бесплатный аккаунт || Ücretsiz hesap
+Cuenta gratis · || Free account · || Бесплатный аккаунт · || Ücretsiz hesap ·
+Cuenta reactivada. || Account reactivated. || Аккаунт снова активен. || Hesap yeniden etkinleştirildi.
+Cuenta suspendida. || Account suspended. || Аккаунт приостановлен. || Hesap askıya alındı.
+Cuentas con cuota ≥ 80 % || Accounts with quota ≥ 80% || Аккаунты с квотой ≥ 80 % || Kotası ≥ %80 olan hesaplar
+Cuentas destacadas por volumen || Top accounts by volume || Крупнейшие аккаунты по объёму || Hacme göre öne çıkan hesaplar
+Cuota actualizada y registrada en auditoría. || Quota updated and logged in the audit trail. || Квота обновлена и записана в аудит. || Kota güncellendi ve denetime kaydedildi.
+Cuota ≥ 90 % || Quota ≥ 90% || Квота ≥ 90 % || Kota ≥ %90
+Cuándo enviar el recordatorio || When to send the reminder || Когда отправлять напоминание || Hatırlatma ne zaman gönderilsin
+Cómo se conectará || How it will connect || Как будет подключено || Nasıl bağlanacak
+Dashboard general || Overview dashboard || Общая панель || Genel pano
+Dashboard general · Vestra AI || Overview dashboard · Vestra AI || Общая панель · Vestra AI || Genel pano · Vestra AI
+Dashboard · Vestra AI || Dashboard · Vestra AI || Панель · Vestra AI || Pano · Vestra AI
+Datos actualizados. || Data updated. || Данные обновлены. || Veriler güncellendi.
+Datos reales en Supabase. Cada consulta pasa por las políticas RLS de PostgreSQL. || Real data in Supabase. Every query goes through PostgreSQL RLS policies. || Реальные данные в Supabase. Каждый запрос проходит через политики RLS PostgreSQL. || Supabase'de gerçek veriler. Her sorgu PostgreSQL RLS politikalarından geçer.
+Dedicado · SLA < 1 h || Dedicated · SLA < 1 h || Выделенная · SLA < 1 ч || Özel · SLA < 1 sa
+Define el evento y la URL del webhook que lo recibirá. La ejecución se activará cuando el motor de automatizaciones esté conectado. || Set the event and the webhook URL that will receive it. Runs will start once the automation engine is connected. || Укажите событие и URL вебхука, который его получит. Запуск начнётся после подключения движка автоматизаций. || Olayı ve onu alacak webhook URL'sini belirleyin. Otomasyon motoru bağlandığında çalışmaya başlar.
+Define el rol inicial y el canal de WhatsApp. Podrás completar la personalidad y el conocimiento a continuación. || Set the initial role and the WhatsApp channel. You can complete the personality and knowledge next. || Задайте начальную роль и канал WhatsApp. Характер и знания можно заполнить далее. || İlk rolü ve WhatsApp kanalını belirleyin. Kişilik ve bilgiyi sonra tamamlayabilirsiniz.
+Define la identidad, personalidad, base de conocimiento y reglas de derivación antes de activarlo en WhatsApp. || Set the identity, personality, knowledge base and handoff rules before activating it on WhatsApp. || Задайте профиль, характер, базу знаний и правила передачи перед активацией в WhatsApp. || WhatsApp'ta etkinleştirmeden önce kimliği, kişiliği, bilgi bankasını ve devretme kurallarını belirleyin.
+Define los límites de respuesta y el criterio para proponer una cita. || Set the reply limits and when to offer an appointment. || Задайте рамки ответов и когда предлагать запись. || Yanıt sınırlarını ve ne zaman randevu önerileceğini belirleyin.
+Define qué eventos de tus agentes deben disparar procesos externos (agenda, CRM, alertas). La ejecución se conectará con el motor de automatizaciones en una etapa posterior. || Choose which agent events trigger external processes (calendar, CRM, alerts). Execution will be connected to the automation engine at a later stage. || Выберите, какие события агентов запускают внешние процессы (календарь, CRM, оповещения). Исполнение будет подключено к движку автоматизаций позже. || Hangi asistan olaylarının harici süreçleri (ajanda, CRM, uyarılar) tetikleyeceğini seçin. Çalıştırma daha sonra otomasyon motoruna bağlanacak.

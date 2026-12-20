@@ -1,0 +1,22 @@
+# Secretos y configuración local: NUNCA al repositorio
+.env
+.env.*
+*.pem
+*.key
+supabase/.temp/
+vestra-app/supabase/.temp/
+vestra-app/supabase/.branches/
+
+# Sistema y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Herramientas locales de Claude
+.claude/settings.local.json
+
+# Generados
+node_modules/
+*.log

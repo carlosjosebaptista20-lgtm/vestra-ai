@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurar agente · Vestra AI</title>
+  <script>try{if(localStorage.getItem('vestra:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-panel="cliente" data-page="agente">
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <a href="agentes.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+              <span>Agentes de IA</span>
+            </a>
+            <span class="text-light-on-surface-disabled dark:text-dark-on-surface-disabled">/</span>
+            <span id="crumb" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Crear y configurar</span>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="page-title" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Crear nuevo agente de IA</h1>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">
+                Define la identidad, personalidad, base de conocimiento y reglas de derivación antes de activarlo en WhatsApp.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <!-- COMPONENT: button-secondary -->
+              <button id="delete-agent-btn" type="button" hidden class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded text-error hover:bg-error-soft transition-colors duration-state-change"><i data-lucide="trash-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i><span class="font-label text-label-lg">Eliminar</span></button>
+              <button id="save-draft-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Guardar borrador</span>
+              </button>
+
+              <!-- COMPONENT: button-primary -->
+              <button id="save-activate-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="font-label text-label-lg">Guardar y activar</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Success Feedback Banner (hidden until clicked) -->
+        <div id="save-banner" hidden class="flex items-center justify-between gap-gutter-md px-gutter-base py-gutter-md rounded-md bg-success-soft text-success-text border border-verde-estado/30">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+            <span id="save-banner-text" class="font-label text-label-sm">Agente guardado y activado correctamente en el canal de WhatsApp seleccionado.</span>
+          </div>
+        </div>
+
+        <!-- Main 2-Column Configuration Layout (8 cols form + 4 cols live preview) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Configuration Form -->
+          <div class="xl:col-span-8 flex flex-col gap-gutter-lg">
+
+            <!-- Section 1: Identidad y canal -->
+            <section class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline dark:border-dark-outline">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">1. Identidad y canal</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Información básica y línea de WhatsApp Business desde la que operará.</p>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <!-- COMPONENT: input-field-text -->
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Nombre del agente</span>
+                  <input id="agent-name-input" name="name" type="text" value="Asistente de Implantes y Estética" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Visible para tu equipo en reportes y chats.</span>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Objetivo principal</span>
+                  <select id="agent-objective" name="objective" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+                    <option selected>Cualificación de leads y agenda</option>
+                    <option>Atención al cliente y soporte</option>
+                    <option>Confirmación y seguimiento de citas</option>
+                  </select>
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Optimiza el flujo de conversación y métricas.</span>
+                </label>
+
+                <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Número de WhatsApp Business</span>
+                  <select id="agent-channel" name="channel_id" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+                    <option selected>+34 612 890 431 · Clínica Dental Horizon (Principal)</option>
+                    <option>+34 612 890 432 · Línea Presupuestos y Financiación</option>
+                    <option>+34 612 890 433 · Seguimiento Post-Visita</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <!-- Section 2: Personalidad y comportamiento -->
+            <section id="personalidad" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline dark:border-dark-outline">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">2. Personalidad y comportamiento</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Ajusta el tono de voz, las instrucciones del sistema y el saludo inicial.</p>
+              </header>
+
+              <!-- Tone Selector -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Tono de comunicación</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <button type="button" data-tone="Profesional cercano" class="tone-btn px-gutter-md py-gutter-sm rounded border border-light-primary bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container font-label text-label-sm text-left transition-colors duration-state-change">
+                    Profesional cercano
+                  </button>
+                  <button type="button" data-tone="Consultivo" class="tone-btn px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:border-light-outline-strong font-label text-label-sm text-left transition-colors duration-state-change">
+                    Consultivo
+                  </button>
+                  <button type="button" data-tone="Directo y breve" class="tone-btn px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:border-light-outline-strong font-label text-label-sm text-left transition-colors duration-state-change">
+                    Directo y breve
+                  </button>
+                  <button type="button" data-tone="Empático" class="tone-btn px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:border-light-outline-strong font-label text-label-sm text-left transition-colors duration-state-change">
+                    Empático
+                  </button>
+                </div>
+              </div>
+
+              <!-- Temperature / Precision Slider -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="temp-slider" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Precisión frente a creatividad</label>
+                  <span id="temp-value" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0.3 · Preciso</span>
+                </div>
+                <input id="temp-slider" name="temperature" type="range" min="0" max="1" step="0.1" value="0.3" class="w-full accent-light-primary cursor-pointer">
+              </div>
+
+              <!-- System Prompt -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Instrucciones del sistema</span>
+                <textarea id="agent-prompt" name="system_prompt" rows="4" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">Eres el asistente especialista en implantología y estética dental de Clínica Dental Horizon. Responde con claridad y brevedad en mensajes aptos para WhatsApp. Nunca des diagnósticos médicos cerrados; ofrece siempre agendar una valoración gratuita con el Dr. Morales.</textarea>
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Define los límites de respuesta y el criterio para proponer una cita.</span>
+              </label>
+
+              <!-- Welcome Message -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Mensaje de bienvenida</span>
+                <input id="welcome-input" name="welcome" type="text" value="Hola, soy el asistente de Clínica Dental Horizon. ¿En qué tratamiento estás interesado hoy?" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+              </label>
+            </section>
+
+            <!-- Section 3: Base de conocimiento y derivación -->
+            <section class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline dark:border-dark-outline">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">3. Conocimiento y reglas de derivación</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Selecciona las fuentes documentales autorizadas y cuándo transferir a un asesor humano.</p>
+              </header>
+
+              <!-- Knowledge Sources -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Documentos vinculados</span>
+                <div id="agent-docs" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+</div>
+              </div>
+
+              <!-- Escalation Rules -->
+              <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline pt-gutter-sm">
+                <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Derivar ante solicitud explícita de humano</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Transfiere la conversación al equipo de recepción en menos de 5 segundos.</span>
+                  </div>
+                  <input id="rule-human" type="checkbox" checked class="rounded-sm border-light-outline-strong text-light-primary focus:ring-light-primary">
+                </label>
+                <label class="py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Detección de urgencia o dolor agudo</span>
+                    <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Prioriza la alerta en el panel de conversaciones y dispara la automatización de urgencias.</span>
+                  </div>
+                  <input id="rule-urgency" type="checkbox" checked class="rounded-sm border-light-outline-strong text-light-primary focus:ring-light-primary">
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Live WhatsApp Preview & Summary -->
+          <aside class="xl:col-span-4 flex flex-col gap-gutter-lg xl:sticky xl:top-gutter-xl">
+
+            <!-- Live WhatsApp Sandbox -->
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col">
+              <header class="px-gutter-lg py-gutter-md bg-azul-noche text-light-on-primary flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span id="preview-agent-name" class="font-label text-label-sm truncate">Asistente de Implantes y Estética</span>
+                    <span id="preview-sub" class="font-mono text-mono-sm text-lavanda">WhatsApp · Vista previa</span>
+                  </div>
+                </div>
+              </header>
+
+              <div id="sandbox-messages" class="p-gutter-lg bg-light-surface-ivory dark:bg-dark-surface-ivory flex flex-col gap-gutter-md min-h-64">
+</div>
+
+              <div class="p-gutter-md bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline flex items-center gap-gutter-sm">
+                <input id="sandbox-input" type="text" placeholder="Escribe un mensaje de prueba..." aria-label="Mensaje de prueba" class="flex-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle px-gutter-md py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-disabled focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <button id="sandbox-send" type="button" aria-label="Enviar prueba" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary hover:bg-primary-hover transition-colors duration-state-change shrink-0">
+                  <i data-lucide="send" class="w-4 h-4 stroke-[1.75]"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Technical Summary Card -->
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Resumen técnico</h3>
+              <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+                <div class="py-gutter-sm flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Modelo asignado</span>
+                  <span id="summary-model" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">gpt-4o-mini / claude</span>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Tono activo</span>
+                  <span id="summary-tone" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Profesional cercano</span>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Automatizaciones</span>
+                  <span id="summary-webhook" class="font-mono text-mono-sm text-success-text">Conectado</span>
+                </div>
+              </div>
+            </article>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/i18n.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/session.js"></script>
+  <script src="../assets/js/adapters/supabase.js"></script>
+  <script src="../assets/js/services/base.js"></script>
+  <script src="../assets/js/integrations/registry.js"></script>
+  <script src="../assets/js/services/auth.js"></script>
+  <script src="../assets/js/services/organization.js"></script>
+  <script src="../assets/js/services/agents.js"></script>
+  <script src="../assets/js/services/conversations.js"></script>
+  <script src="../assets/js/services/contacts.js"></script>
+  <script src="../assets/js/services/appointments.js"></script>
+  <script src="../assets/js/services/knowledge.js"></script>
+  <script src="../assets/js/services/channels.js"></script>
+  <script src="../assets/js/services/automations.js"></script>
+  <script src="../assets/js/services/subscriptions.js"></script>
+  <script src="../assets/js/services/analytics.js"></script>
+  <script src="../assets/js/services/notifications.js"></script>
+  <script src="../assets/js/services/admin.js"></script>
+  <script src="../assets/js/components/ui.js"></script>
+  <script src="../assets/js/components/table.js"></script>
+  <script src="../assets/js/components/chart.js"></script>
+  <script src="../assets/js/components/layout.js"></script>
+  <script src="../assets/js/pages/cliente/agente.js"></script>
+</body>
+</html>

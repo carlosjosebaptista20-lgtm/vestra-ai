@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Maestro — Consumo Global y Rentabilidad · Vestra AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'violeta-profundo': '#6555D9',
+        'azul-noche': '#111827',
+        'lavanda': '#A99AF5',
+        'azul-tecnologico': '#496BCE',
+        'verde-estado': '#16A085',
+        'primary-soft': '#F3EEFF',
+        'primary-hover': '#5949CD',
+        'success-text': '#006B58',
+        'success-soft': '#E6F6F3',
+        'warning': '#D97706',
+        'warning-soft': '#FEF3C7',
+        'error': '#BA1A1A',
+        'error-soft': '#FFEDEA',
+        'light-primary': '#6555D9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3EEFF',
+        'light-on-primary-container': '#29009F',
+        'light-secondary': '#111827',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#496BCE',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-ivory': '#F7F6F2',
+        'light-surface-subtle': '#F3F4F6',
+        'light-surface-secondary': '#FAFAFC',
+        'light-on-surface': '#171923',
+        'light-on-surface-muted': '#697386',
+        'light-on-surface-disabled': '#A0A6B2',
+        'light-outline': '#E7E8ED',
+        'light-outline-strong': '#D1D5DB',
+        'dark-primary': '#A99AF5',
+        'dark-on-primary': '#170065',
+        'dark-primary-container': '#29009F',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#C0C6DB',
+        'dark-on-secondary': '#141B2B',
+        'dark-tertiary': '#8DA8FF',
+        'dark-on-tertiary': '#00174C',
+        'dark-surface': '#14161F',
+        'dark-surface-ivory': '#1B1E29',
+        'dark-surface-subtle': '#222634',
+        'dark-surface-secondary': '#181B25',
+        'dark-on-surface': '#F3F4F6',
+        'dark-on-surface-muted': '#9CA3AF',
+        'dark-on-surface-disabled': '#6B7280',
+        'dark-outline': '#2A2E3D',
+        'dark-outline-strong': '#383D50',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'sidebar': '250px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-azul-noche dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <i data-lucide="shield-check" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Vestra Admin</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+        <i data-lucide="menu" class="w-4 h-4 stroke-[1.75]"></i>
+      </button>
+    </header>
+
+    <!-- Master Admin Sidebar (250px) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col w-sidebar shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-outline dark:border-dark-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-lg border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-azul-noche dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+              <i data-lucide="shield-check" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-sm">Vestra AI</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">v2.4 · Master Admin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-gutter-base pt-gutter-base pb-gutter-sm">
+          <div class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-secondary dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">Consola Maestra</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Entorno Global SaaS</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-verde-estado shrink-0" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación maestra" class="px-gutter-base py-gutter-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Plataforma</span>
+            <a href="#admin-dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Dashboard general</span>
+            </a>
+            <a href="#admin-clientes" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-md">
+                <i data-lucide="building-2" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-lg">Gestión de clientes</span>
+              </span>
+              <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface tabular-nums">142</span>
+            </a>
+            <a href="#admin-planes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="layers" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Planes y suscripciones</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Economía IA</span>
+            <a href="#admin-consumo" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <i data-lucide="cpu" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Consumo global y costos</span>
+            </a>
+            <a href="#admin-rentabilidad" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="trending-up" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Rentabilidad y márgenes</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Operaciones</span>
+            <a href="#admin-canales" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="plug" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Canales e integraciones</span>
+            </a>
+            <a href="#admin-soporte" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-md">
+                <i data-lucide="life-buoy" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-lg">Soporte y tickets</span>
+              </span>
+              <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-warning-soft text-light-on-surface tabular-nums">4</span>
+            </a>
+            <a href="#admin-auditoria" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="lock" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Equipo y auditoría</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-base border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-8 h-8 rounded-full bg-azul-noche dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm shrink-0">
+            AV
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">Alejandro Vega</span>
+            <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Founder &amp; CEO</span>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Cambiar modo claro u oscuro" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+          <i data-lucide="moon" class="w-4 h-4 stroke-[1.75]"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Master Admin</span>
+              <span class="text-light-on-surface-disabled dark:text-dark-on-surface-disabled">/</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Consumo y rentabilidad</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Economía IA y márgenes</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+              Controla el gasto agregado en proveedores LLM, tarifas de Meta Cloud API y el margen neto por modelo.
+            </p>
+          </div>
+        </header>
+
+        <!-- Economics KPI Grid -->
+        <section aria-label="Métricas de costos y margen" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Tokens globales (30d)</span>
+              <i data-lucide="cpu" class="w-4 h-4 text-light-primary dark:text-dark-primary stroke-[1.75]" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">142.8M</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container font-mono text-mono-sm tabular-nums">+11.4%</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">78% en modelos mini de bajo costo</p>
+          </article>
+
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Costo proveedores LLM</span>
+              <i data-lucide="server" class="w-4 h-4 text-light-primary dark:text-dark-primary stroke-[1.75]" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">€8,410</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-soft text-success-text font-mono text-mono-sm tabular-nums">-4.2%</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">OpenAI + Anthropic + Embeddings</p>
+          </article>
+
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Costo Meta WhatsApp</span>
+              <i data-lucide="message-circle" class="w-4 h-4 text-light-primary dark:text-dark-primary stroke-[1.75]" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">€4,211</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">Meta API</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Conversaciones iniciadas por empresa</p>
+          </article>
+
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Margen bruto neto</span>
+              <i data-lucide="trending-up" class="w-4 h-4 text-light-primary dark:text-dark-primary stroke-[1.75]" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">€36,299</span>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-soft text-success-text font-mono text-mono-sm tabular-nums">74.2%</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Después de costos directos de IA</p>
+          </article>
+        </section>
+
+        <!-- Model Breakdown Table -->
+        <section aria-label="Consumo por modelo de IA" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] overflow-hidden">
+          <div class="px-gutter-lg py-gutter-base border-b border-light-outline dark:border-dark-outline">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Desglose por modelo y proveedor</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle">
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Modelo</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Proveedor</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Tokens (30d)</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Costo total</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Participación</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
+                <tr class="hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">gpt-4o-mini</td>
+                  <td class="py-gutter-base px-gutter-lg font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">OpenAI</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">94.2M</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">€2,180</td>
+                  <td class="py-gutter-base px-gutter-lg text-right"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-soft text-success-text font-mono text-mono-sm tabular-nums">66.0%</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">gpt-4o</td>
+                  <td class="py-gutter-base px-gutter-lg font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">OpenAI</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">28.6M</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">€4,390</td>
+                  <td class="py-gutter-base px-gutter-lg text-right"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container font-mono text-mono-sm tabular-nums">20.0%</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">claude-3.5-sonnet</td>
+                  <td class="py-gutter-base px-gutter-lg font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Anthropic</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">12.4M</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">€1,620</td>
+                  <td class="py-gutter-base px-gutter-lg text-right"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums">8.7%</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">text-embedding-3-large</td>
+                  <td class="py-gutter-base px-gutter-lg font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">OpenAI RAG</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">7.6M</td>
+                  <td class="py-gutter-base px-gutter-lg font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface text-right tabular-nums">€220</td>
+                  <td class="py-gutter-base px-gutter-lg text-right"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums">5.3%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+      }
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('app-sidebar');
+      if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-0');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-40');
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

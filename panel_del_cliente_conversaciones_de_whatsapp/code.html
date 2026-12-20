@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del Cliente — Conversaciones de WhatsApp · Vestra AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'violeta-profundo': '#6555D9',
+        'azul-noche': '#111827',
+        'lavanda': '#A99AF5',
+        'azul-tecnologico': '#496BCE',
+        'verde-estado': '#16A085',
+        'primary-soft': '#F3EEFF',
+        'primary-hover': '#5949CD',
+        'success-text': '#006B58',
+        'success-soft': '#E6F6F3',
+        'warning': '#D97706',
+        'warning-soft': '#FEF3C7',
+        'error': '#BA1A1A',
+        'error-soft': '#FFEDEA',
+        'light-primary': '#6555D9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3EEFF',
+        'light-on-primary-container': '#29009F',
+        'light-secondary': '#111827',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#496BCE',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-ivory': '#F7F6F2',
+        'light-surface-subtle': '#F3F4F6',
+        'light-surface-secondary': '#FAFAFC',
+        'light-on-surface': '#171923',
+        'light-on-surface-muted': '#697386',
+        'light-on-surface-disabled': '#A0A6B2',
+        'light-outline': '#E7E8ED',
+        'light-outline-strong': '#D1D5DB',
+        'dark-primary': '#A99AF5',
+        'dark-on-primary': '#170065',
+        'dark-primary-container': '#29009F',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#C0C6DB',
+        'dark-on-secondary': '#141B2B',
+        'dark-tertiary': '#8DA8FF',
+        'dark-on-tertiary': '#00174C',
+        'dark-surface': '#14161F',
+        'dark-surface-ivory': '#1B1E29',
+        'dark-surface-subtle': '#222634',
+        'dark-surface-secondary': '#181B25',
+        'dark-on-surface': '#F3F4F6',
+        'dark-on-surface-muted': '#9CA3AF',
+        'dark-on-surface-disabled': '#6B7280',
+        'dark-outline': '#2A2E3D',
+        'dark-outline-strong': '#383D50',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'sidebar': '250px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <i data-lucide="sparkles" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Vestra AI</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+        <i data-lucide="menu" class="w-4 h-4 stroke-[1.75]"></i>
+      </button>
+    </header>
+
+    <!-- Persistent Sidebar (250px) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:flex-col w-sidebar shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-outline dark:border-dark-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-lg border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+              <i data-lucide="sparkles" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="title-sm">Vestra AI</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">v2.4 · Client</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-gutter-base pt-gutter-base pb-gutter-sm">
+          <button type="button" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-secondary dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change text-left">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">Clínica Dental Horizon</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate" data-design-text-token="body-sm">Plan Empresarial</span>
+            </div>
+            <i data-lucide="chevrons-up-down" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav aria-label="Navegación principal" class="px-gutter-base py-gutter-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Operación</span>
+            <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#agentes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="bot" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Agentes de IA</span>
+            </a>
+            <a href="#conversaciones" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-md">
+                <i data-lucide="message-circle" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Conversaciones</span>
+              </span>
+              <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-on-primary-container tabular-nums" data-design-text-token="mono-sm">18</span>
+            </a>
+            <a href="#contactos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Contactos y Leads</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Conocimiento y Flujos</span>
+            <a href="#conocimiento" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="book-open" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Base de conocimiento</span>
+            </a>
+            <a href="#automatizaciones" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="workflow" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Automatizaciones</span>
+            </a>
+            <a href="#canales" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="plug" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Canales WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Analítica y Cuenta</span>
+            <a href="#estadisticas" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Estadísticas y Consumo</span>
+            </a>
+            <a href="#facturacion" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="credit-card" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Plan y Facturación</span>
+            </a>
+            <a href="#configuracion" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+              <i data-lucide="settings" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Configuración</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-base border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0">
+            SM
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-sm">Sofía Mendoza</span>
+            <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate" data-design-text-token="body-sm">Dir. Operaciones</span>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Cambiar modo claro u oscuro" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
+          <i data-lucide="moon" class="w-4 h-4 stroke-[1.75]"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Panel del Cliente</span>
+              <span class="text-light-on-surface-disabled dark:text-dark-on-surface-disabled">/</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Conversaciones</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Bandeja de WhatsApp</h1>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-success-soft text-success-text font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="w-2 h-2 rounded-full bg-verde-estado"></span>
+              14 atendidas por IA · 4 derivadas
+            </span>
+          </div>
+        </header>
+
+        <!-- 3-Pane Inbox Workspace -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
+
+          <!-- Left Pane: Thread List (4 cols) -->
+          <div class="xl:col-span-4 border-b xl:border-b-0 xl:border-r border-light-outline dark:border-dark-outline flex flex-col">
+            <div class="p-gutter-base border-b border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-muted pointer-events-none flex items-center">
+                  <i data-lucide="search" class="w-4 h-4 stroke-[1.75]"></i>
+                </span>
+                <input type="search" placeholder="Buscar contacto o teléfono..." aria-label="Buscar conversaciones" class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle pl-9 pr-gutter-md py-1.5 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-disabled focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="px-gutter-sm py-1 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container font-label text-label-sm">Todas</button>
+                <button type="button" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface font-label text-label-sm">IA Activa</button>
+                <button type="button" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface font-label text-label-sm">Derivadas</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+              <!-- Active Conversation -->
+              <button type="button" class="p-gutter-base text-left bg-light-primary-container/40 dark:bg-dark-primary-container/40 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Lucía Fernández</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">10:44</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted line-clamp-1" data-design-text-token="body-sm">¿La primera valoración incluye radiografía 3D?</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Asistente Presupuestos</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">IA Activa</span>
+                </div>
+              </button>
+
+              <!-- Conversation 2 -->
+              <button type="button" class="p-gutter-base text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Miguel Ángel Torres</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">10:28</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted line-clamp-1" data-design-text-token="body-sm">Tengo dolor agudo en la muela inferior desde ayer.</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">Triaje Urgencias</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-warning-soft text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Derivada</span>
+                </div>
+              </button>
+
+              <!-- Conversation 3 -->
+              <button type="button" class="p-gutter-base text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Carlos Navarro</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">09:52</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted line-clamp-1" data-design-text-token="body-sm">Perfecto, nos vemos el viernes a las 10:30.</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">Asistente de Citas</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm" data-design-text-token="label-sm">Resuelta IA</span>
+                </div>
+              </button>
+
+              <!-- Conversation 4 -->
+              <button type="button" class="p-gutter-base text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Elena Gómez</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">09:15</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted line-clamp-1" data-design-text-token="body-sm">¿Aceptan seguro Adeslas para limpieza anual?</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">Asistente de Citas</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-soft text-success-text font-label text-label-sm" data-design-text-token="label-sm">Resuelta IA</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Pane: Active Chat Thread (5 cols) -->
+          <div class="xl:col-span-5 border-b xl:border-b-0 xl:border-r border-light-outline dark:border-dark-outline flex flex-col justify-between">
+            <header class="px-gutter-lg py-gutter-base border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Lucía Fernández</h2>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">+34 678 441 920 · WhatsApp Cloud</span>
+              </div>
+              <button id="takeover-btn" type="button" class="shrink-0 px-gutter-md py-1.5 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:border-light-primary font-label text-label-sm transition-colors duration-state-change">
+                Tomar control
+              </button>
+            </header>
+
+            <div class="p-gutter-lg bg-light-surface-ivory dark:bg-dark-surface-ivory flex flex-col gap-gutter-md min-h-96">
+              <div class="self-end max-w-[85%] rounded-md rounded-tr-none bg-light-primary text-light-on-primary p-gutter-md">
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">Hola, me gustaría pedir información sobre financiación para ortodoncia invisible.</p>
+                <span class="block mt-1 font-mono text-mono-sm text-light-on-primary text-right" data-design-text-token="mono-sm">10:41</span>
+              </div>
+
+              <div class="self-start max-w-[88%] rounded-md rounded-tl-none bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
+                <span class="block mb-1 font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">Asistente de Presupuestos · IA</span>
+                <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">
+                  ¡Hola Lucía! Ofrecemos financiación hasta 24 meses sin intereses desde 115 €/mes. ¿Te gustaría agendar una primera valoración gratuita esta semana?
+                </p>
+                <span class="block mt-1 font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right" data-design-text-token="mono-sm">10:42 · 1.3 s</span>
+              </div>
+
+              <div class="self-end max-w-[85%] rounded-md rounded-tr-none bg-light-primary text-light-on-primary p-gutter-md">
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">¿La primera valoración incluye radiografía 3D?</p>
+                <span class="block mt-1 font-mono text-mono-sm text-light-on-primary text-right" data-design-text-token="mono-sm">10:44</span>
+              </div>
+            </div>
+
+            <footer class="p-gutter-base bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline flex items-center gap-gutter-sm">
+              <input type="text" placeholder="Escribe una respuesta manual como operador..." aria-label="Mensaje manual" class="flex-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-disabled focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-base py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-primary-hover font-label text-label-sm transition-colors duration-state-change">
+                <span>Enviar</span>
+                <i data-lucide="send" class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true"></i>
+              </button>
+            </footer>
+          </div>
+
+          <!-- Right Pane: Contact & AI Context (3 cols) -->
+          <aside class="xl:col-span-3 p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Ficha del contacto</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Lucía Fernández</h3>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="mono-sm">Lead cualificado · Score 86/100</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Resumen IA</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">
+                Interesada en ortodoncia invisible con pago aplazado a 24 meses. Consulta inclusión de escáner 3D en primera cita.
+              </p>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+              <div class="py-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Etapa CRM</span>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">En negociación</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Valor estimado</span>
+                <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">2,850 €</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-sm">Flujo n8n</span>
+                <span class="font-mono text-mono-sm text-success-text" data-design-text-token="mono-sm">Sincronizado</span>
+              </div>
+            </div>
+          </aside>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) themeToggle.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('app-sidebar');
+      if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-0');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-40');
+        });
+      }
+      const takeoverBtn = document.getElementById('takeover-btn');
+      if (takeoverBtn) {
+        takeoverBtn.addEventListener('click', () => {
+          const active = takeoverBtn.textContent.trim() === 'Tomar control';
+          takeoverBtn.textContent = active ? 'Devolver a IA' : 'Tomar control';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Nueva contraseña · Vestra AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600&display=swap" rel="stylesheet">
+</head>
+<!-- Plantilla para Supabase → Authentication → Emails → "Reset password".
+     Variables de Supabase: {{ .ConfirmationURL }} (enlace de confirmación) · {{ .Email }} (email del usuario).
+     Estilos en línea y tablas: así se ve bien en Gmail, Outlook y Apple Mail. -->
+<body style="margin:0;padding:0;background-color:#FAFAFC;-webkit-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Crea una nueva contraseña para tu cuenta de Vestra AI.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFC;">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+
+          <!-- Cabecera de marca -->
+          <tr>
+            <td style="background-color:#111827;border-radius:12px 12px 0 0;padding:28px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="36" height="36" align="center" valign="middle" style="width:36px;height:36px;background-color:#6555D9;border-radius:8px;color:#FFFFFF;font-size:18px;line-height:36px;font-family:Arial,sans-serif;">&#10022;</td>
+                  <td style="padding-left:12px;font-family:'Manrope',Arial,sans-serif;font-size:18px;font-weight:600;color:#FFFFFF;letter-spacing:-0.2px;">Vestra AI</td>
+                </tr>
+              </table>
+              <p style="margin:20px 0 0;font-family:'Inter',Arial,sans-serif;font-size:14px;line-height:22px;color:#A99AF5;">Agentes de IA para WhatsApp, con control total.</p>
+            </td>
+          </tr>
+
+          <!-- Contenido -->
+          <tr>
+            <td style="background-color:#FFFFFF;border:1px solid #E7E8ED;border-top:0;border-radius:0 0 12px 12px;padding:36px 32px 32px;">
+              <h1 style="margin:0 0 12px;font-family:'Manrope',Arial,sans-serif;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.3px;color:#171923;">Crea una nueva contraseña</h1>
+              <p style="margin:0 0 24px;font-family:'Inter',Arial,sans-serif;font-size:15px;line-height:24px;color:#171923;">Hemos recibido una solicitud para cambiar la contraseña de tu cuenta. Pulsa el botón y elige una nueva: el enlace solo sirve una vez y caduca en poco tiempo.</p>
+
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px;">
+                <tr>
+                  <td align="center" style="background-color:#6555D9;border-radius:8px;">
+                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:13px 28px;font-family:'Inter',Arial,sans-serif;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px;">Elegir nueva contraseña &rarr;</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 6px;font-family:'Inter',Arial,sans-serif;font-size:13px;line-height:20px;color:#697386;">¿El botón no funciona? Copia este enlace en tu navegador:</p>
+              <p style="margin:0 0 24px;font-family:'Courier New',monospace;font-size:12px;line-height:18px;word-break:break-all;"><a href="{{ .ConfirmationURL }}" style="color:#6555D9;text-decoration:underline;">{{ .ConfirmationURL }}</a></p>
+
+              <p style="margin:0;padding-top:20px;border-top:1px solid #E7E8ED;font-family:'Inter',Arial,sans-serif;font-size:13px;line-height:20px;color:#697386;">Este email se envió a {{ .Email }} porque alguien pidió cambiar la contraseña de esta cuenta. Si no fuiste tú, ignóralo: tu contraseña actual sigue funcionando.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:20px 16px 0;font-family:'Inter',Arial,sans-serif;font-size:12px;line-height:18px;color:#697386;">Vestra AI · Agentes de IA para WhatsApp</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

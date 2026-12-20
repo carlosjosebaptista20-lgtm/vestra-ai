@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canales WhatsApp · Vestra AI</title>
+  <script>try{if(localStorage.getItem('vestra:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-panel="cliente" data-page="canales">
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Panel del Cliente</span>
+              <span class="text-light-on-surface-disabled dark:text-dark-on-surface-disabled">/</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Canales WhatsApp</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Canales de WhatsApp</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">
+              Registra los números de WhatsApp Business de tu organización y asígnalos a tus agentes. La conexión con Meta Cloud API se completa desde el backend.
+            </p>
+          </div>
+
+          <button id="connect-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Añadir número</span>
+          </button>
+        </header>
+
+        <!-- WhatsApp Channels Grid -->
+        <section class="flex flex-col gap-gutter-base">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Líneas de WhatsApp Business</h2>
+          <div id="channels-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+</div>
+        </section>
+
+        <!-- Automations Table -->
+        
+
+      <section id="integration-card"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/i18n.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/session.js"></script>
+  <script src="../assets/js/adapters/supabase.js"></script>
+  <script src="../assets/js/services/base.js"></script>
+  <script src="../assets/js/integrations/registry.js"></script>
+  <script src="../assets/js/services/auth.js"></script>
+  <script src="../assets/js/services/organization.js"></script>
+  <script src="../assets/js/services/agents.js"></script>
+  <script src="../assets/js/services/conversations.js"></script>
+  <script src="../assets/js/services/contacts.js"></script>
+  <script src="../assets/js/services/appointments.js"></script>
+  <script src="../assets/js/services/knowledge.js"></script>
+  <script src="../assets/js/services/channels.js"></script>
+  <script src="../assets/js/services/automations.js"></script>
+  <script src="../assets/js/services/subscriptions.js"></script>
+  <script src="../assets/js/services/analytics.js"></script>
+  <script src="../assets/js/services/notifications.js"></script>
+  <script src="../assets/js/services/admin.js"></script>
+  <script src="../assets/js/components/ui.js"></script>
+  <script src="../assets/js/components/table.js"></script>
+  <script src="../assets/js/components/chart.js"></script>
+  <script src="../assets/js/components/layout.js"></script>
+  <script src="../assets/js/pages/cliente/canales.js"></script>
+</body>
+</html>

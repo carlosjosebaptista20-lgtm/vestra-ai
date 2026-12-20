@@ -1,0 +1,40 @@
+/* Vestra AI — estilos globales complementarios a Tailwind (tokens en tailwind.config.js) */
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Motion (design system: surface-enter 200ms cubic-bezier(0.2,0,0,1)) */
+@keyframes v-fade { from { opacity: 0; } }
+@keyframes v-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes v-slide { from { transform: translateX(-100%); } }
+@keyframes v-slide-right { from { transform: translateX(100%); } }
+.v-backdrop { animation: v-fade 200ms cubic-bezier(0.2, 0, 0, 1); }
+.v-dialog, .v-toast, .v-popover { animation: v-pop 200ms cubic-bezier(0.2, 0, 0, 1); }
+.v-drawer { animation: v-slide 200ms cubic-bezier(0.2, 0, 0, 1); }
+.v-drawer-right { animation: v-slide-right 200ms cubic-bezier(0.2, 0, 0, 1); }
+
+/* Scroll discreto */
+.v-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.v-scroll::-webkit-scrollbar-thumb { background: rgba(105, 115, 134, 0.25); border-radius: 9999px; }
+
+/* Tablas: ancho mínimo en pantallas pequeñas para mantener legibilidad con scroll horizontal */
+@media (max-width: 767px) {
+  table.v-table { min-width: 640px; }
+}
+
+/* Filas clicables */
+tr[data-row-link] { cursor: pointer; }
+
+/* Gráficos */
+.v-chart text { font-family: "JetBrains Mono", monospace; font-size: 11px; fill: #697386; }
+.dark .v-chart text { fill: #9CA3AF; }
+.v-chart .grid { stroke: #E7E8ED; }
+.dark .v-chart .grid { stroke: #2A2E3D; }
+.v-chart .dot { stroke: #FFFFFF; }
+.dark .v-chart .dot { stroke: #14161F; }
+
+/* Impresión de facturas */
+@media print {
+  #app-sidebar, #mobile-topbar, .no-print { display: none !important; }
+}

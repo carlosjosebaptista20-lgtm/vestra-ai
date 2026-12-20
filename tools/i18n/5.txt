@@ -1,0 +1,322 @@
+calendar_id y spreadsheet_id por organización || calendar_id and spreadsheet_id per organisation || calendar_id и spreadsheet_id для каждой организации || Kuruluş başına calendar_id ve spreadsheet_id
+cliente usa || client uses || клиент использует || müşteri kullanıyor
+clientes usan || clients use || клиентов используют || müşteri kullanıyor
+con RLS en PostgreSQL. || with RLS in PostgreSQL. || с RLS в PostgreSQL. || PostgreSQL'de RLS ile.
+documento registrado || document registered || документ зарегистрирован || belge kaydedildi
+documentos registrados || documents registered || документов зарегистрировано || belge kaydedildi
+día || day || день || gün
+días || days || дн. || gün
+herramientas: {0} (agenda y contactos) || tools: {0} (calendar and contacts) || инструменты: {0} (календарь и контакты) || araçlar: {0} (ajanda ve kişiler)
+línea || line || линия || hat
+línea registrada || line registered || линия зарегистрирована || hat kaydedildi
+líneas || lines || линии || hat
+líneas registradas || lines registered || линий зарегистрировано || hat kaydedildi
+o escríbenos a || or write to us at || или напишите нам на || veya bize yazın:
+o escríbenos a {0} || or write to us at {0} || или напишите нам на {0} || veya bize {0} adresinden yazın
+phone_number_id por línea || phone_number_id per line || phone_number_id для каждой линии || Hat başına phone_number_id
+sin herramientas activas || no active tools || нет активных инструментов || etkin araç yok
+y los clientes en || and clients in || а клиенты — в || ve müşteriler şurada:
+{0} (SLA {1}) || {0} (SLA {1}) || {0} (SLA {1}) || {0} (SLA {1})
+{0} (copia) || {0} (copy) || {0} (копия) || {0} (kopya)
+{0} (precio {1} → {2} €) || {0} (price {1} → {2} €) || {0} (цена {1} → {2} €) || {0} (fiyat {1} → {2} €)
+{0} (registro manual) || {0} (manual record) || {0} (ручная запись) || {0} (manuel kayıt)
+{0} ({1} → {2} msgs) || {0} ({1} → {2} msgs) || {0} ({1} → {2} сообщ.) || {0} ({1} → {2} mesaj)
+{0} + {1} extra || {0} + {1} extra || {0} + {1} доп. || {0} + {1} ek
+{0} activas || {0} active || {0} активных || {0} aktif
+{0} archivos || {0} files || {0} файлов || {0} dosya
+{0} atendidas por IA · {1} con equipo humano || {0} handled by AI · {1} by the human team || {0} обработано ИИ · {1} командой || {0} yapay zeka yanıtladı · {1} insan ekip
+{0} cambió de plan. || {0} changed plan. || {0} сменила тариф. || {0} plan değiştirdi.
+{0} cerradas sin agente humano || {0} closed without a human agent || {0} закрыто без человека || {0} insan olmadan kapatıldı
+{0} contactos en total || {0} contacts in total || всего контактов: {0} || toplam {0} kişi
+{0} conversaciones cerradas por IA || {0} conversations closed by AI || {0} разговоров закрыто ИИ || {0} konuşma yapay zeka tarafından kapatıldı
+{0} creada en periodo de prueba. || {0} created on a trial. || {0} создана с пробным периодом. || {0} deneme süresiyle oluşturuldu.
+{0} creada y activa. || {0} created and active. || {0} создана и активна. || {0} oluşturuldu ve aktif.
+{0} cuentas || {0} accounts || {0} аккаунтов || {0} hesap
+{0} de la media ({1}) || {0} the average ({1}) || {0} среднего ({1}) || ortalamanın {0} ({1})
+{0} de {1} completados. Sigue estos pasos para que tu agente empiece a reservar citas. || {0} of {1} completed. Follow these steps so your agent starts booking appointments. || Выполнено {0} из {1}. Пройдите эти шаги, чтобы агент начал записывать клиентов. || {1} adımdan {0} tamamlandı. Asistanınızın randevu almaya başlaması için bu adımları izleyin.
+{0} en pausa || {0} paused || {0} приостановлено || {0} duraklatıldı
+{0} en prueba · {1} suspendidas || {0} on trial · {1} suspended || {0} на пробном · {1} приостановлено || {0} denemede · {1} askıda
+{0} facturas emitidas || {0} invoices issued || выставлено счетов: {0} || {0} fatura kesildi
+{0} facturas pagadas || {0} invoices paid || оплачено счетов: {0} || {0} fatura ödendi
+{0} ganado || {0} won || {0} выиграно || {0} kazanıldı
+{0} habilitadas · sin conectar || {0} enabled · not connected || {0} включено · не подключено || {0} etkin · bağlı değil
+{0} habilitadas · {1} || {0} enabled · {1} || {0} включено · {1} || {0} etkin · {1}
+{0} mensajes por agente || {0} messages per agent || {0} сообщений на агента || asistan başına {0} mesaj
+{0} min || {0} min || {0} мин || {0} dk
+{0} msgs · {1} resolución || {0} msgs · {1} resolution || {0} сообщ. · {1} решено || {0} mesaj · {1} çözüm
+{0} neto || {0} net || {0} чистыми || {0} net
+{0} organizaciones || {0} organisations || {0} организаций || {0} kuruluş
+{0} por IA || {0} by AI || {0} — ИИ || {0} yapay zeka ile
+{0} por mensaje de referencia || {0} per reference message || {0} за сообщение (справочно) || referans mesaj başına {0}
+{0} queda gratis. || {0} is now free. || {0} теперь бесплатно. || {0} artık ücretsiz.
+{0} tokens estimados || {0} estimated tokens || {0} токенов (оценка) || {0} tahmini token
+{0} tokens medios por mensaje || {0} average tokens per message || в среднем {0} токенов на сообщение || mesaj başına ortalama {0} token
+{0} {1} este plan. Los nuevos límites se aplican al momento; el nuevo precio se cobrará desde su próxima renovación. En producción el precio también debe actualizarse en la pasarela de pagos. || {0} {1} this plan. New limits apply immediately; the new price will be charged from their next renewal. In production the price must also be updated in the payment gateway. || {0} {1} этот тариф. Новые лимиты действуют сразу; новая цена будет списываться со следующего продления. В рабочей среде цену нужно обновить и в платёжном шлюзе. || {0} {1} bu planı. Yeni sınırlar hemen uygulanır; yeni fiyat bir sonraki yenilemeden itibaren alınır. Canlı ortamda fiyat ödeme altyapısında da güncellenmelidir.
+{0} {1}. Quedan pendientes de indexación hasta conectar el proveedor de IA. || {0} {1}. They stay pending indexing until the AI provider is connected. || {0} {1}. Ожидают индексации до подключения провайдера ИИ. || {0} {1}. Yapay zeka sağlayıcısı bağlanana kadar dizinleme bekliyor.
+{0} · Equipo || {0} · Team || {0} · Команда || {0} · Ekip
+{0} · IA || {0} · AI || {0} · ИИ || {0} · Yapay zeka
+{0} · Vista previa || {0} · Preview || {0} · Предпросмотр || {0} · Önizleme
+{0} · precio del plan || {0} · plan price || {0} · цена тарифа || {0} · plan fiyatı
+{0} · {1}, {2} a las {3}. El hueco quedará libre para otros clientes. || {0} · {1}, {2} at {3}. The slot will be free for other clients. || {0} · {1}, {2} в {3}. Время освободится для других клиентов. || {0} · {1}, {2} saat {3}. Bu saat diğer müşteriler için boşalacak.
+{0} · {1}/mes || {0} · {1}/month || {0} · {1}/мес. || {0} · {1}/ay
+{0} → {1} días de prueba || {0} → {1} trial days || {0} → {1} дн. пробного периода || {0} → {1} deneme günü
+{0}% conv. || {0}% conv. || {0}% конв. || %{0} dön.
+{0}% del total || {0}% of total || {0}% от общего || toplamın %{0}'i
+{0}{1} mensajes WhatsApp / mes || {0}{1} WhatsApp messages / month || {0}{1} сообщений WhatsApp / мес. || {0}{1} WhatsApp mesajı / ay
+· Enviado || · Sent || · Отправлено || · Gönderildi
+· Score {0}/100 || · Score {0}/100 || · Оценка {0}/100 || · Puan {0}/100
+· ahorro {0}% || · save {0}% || · экономия {0}% || · %{0} tasarruf
+· invitación pendiente || · pending invitation || · ожидает приглашения || · bekleyen davet
+· sin conectar || · not connected || · не подключено || · bağlı değil
+· {0} min || · {0} min || · {0} мин || · {0} dk
+· {0} no enviado{1} por falta de WhatsApp || · {0} not sent because WhatsApp is missing || · {0} не отправлено из-за отсутствия WhatsApp || · {0} WhatsApp olmadığı için gönderilmedi
+· {0} tokens || · {0} tokens || · {0} токенов || · {0} token
+¿Confirmar acción? || Confirm action? || Подтвердить действие? || İşlem onaylansın mı?
+¿La olvidaste? || Forgot it? || Забыли пароль? || Unuttunuz mu?
+¿No tienes cuenta? || Don't have an account? || Нет аккаунта? || Hesabınız yok mu?
+¿Ya tienes cuenta? || Already have an account? || Уже есть аккаунт? || Zaten hesabınız var mı?
+Últimas interacciones atendidas por tus agentes de WhatsApp || Latest interactions handled by your WhatsApp agents || Последние обращения, обработанные агентами WhatsApp || WhatsApp asistanlarınızın yanıtladığı son etkileşimler
+Último acceso || Last access || Последний вход || Son erişim
+Último paso: tus clientes reservarán solos desde WhatsApp, a cualquier hora. || Last step: your clients will book on their own from WhatsApp, at any time. || Последний шаг: клиенты будут записываться сами через WhatsApp в любое время. || Son adım: müşterileriniz WhatsApp'tan, istedikleri saatte kendileri randevu alacak.
+≈ {0} a 15 €/h (estimación) || ≈ {0} at €15/h (estimate) || ≈ {0} по 15 €/ч (оценка) || ≈ {0}, saatlik 15 € (tahmin)
+ahora || now || сейчас || şimdi
+{0} h || {0} h || {0} ч || {0} sa
+{0} d || {0} d || {0} дн. || {0} g
+{0} días || {0} days || {0} дн. || {0} gün
+{0} día || {0} day || {0} день || {0} gün
+Abierto || Open || Открыт || Açık
+Abiertos || Open || Открытые || Açık
+Abre || Opens || Открывается || Açılış
+Acciones || Actions || Действия || İşlemler
+Acciones de {0} || Actions for {0} || Действия для {0} || {0} işlemleri
+Acciones para {0} || Actions for {0} || Действия для {0} || {0} işlemleri
+Activa || Active || Активна || Aktif
+Activar || Activate || Активировать || Etkinleştir
+Activo || Active || Активен || Aktif
+Activos || Active || Активные || Aktif
+Actual || Current || Текущий || Mevcut
+Actualizar || Refresh || Обновить || Yenile
+Administrador || Admin || Администратор || Yönetici
+Agenda || Calendar || Календарь || Ajanda
+Agente || Agent || Агент || Asistan
+Agentes || Agents || Агенты || Asistanlar
+Agentes: || Agents: || Агенты: || Asistanlar:
+Almacenamiento || Storage || Хранилище || Depolama
+Alta || High || Высокий || Yüksek
+Alta desde {0} || Client since {0} || Клиент с {0} || {0} tarihinden beri müşteri
+Archivado || Archived || В архиве || Arşivlendi
+Archivar || Archive || Архивировать || Arşivle
+Archivar plan {0} || Archive plan {0} || Архивировать тариф {0} || {0} planını arşivle
+Asunto || Subject || Тема || Konu
+Automatizaciones || Automations || Автоматизации || Otomasyonlar
+Avisos || Alerts || Уведомления || Bildirimler
+Baja || Low || Низкий || Düşük
+Borrador || Draft || Черновик || Taslak
+Cambiar || Change || Изменить || Değiştir
+Cambiar plan de {0} || Change plan for {0} || Сменить тариф для {0} || {0} için plan değiştir
+Cancelada || Cancelled || Отменена || İptal edildi
+Canceladas || Cancelled || Отменены || İptal edilenler
+Cancelar || Cancel || Отмена || İptal
+Cerrado || Closed || Закрыт || Kapalı
+Cerrar || Close || Закрыть || Kapat
+Chats || Chats || Чаты || Sohbetler
+Cierra || Closes || Закрывается || Kapanış
+Cliente || Client || Клиент || Müşteri
+Clientes || Clients || Клиенты || Müşteriler
+Completada || Completed || Выполнена || Tamamlandı
+Concepto || Item || Позиция || Kalem
+Conectada || Connected || Подключена || Bağlı
+Conectado || Connected || Подключено || Bağlı
+Configurar || Configure || Настроить || Yapılandır
+Configurar {0} || Configure {0} || Настроить {0} || {0} yapılandır
+Confirmada || Confirmed || Подтверждена || Onaylandı
+Confirmar || Confirm || Подтвердить || Onayla
+Consultivo || Consultative || Консультативный || Danışman
+Contacto || Contact || Контакт || Kişi
+Contacto: {0} || Contact: {0} || Контакт: {0} || Kişi: {0}
+Conversaciones || Conversations || Разговоры || Konuşmalar
+Copiar || Copy || Копировать || Kopyala
+Creada || Created || Создана || Oluşturuldu
+Creado {0} || Created {0} || Создано {0} || Oluşturuldu {0}
+Creativo || Creative || Креативный || Yaratıcı
+Cualificado || Qualified || Квалифицирован || Nitelikli
+Dashboard || Dashboard || Панель || Pano
+Datos || Data || Данные || Veriler
+Derivada || Handed off || Передан || Devredildi
+Derivadas || Handed off || Переданы || Devredilenler
+Descargar || Download || Скачать || İndir
+Descargar {0} || Download {0} || Скачать {0} || {0} indir
+Deshabilitada || Disabled || Отключена || Devre dışı
+Deshabilitar || Disable || Отключить || Devre dışı bırak
+Disparador || Trigger || Триггер || Tetikleyici
+Documento || Document || Документ || Belge
+Dominio || Domain || Домен || Alan adı
+Duplicar || Duplicate || Дублировать || Çoğalt
+Duplicar plan {0} || Duplicate plan {0} || Дублировать тариф {0} || {0} planını çoğalt
+Editar || Edit || Изменить || Düzenle
+Editar plan {0} || Edit plan {0} || Изменить тариф {0} || {0} planını düzenle
+Editar {0} || Edit {0} || Изменить {0} || {0} düzenle
+Eliminar || Delete || Удалить || Sil
+Eliminar a {0} || Remove {0} || Удалить {0} || {0} kaldır
+Eliminar {0} || Delete {0} || Удалить {0} || {0} sil
+Empresa || Company || Компания || Şirket
+Empresas || Companies || Компании || Şirketler
+Entendido || Got it || Понятно || Anladım
+Entrantes || Incoming || Входящие || Gelen
+Entrar || Sign in || Войти || Giriş
+Entrar al panel de {0} || Enter {0}'s panel || Войти в панель {0} || {0} paneline gir
+Enviar || Send || Отправить || Gönder
+Equilibrado || Balanced || Сбалансированный || Dengeli
+Equipo || Team || Команда || Ekip
+Error || Error || Ошибка || Hata
+Especial {0} || Special {0} || Особая {0} || Özel {0}
+Estado || Status || Статус || Durum
+Estado: {0} · Método: {1} || Status: {0} · Method: {1} || Статус: {0} · Способ: {1} || Durum: {0} · Yöntem: {1}
+Etapa || Stage || Этап || Aşama
+Factura || Invoice || Счёт || Fatura
+Factura {0} · {1} || Invoice {0} · {1} || Счёт {0} · {1} || Fatura {0} · {1}
+Facturas || Invoices || Счета || Faturalar
+Fallida || Failed || Не прошла || Başarısız
+Fecha || Date || Дата || Tarih
+Fin || End || Конец || Bitiş
+Finanzas || Finance || Финансы || Finans
+Generar || Generate || Создать || Oluştur
+Gratis || Free || Бесплатно || Ücretsiz
+Guardar || Save || Сохранить || Kaydet
+Habilitada || Enabled || Включена || Etkin
+Habilitar || Enable || Включить || Etkinleştir
+Hace || Ago || Назад || Önce
+Hace {0} || {0} ago || {0} назад || {0} önce
+Hecho || Done || Готово || Tamam
+Hora || Time || Время || Saat
+Hoy || Today || Сегодня || Bugün
+Idioma || Language || Язык || Dil
+Ilimitado || Unlimited || Без ограничений || Sınırsız
+Importe || Amount || Сумма || Tutar
+Indexado || Indexed || Проиндексирован || Dizinlendi
+Inmobiliaria || Real estate || Недвижимость || Gayrimenkul
+Integraciones || Integrations || Интеграции || Entegrasyonlar
+Jue || Thu || Чт || Per
+Latencia || Latency || Задержка || Gecikme
+Libre || Free || Свободно || Boş
+Lun || Mon || Пн || Pzt
+Límite mensual: {0} || Monthly limit: {0} || Месячный лимит: {0} || Aylık sınır: {0}
+MRR: {0} || MRR: {0} || MRR: {0} || MRR: {0}
+Manual || Manual || Вручную || Manuel
+Margen || Margin || Маржа || Marj
+Media || Medium || Средний || Orta
+Mensajes || Messages || Сообщения || Mesajlar
+Miembro || Member || Участник || Üye
+Modelo || Model || Модель || Model
+Modelo {0} · {1} s{2} · {3} || Model {0} · {1} s{2} · {3} || Модель {0} · {1} с{2} · {3} || Model {0} · {1} sn{2} · {3}
+Moneda || Currency || Валюта || Para birimi
+Movimiento || Change || Изменение || Hareket
+Más acciones de {0} || More actions for {0} || Другие действия для {0} || {0} için diğer işlemler
+Más acciones para {0} || More actions for {0} || Другие действия для {0} || {0} için diğer işlemler
+NIF: {0} || Tax ID: {0} || ИНН: {0} || Vergi no: {0}
+NIF: || Tax ID: || ИНН: || Vergi no:
+Negocio || Business || Бизнес || İşletme
+Ninguno || None || Нет || Yok
+No se guardó: {0} || Not saved: {0} || Не сохранено: {0} || Kaydedilmedi: {0}
+Nombre || Name || Имя || Ad
+Notas || Notes || Заметки || Notlar
+Notificaciones || Notifications || Уведомления || Bildirimler
+Nueva alta {0}{1}{2} || New sign-up {0}{1}{2} || Новое подключение {0}{1}{2} || Yeni kayıt {0}{1}{2}
+Nuevo || New || Новый || Yeni
+Ocultar || Hide || Скрыть || Gizle
+Operaciones || Operations || Операции || Operasyonlar
+Operador || Operator || Оператор || Operatör
+Origen || Source || Источник || Kaynak
+Otro || Other || Другое || Diğer
+Pagada || Paid || Оплачен || Ödendi
+Pagos || Payments || Платежи || Ödemeler
+Pasadas || Past || Прошедшие || Geçmiş
+Pausar || Pause || Приостановить || Duraklat
+Pendiente || Pending || Ожидает || Bekliyor
+Perdido || Lost || Потерян || Kaybedildi
+Personalidad || Personality || Характер || Kişilik
+Personalizado || Custom || Свой вариант || Özel
+Plan || Plan || Тариф || Plan
+Plan {0} || {0} plan || Тариф {0} || {0} planı
+Plan {0} · Renovación el {1} || {0} plan · Renews on {1} || Тариф {0} · Продление {1} || {0} planı · {1} tarihinde yenilenir
+Planes || Plans || Тарифы || Planlar
+Plataforma || Platform || Платформа || Platform
+Precio || Price || Цена || Fiyat
+Precio de {0} || Price for {0} || Цена для {0} || {0} fiyatı
+Precio {0} || Price {0} || Цена {0} || Fiyat {0}
+Preciso || Precise || Точный || Kesin
+Prioridad || Priority || Приоритет || Öncelik
+Programado || Scheduled || Запланировано || Planlandı
+Propietario || Owner || Владелец || Sahip
+Proveedor || Provider || Провайдер || Sağlayıcı
+Prueba || Trial || Пробный || Deneme
+Prueba gratis de {0} || Free trial for {0} || Бесплатный период для {0} || {0} için ücretsiz deneme
+Prueba hasta {0} || Trial until {0} || Пробный до {0} || {0} tarihine kadar deneme
+Próxima: {0} a las {1} · {2} || Next: {0} at {1} · {2} || Следующая: {0} в {1} · {2} || Sonraki: {0} saat {1} · {2}
+Quitar acceso a {0} || Remove access for {0} || Убрать доступ для {0} || {0} erişimini kaldır
+Reabrir || Reopen || Открыть снова || Yeniden aç
+Reactivar || Reactivate || Активировать снова || Yeniden etkinleştir
+Reanudar || Resume || Возобновить || Devam ettir
+Recomendado || Recommended || Рекомендуем || Önerilen
+Recurso || Resource || Ресурс || Kaynak
+Reembolsada || Refunded || Возвращён || İade edildi
+Reembolsar || Refund || Вернуть деньги || İade et
+Registrada || Registered || Зарегистрирована || Kaydedildi
+Registrar pago de {0} || Record payment for {0} || Записать платёж для {0} || {0} için ödeme kaydet
+Reindexar || Reindex || Переиндексировать || Yeniden dizinle
+Renovación: {0} || Renewal: {0} || Продление: {0} || Yenileme: {0}
+Reprogramada || Rescheduled || Перенесена || Ertelendi
+Requiere: {0} || Requires: {0} || Требуется: {0} || Gerekli: {0}
+Reservada por {0} || Booked by {0} || Записал {0} || {0} tarafından alındı
+Responder || Reply || Ответить || Yanıtla
+Responsable || Owner || Ответственный || Sorumlu
+Resueltas || Resolved || Решённые || Çözülenler
+Resuelto || Resolved || Решён || Çözüldü
+Resueltos || Resolved || Решённые || Çözülenler
+Revisar || Review || Проверить || İncele
+Revocar || Revoke || Отозвать || İptal et
+Rol || Role || Роль || Rol
+Rol de {0} || Role of {0} || Роль {0} || {0} rolü
+Score || Score || Оценка || Puan
+Sector || Sector || Отрасль || Sektör
+Sector {0} || Sector {0} || Отрасль {0} || Sektör {0}
+Seguridad || Security || Безопасность || Güvenlik
+Semana || Week || Неделя || Hafta
+Servicio || Service || Услуга || Hizmet
+Sin servicios. {0} || No services. {0} || Нет услуг. {0} || Hizmet yok. {0}
+Sistema || System || Система || Sistem
+Soporte || Support || Поддержка || Destek
+Suscripciones || Subscriptions || Подписки || Abonelikler
+Suscripción · {0} || Subscription · {0} || Подписка · {0} || Abonelik · {0}
+Suspender || Suspend || Приостановить || Askıya al
+Suspender {0} || Suspend {0} || Приостановить {0} || {0} askıya al
+Suspendida || Suspended || Приостановлена || Askıda
+Suspendido || Suspended || Приостановлен || Askıda
+Ticket || Ticket || Тикет || Talep
+Ticket · {0} || Ticket · {0} || Тикет · {0} || Talep · {0}
+Tipo || Type || Тип || Tür
+Todas || All || Все || Tümü
+Todos || All || Все || Tümü
+Tokens || Tokens || Токены || Token
+Tono || Tone || Тон || Ton
+Tono {0} || Tone {0} || Тон {0} || Ton {0}
+Total || Total || Итого || Toplam
+Trimestre || Quarter || Квартал || Çeyrek
+Tus datos siguen aquí en solo lectura y el agente no responde. {0} || Your data is still here in read-only mode and the agent doesn't reply. {0} || Ваши данные доступны только для чтения, агент не отвечает. {0} || Verileriniz salt okunur olarak burada ve asistan yanıt vermiyor. {0}
+Uso || Usage || Расход || Kullanım
+Usuario || User || Пользователь || Kullanıcı
+Vencido {0} || Overdue {0} || Просрочено {0} || Gecikmiş {0}
+Ver || View || Открыть || Gör
+Ver ficha de {0} || View {0}'s record || Карточка {0} || {0} kartını gör
+Vie || Fri || Пт || Cum
+Dom || Sun || Вс || Paz
+{0} / año{1} || {0} / year{1} || {0} / год{1} || {0} / yıl{1}
+{0} líneas WhatsApp{1} || {0} WhatsApp lines{1} || {0} линий WhatsApp{1} || {0} WhatsApp hattı{1}
+{0} requiere {1} || {0} requires {1} || {0} требует {1} || {0} için {1} gerekli
+{0} · Plan {1} || {0} · {1} plan || {0} · Тариф {1} || {0} · {1} planı
+{0} · Plan {1}{2} || {0} · {1} plan{2} || {0} · Тариф {1}{2} || {0} · {1} planı{2}
+{0}–{1} de {2} || {0}–{1} of {2} || {0}–{1} из {2} || {0}–{1} / {2}
+{0}••••{1} · creada {2} || {0}••••{1} · created {2} || {0}••••{1} · создан {2} || {0}••••{1} · oluşturuldu {2}
+precio especial {0} || special price {0} || особая цена {0} || özel fiyat {0}
+{0} {1} – {2} {3} {4} · zona horaria {5} || {0} {1} – {2} {3} {4} · time zone {5} || {0} {1} – {2} {3} {4} · часовой пояс {5} || {0} {1} – {2} {3} {4} · saat dilimi {5}
+Email || Email || Email || E-posta

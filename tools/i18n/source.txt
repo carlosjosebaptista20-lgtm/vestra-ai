@@ -1,0 +1,1623 @@
+"{0}" activado. Responderá cuando su canal de WhatsApp esté conectado.
+"{0}" en pausa.
+% del costo
+% del gasto
+(prueba {0} días)
+(sin conectar)
+(suspendida)
+(tú)
++1 año
++34 612 890 431 · Clínica Dental Horizon (Principal)
++34 612 890 432 · Línea Presupuestos y Financiación
++34 612 890 433 · Seguimiento Post-Visita
++34 678 441 920 · WhatsApp Cloud
+, solo visibles para tu negocio.
+, tipo de evento y datos de la conversación. Las ejecuciones y errores se mostrarán aquí.
+0 = la prueba termina ahora.
+0 = sin prueba (activa desde hoy).
+0.3 · Preciso
+1 día antes
+1 hora antes
+1. Identidad y canal
+2 horas antes
+2. Personalidad y comportamiento
+3 horas antes
+3. Conocimiento y reglas de derivación
+30 días
+30 minutos antes
+4. Tipo, herramientas, servicios y horario
+7 días
+90 días
+?id={0}
+ARPA {0}
+ARR estimado {0} · {1} cuentas facturables
+Abierto
+Abiertos
+Abr
+Abre
+Abrir agente
+Abrir conversación
+Abrir menú
+Accede a tu panel de agentes de IA.
+Acceder como cliente
+Acceso restringido al panel de administración maestra.
+Acceso retirado.
+Acceso total, incluida la configuración global y el equipo.
+Acciones
+Acciones de {0}
+Acciones del panel maestro vía Edge Functions con auditoría.
+Acciones para {0}
+Acción
+Activa
+Activar
+Activar (fin de prueba)
+Activar cuenta
+Actividad reciente de conversaciones
+Actividad y soporte
+Activo
+Activos
+Activos (4)
+Actual
+Actualizar
+Actualizar el método de pago
+Add-on mensual (€)
+Adjuntar imagen
+Admin
+Admin maestro
+Administra tu suscripción activa, método de pago corporativo e historial de facturas emitidas.
+Administra tus asistentes conversacionales, su número de WhatsApp vinculado, personalidad y reglas de derivación.
+Administrador
+Afecta a la cuenta de {0}. La acción queda registrada en auditoría.
+Agenda
+Agenda (manual)
+Agenda de citas
+Agenda de citas · Vestra AI
+Agente
+Agente IA
+Agente asignado
+Agente de citas
+Agente de información
+Agente de ventas
+Agente eliminado.
+Agente guardado y activado correctamente en el canal de WhatsApp seleccionado.
+Agente guardado y activado en el canal de WhatsApp seleccionado.
+Agente guardado y marcado como activo. Empezará a responder cuando WhatsApp Cloud API esté conectado.
+Agente no encontrado.
+Agente pausado.
+Agente reanudado.
+Agentes
+Agentes (vacío = ilimitado)
+Agentes activos
+Agentes asignados
+Agentes de IA
+Agentes de IA ({0} activos / {1})
+Agentes de IA para WhatsApp, con control total.
+Agentes de IA · Vestra AI
+Agentes desplegados
+Agentes ilimitados
+Agentes totales
+Agentes vinculados
+Agentes · Vestra AI
+Agentes:
+Ago
+Ahora estás en el plan {0}.
+Ahora le quedan {0} {1} (termina el {2}).
+Aislamiento por
+Ajusta el tono de voz, las instrucciones del sistema y el saludo inicial.
+Ajustar cuota
+Ajustar plan
+Ajuste de cuota a {0} mensajes
+Al final
+Al ritmo actual
+Almacenamiento
+Almacenamiento de documentos
+Almacenamiento de documentos (MB)
+Alta
+Alta de cliente
+Alta desde {0}
+America/Argentina/Buenos_Aires
+America/Bogota
+America/Bogota (GMT-5)
+America/Buenos_Aires (GMT-3)
+America/Caracas
+America/Lima
+America/Mexico_City
+America/Mexico_City (GMT-6)
+America/New_York
+America/Santiago
+Amigo, cliente fundador…
+Analítica y Cuenta
+Aparece en la campana del panel con cliente, servicio y hora.
+Aparecerán aquí cuando se emita el primer cobro.
+Aparecerán aquí cuando tus agentes empiecen a atender por WhatsApp.
+Aplicar ajuste
+Apunta el saldo que cargaste en OpenAI para recibir un aviso antes de que se acabe.
+Apunta tu última recarga
+Archivado
+Archivar
+Archivar plan
+Archivar plan {0}
+Archivos rechazados
+Arrastra archivos aquí o haz clic para seleccionarlos
+Asigna un número de WhatsApp antes de activar el agente.
+Asigna un número de WhatsApp para activarlo.
+Asignar más tarde
+Asistente de Implantes y Estética
+Asunto
+Atención al cliente y soporte
+Atiende incidencias de clientes con control de prioridad, responsable y tiempo de respuesta (SLA).
+Atiende, cualifica y agenda 24/7. Supervisa cada conversación, el consumo y los resultados desde un solo panel.
+Auditoría
+Auditoría · Vestra AI
+Autenticación, base de datos PostgreSQL con RLS por organization_id, Storage y Realtime.
+Auto-recarga desactivada
+Automatizaciones
+Automatizaciones configuradas
+Automatizaciones · Vestra AI
+Automatización
+Automatización actualizada.
+Automatización creada (sin conectar).
+Automatización deshabilitada.
+Automatización eliminada.
+Automatización habilitada. Se ejecutará cuando el motor esté conectado.
+Automoción
+Avisarme al (%)
+Avisarme de cada cita nueva
+Avisarme de cada cliente nuevo
+Avisos
+Avisos guardados. Se aplican a las citas nuevas y a las que cambien.
+Avisos y recordatorios
+Añadida a mano
+Añadir administradores requiere el servidor. Por ahora se da de alta desde el SQL de Supabase.
+Añadir número
+Añadir número ({0}/{1})
+Añadir número de WhatsApp
+Añadir servicio
+Añádelos si quieres que el agente informe precios.
+Aún no hay consumo este mes. Aparecerá cuando tus agentes respondan.
+Aún no hay contactos
+Aún no hay conversaciones
+Aún no hay documentos.
+Baja
+Bandeja de WhatsApp
+Base de conocimiento
+Base de conocimiento (RAG)
+Base de conocimiento · Vestra AI
+Borrador
+Borrador (1)
+Borrador creado. Completa la personalidad y el conocimiento.
+Borrador guardado. Actívalo cuando tenga un número asignado.
+Buscar acción, operador o recurso...
+Buscar agente o empresa...
+Buscar agentes
+Buscar cliente, teléfono o servicio...
+Buscar contacto o teléfono...
+Buscar contactos
+Buscar conversaciones
+Buscar documento...
+Buscar empresa...
+Buscar factura o empresa...
+Buscar número o empresa...
+Buscar por empresa, sector o dominio...
+Buscar por nombre o canal...
+Buscar por nombre o servicio...
+CRM de Contactos y Leads
+Cada evento se enviará desde el backend (nunca desde el navegador) como POST firmado con
+Cada negocio conecta su propia cuenta de Google (OAuth). Los agentes de citas usan su calendario y su hoja; nunca los de otro cliente.
+Cada persona que reserva aparece en Contactos y Leads, sin duplicados.
+Cada servicio necesita una duración en minutos y un precio válido (o vacío).
+Calculado con el gasto de los últimos 7 días
+Cambia el filtro o la búsqueda.
+Cambiar
+Cambiar de plan
+Cambiar de usuario
+Cambiar modo claro u oscuro
+Cambiar plan
+Cambiar plan de {0}
+Cambiar rol
+Cambios guardados. El agente queda en pausa.
+Canal de WhatsApp
+Canales WA
+Canales WhatsApp
+Canales WhatsApp · Vestra AI
+Canales de WhatsApp
+Canales e integraciones
+Canales e integraciones · Vestra AI
+Cancelaciones (30 días)
+Cancelada
+Canceladas
+Cancelado (la cita se canceló o cambió).
+Cancelar
+Cancelar cita
+Candidatas a upgrade o add-on
+Catálogo de planes y suscripciones
+Cerrado
+Cerrar
+Cerrar aviso
+Cerrar menú
+Cerrar panel
+Cerrar sesión
+Cerrar ventana
+Chats
+Cierra
+Cita agendada
+Cita cancelada.
+Cita completada. El contacto pasa a "Cliente".
+Cita guardada en tu agenda.
+Cita no encontrada en tu organización.
+Citas agendadas
+Citas hoy
+Clave copiada.
+Clave no encontrada.
+Clave revocada.
+Claves API y webhooks
+Claves de proveedor (servidor)
+Claves para conectar tu CRM o sistemas externos con la API de Vestra. El secreto completo solo se muestra una vez, al crearla.
+Client
+Cliente
+Clientes
+Clientes con mayor volumen
+Clientes · Vestra AI
+Clientes, planes, suscripciones, cuotas y modo soporte.
+Clínica / Salud
+Cobrado (histórico)
+Cobros fallidos
+Como administrador de Vestra, el cambio se aplica al instante en esta empresa.
+Comparativa entre atención autónoma por IA y derivación a equipo humano
+Completada
+Concepto
+Conecta tu WhatsApp
+Conectada
+Conectadas con Meta
+Conectado
+Conectado a la base de datos (Supabase)
+Conectar con Meta
+Conectar la línea
+Configura cuotas mensuales, precios por nivel y supervisa los cambios de suscripción en tiempo real.
+Configura los precios de tu modelo para ver el gasto en dólares (pulsa «Saldo y precios»).
+Configura tu agente
+Configuración
+Configuración de la cuenta
+Configuración global
+Configuración global · Vestra AI
+Configuración guardada.
+Configuración pendiente
+Configuración · Vestra AI
+Configurar
+Configurar agente · Vestra AI
+Configurar avisos →
+Configurar {0}
+Confirma tu email: te enviamos un enlace al registrarte.
+Confirmación de reserva por IA
+Confirmación y seguimiento de citas
+Confirmada
+Confirmar
+Confirmar cambio
+Conocimiento y Flujos
+Conservar las mías
+Consola Maestra
+Consulta huecos libres y crea, busca o cancela citas en tu Agenda de Vestra.
+Consultar ejecuciones
+Consultivo
+Consumo de IA
+Consumo de IA · Vestra AI
+Consumo de mensajes
+Consumo de tokens, tasa de resolución y tiempo medio de respuesta
+Consumo diario de mensajes
+Consumo mensual: {0}% de {1} msgs
+Consumo por modelo de IA
+Consumo por organización
+Contacto
+Contacto actualizado.
+Contacto creado.
+Contacto desconocido
+Contacto eliminado.
+Contacto: {0}
+Contactos y Leads
+Contactos y leads · Vestra AI
+Contraseña
+Contraseña (mínimo 6 caracteres)
+Contrato previsto
+Conversaciones
+Conversaciones totales
+Conversaciones · Vestra AI
+Conversación derivada a humano
+Conversación marcada como resuelta.
+Conversación no encontrada.
+Conversación resuelta
+Copia informativa generada en el navegador. La factura con validez fiscal la emite el sistema de cobro.
+Copia tu clave ahora
+Copiar
+Costo IA + Meta
+Costo IA + Meta ≈ {0}/mes
+Costo LLM
+Costo LLM (est.)
+Costo Meta Cloud API (est.)
+Costo directo IA + Meta
+Costo por tipo de modelo
+Costo sin ingreso
+Costo total
+Costos directos de IA y de WhatsApp frente a ingresos, por modelo y por cliente. Estimación con tarifas de referencia hasta conectar la facturación real de proveedores.
+Costos y márgenes
+Costos y márgenes · Vestra AI
+Crea agentes para ver su consumo.
+Crea tu cuenta en un minuto, sin tarjeta. Dentro te espera un agente de ejemplo listo para probar.
+Crea tu primer agente de IA para atender por WhatsApp.
+Crea una para decidir qué eventos de tus agentes deben disparar procesos externos.
+Creada
+Creado "{0}" como borrador.
+Creado {0}
+Crear agente
+Crear automatización
+Crear contacto
+Crear empresa
+Crear invitación
+Crear mi empresa
+Crear nuevo agente de IA
+Crear nuevo plan
+Crear plan
+Crear ticket
+Crear ticket de soporte
+Crear y configurar
+Creativo
+Cualifica interesados, resuelve objeciones y registra cada lead.
+Cualificación de leads y agenda
+Cualificado
+Cuando alguien nuevo escribe o reserva por primera vez.
+Cuenta gratis
+Cuenta gratis ·
+Cuenta reactivada.
+Cuenta suspendida.
+Cuentas con cuota ≥ 80 %
+Cuentas destacadas por volumen
+Cuota actualizada y registrada en auditoría.
+Cuota ≥ 90 %
+Cuándo enviar el recordatorio
+Cómo se conectará
+DOMContentLoaded
+Dashboard
+Dashboard general
+Dashboard general · Vestra AI
+Dashboard · Vestra AI
+Datos
+Datos actualizados.
+Datos reales en Supabase. Cada consulta pasa por las políticas RLS de PostgreSQL.
+Dedicado · SLA < 1 h
+Define el evento y la URL del webhook que lo recibirá. La ejecución se activará cuando el motor de automatizaciones esté conectado.
+Define el rol inicial y el canal de WhatsApp. Podrás completar la personalidad y el conocimiento a continuación.
+Define la identidad, personalidad, base de conocimiento y reglas de derivación antes de activarlo en WhatsApp.
+Define los límites de respuesta y el criterio para proponer una cita.
+Define qué eventos de tus agentes deben disparar procesos externos (agenda, CRM, alertas). La ejecución se conectará con el motor de automatizaciones en una etapa posterior.
+Dejará de poder entrar al panel de tu organización.
+Demasiados intentos. Espera unos minutos y vuelve a probar.
+Derivada
+Derivadas
+Derivar a una persona
+Derivar ante solicitud explícita de humano
+Descargar
+Descargar {0}
+Describe el asunto (mín. 5 caracteres).
+Describe el rol, los límites y cuándo debe proponer una cita o derivar a una persona.
+Describe el uso de la línea.
+Descripción
+Descripción corta
+Desglose por agente de IA
+Desglose por tipo de modelo
+Deshabilitada
+Deshabilitar
+Detalle de empresa · Vestra AI
+Detección de urgencia o dolor agudo
+Detener y enviar nota de voz
+Devolver a la IA
+Dic
+Directo y breve
+Directorio de empresas
+Directorio exportado.
+Disparador
+Documento
+Documento eliminado.
+Documento no encontrado.
+Documentos (
+Documentos añadidos
+Documentos vinculados
+Documentos y FAQs
+Dom
+Dominio
+Downgrade
+Duplicar
+Duplicar plan
+Duplicar plan {0}
+Duración (min)
+Duración en minutos
+Duración entre 5 y 600 minutos.
+Días de atención
+Días de prueba
+Días de prueba desde hoy
+Días de prueba gratis
+E-commerce
+Economía IA
+Editar
+Editar agente
+Editar automatización
+Editar configuración
+Editar datos
+Editar empresa
+Editar plan {0}
+Editar precio y plan
+Editar {0}
+Educación
+Ej. Alta de lead en CRM
+Ej. Asistente de Implantes
+Ej. Asistente de Implantes y Estética
+Ej. CRM HubSpot
+Ej. Corte de pelo
+Ej. Hola, ¿cuánto cuesta…?
+Ej. Línea principal · Citas
+Ej. Ortodoncia invisible
+Ej. Para clínicas con varias sedes
+Ej. Revisar configuración del agente (ticket #1042)
+Ej. Soporte dedicado
+Ej. Sé más amable. Respuestas más cortas. No hables de la competencia.
+El acceso real se concederá con Supabase Auth y requerirá doble factor. Por ahora queda como invitación pendiente.
+El add-on no puede ser negativo.
+El agente dejará de responder en la cuenta del cliente. Quedará registrado en auditoría.
+El agente dejará de responder y se perderá su configuración. Las conversaciones se conservan.
+El agente no existe o no pertenece a tu organización.
+El audio es demasiado corto.
+El aviso de cita o cliente nuevo y el recordatorio al cliente ya funcionan solos, sin configurar nada aquí.
+El aviso debe estar entre 10 y 100 %.
+El backend completa el alta con Meta (Embedded Signup) y guarda el token de forma segura.
+El contacto no existe en tu organización.
+El contacto tiene conversaciones asociadas. Cámbialo a "Perdido" en lugar de eliminarlo.
+El estado de un administrador se gestiona desde Supabase Auth.
+El identificador no existe o fue eliminado.
+El límite debe ser un número mayor o igual a 100.
+El mensaje supera el máximo de 4096 caracteres de WhatsApp.
+El navegador bloqueó la ventana emergente.
+El navegador bloqueó la ventana. Usa el botón de descarga.
+El nombre comercial es obligatorio.
+El nombre debe tener al menos 3 caracteres.
+El rol del propietario no se puede cambiar.
+El tipo define qué puede hacer el agente. Todos usan el mismo motor de Vestra: solo cambian las herramientas activas y los datos del negocio.
+El valor no puede ser negativo.
+Elegir plan
+Elige cuándo se envía el recordatorio.
+Elige cuántos días de prueba gratis tiene y, si quieres, un precio especial. Su responsable queda como invitación pendiente.
+Elige el plan que quieres. Recibiremos tu solicitud y te contactaremos para activarlo (el pago online llegará pronto). Tus datos se conservan.
+Elige la contraseña con la que entrarás a partir de ahora.
+Elige la fecha.
+Elige la hora.
+Elige tu plan
+Elige un archivo de imagen.
+Elige un disparador.
+Elige un plan para seguir{0}.
+Elige un servicio…
+Elige una conversación de la lista para ver el hilo.
+Eliminar
+Eliminar "{0}"
+Eliminar a {0}
+Eliminar línea
+Eliminar {0}
+Email
+Email corporativo
+Email de contacto
+Email de contacto no válido.
+Email de soporte
+Email de soporte no válido.
+Email de tu cuenta
+Email no válido.
+Email o contraseña incorrectos.
+Email · 24 h
+Embeddings
+Emitir un reembolso
+Empezar prueba gratis
+Empieza en blanco y elige tú las herramientas.
+Empresa
+Empresa no encontrada
+Empresas
+Empresas multi-sector con mayor actividad en los últimos 30 días
+Empático
+En cola, sin enviar
+En la ficha del agente, escríbele como un cliente ("quiero cita el martes") y confirma.
+En línea
+En modo Supabase los datos son reales: no se pueden restablecer desde el navegador.
+En pausa
+En pausa (1)
+En producción el precio también debe crearse o actualizarse en la pasarela de pagos.
+En prueba
+En revisión
+Ene
+English
+English (US)
+Entendido
+Enter
+Entorno global · Datos reales
+Entra al panel de un cliente para ver y operar su cuenta como administrador de su organización. El acceso y todas las acciones quedan registrados en la auditoría.
+Entrada {0} · salida {1}
+Entrantes
+Entrantes + respuestas del periodo
+Entrar
+Entrar al panel de {0}
+Entrar en modo soporte
+Entrenar base de conocimiento
+Enviado el {0}.
+Enviar
+Enviar enlace
+Enviar invitaciones por email
+Enviar prueba
+Enviar respuesta
+Envía eventos (cita creada, lead cualificado, conversación derivada…) a tu CRM u otros sistemas, firmados desde el servidor.
+Equilibrado
+Equipo
+Equipo administrativo
+Equipo administrativo · Vestra AI
+Equipo con acceso
+Equipo y configuración
+Eres el asesor comercial de {negocio}. Descubre qué necesita el cliente, recomienda el servicio adecuado con sus precios reales y propone agendar una cita o llamada. Registra cada lead con nombre, teléfono, interés y presupuesto. No presiones ni inventes ofertas.
+Eres el asistente de información de {negocio}. Responde solo con la información de los documentos y los datos del negocio. Si no sabes algo, dilo y ofrece pasar con una persona del equipo. Mensajes cortos, claros y amables, una pregunta a la vez.
+Eres el asistente especialista en implantología y estética dental de Clínica Dental Horizon. Responde con claridad y brevedad en mensajes aptos para WhatsApp. Nunca des diagnósticos médicos cerrados; ofrece siempre agendar una valoración gratuita con el Dr. Morales.
+Eres el asistente virtual de {negocio}. Habla de forma amable y profesional, con mensajes cortos y una sola pregunta a la vez. RESERVAR: pide servicio, fecha y hora preferida, nombre y teléfono. Calcula la duración según el servicio, revisa que el horario sea de atención y que no se solape con otra cita. Si no está libre, ofrece alternativas reales. Antes de crear la cita, resume los datos y espera que el cliente acepte. Confirma solo si la agenda y el registro funcionaron. CAMBIOS Y CANCELACIONES: identifica la cita por nombre o teléfono y pide confirmación expresa antes de moverla o cancelarla. No inventes servicios, precios ni disponibilidad.
+Error
+Error de conexión
+Error desconocido
+Escape
+Escribe el primer mensaje para empezar.
+Escribe la respuesta al cliente...
+Escribe un mensaje de bienvenida para verlo aquí.
+Escribe un mensaje de prueba...
+Escribe un mensaje.
+Escribe una respuesta manual como operador...
+Escribe una respuesta.
+Escribiendo…
+Escríbele como lo haría un cliente por WhatsApp. Responde la IA real con lo que tienes ahora en el formulario (instrucciones, guías, servicios, precios y horario), aunque no lo hayas guardado ni tengas número. Es una prueba: la conversación no se guarda ni se envía a WhatsApp.
+Ese email ya está en el equipo.
+Ese email ya pertenece al equipo.
+Ese número ya está registrado.
+Espacio de trabajo
+Español
+Español (ES)
+Especial {0}
+Esperando cliente
+Esta acción no se puede deshacer.
+Esta acción se habilitará cuando la integración esté conectada desde el backend.
+Estado
+Estado actualizado.
+Estado de la suscripción de cada organización: plan, renovación, consumo de cuota y movimientos recientes.
+Estado de las integraciones de la plataforma
+Estado de los servicios externos de tu espacio. Ninguna credencial se guarda en el navegador.
+Estado global de la plataforma
+Estado no válido.
+Estado operativo
+Estado: {0} · Método: {1}
+Estadísticas y Consumo
+Estadísticas y consumo IA
+Estadísticas y consumo · Vestra AI
+Este campo es obligatorio.
+Este navegador no permite grabar audio.
+Estimación por mensajes con tarifas de referencia. El gasto real de OpenAI está arriba.
+Estimados a partir de las conversaciones
+Etapa
+Etapa CRM
+Etiqueta de triaje prioridad alta
+Europe/London
+Europe/London (GMT+0)
+Europe/Madrid
+Europe/Madrid (GMT+1)
+Evento programado en agenda
+Evolución últimos 6 meses (EUR)
+Exceso: {0} / 1.000 msgs
+Expira 09/2029 · Facturación automática
+Expira {0} · Facturación automática
+Exportadas {0} citas.
+Exportados {0} contactos.
+Exportar CSV
+Extra destacado
+Factura
+Factura descargada.
+Factura {0} · {1}
+Facturado (último ciclo)
+Facturas
+Facturas emitidas a las organizaciones y su estado de cobro. Los cobros automáticos se activarán al conectar la pasarela de pagos.
+Facturas recientes
+Fallback y revisiones
+Fallida
+Faltan los precios del modelo
+Feb
+Fecha
+Fecha de esa recarga
+Fecha de recarga no válida.
+Fecha y hora
+Ficha del contacto
+Filtrar por empresa
+Filtrar por estado
+Filtrar por plan
+Filtros de agentes
+Fin
+Fin de la prueba
+Fin prueba
+Finanzas
+Fitness
+Formato no admitido
+Funcionan solos, sin herramientas externas: cada cita o cliente nuevo genera el aviso y el recordatorio se programa automáticamente.
+GOOGLE_CLIENT_ID / SECRET (servidor)
+Gastado {0} de {1} desde el {2}
+Gasto (USD)
+Gasto este mes
+Gasto real en OpenAI
+Gasto real en OpenAI este mes: ${0} ({1} tokens).
+Generar
+Generar clave
+Generar clave API
+Gestiona los datos de tu organización, permisos de equipo y credenciales de acceso a la API.
+Google Calendar y Sheets
+Grabando… pulsa ■ para enviar
+Grabar nota de voz
+Grabar nota de voz (máx. 1 min)
+Gracias por probar Vestra. Tus agentes, citas y clientes están guardados: elige un plan para seguir usándolos{0}.
+Gratis
+Gratis (0 €)
+Guarda cada cliente interesado en Contactos y Leads (sin duplicar por teléfono).
+Guardar
+Guardar avisos
+Guardar borrador
+Guardar cambios
+Guardar cita
+Guardar configuración
+Guardar contraseña
+Guardar precio
+Guardar y activar
+Guardar y pausar
+Guías de estilo
+Ha ocurrido un error inesperado.
+Habilitada
+Habilitada · sin conectar
+Habilitar
+Hace
+Hace {0}
+Has tomado el control. La IA dejará de responder en esta conversación.
+Hasta {0} agentes de IA
+Haz una reserva de prueba
+Hecho
+Herramientas activas
+Historial de acciones administrativas y de clientes: cambios de plan, cuotas, accesos en modo soporte, altas y bajas. En producción será de solo inserción (inmutable).
+Historial de facturas
+Hola, soy el asistente de… ¿En qué puedo ayudarte?
+Hora
+Horas de equipo ahorradas
+Hostelería
+Hoy
+IA activa
+IA real (servidor)
+Identificador del proveedor (se valida al conectar).
+Idioma
+Idioma por defecto
+Ilimitado
+Imagen enviada
+Imagen lista: escribe tu pregunta (opcional) y envía.
+Impacto MRR
+Importe
+Importe (EUR)
+Incluye fin de periodos de prueba
+Incluye {0}.
+Indexado
+Indexar documentos
+Indica el motivo del acceso (queda en auditoría).
+Indica el nombre de la empresa.
+Indica el nombre de tu empresa.
+Indica el nombre del cliente.
+Indica el nombre del contacto.
+Indica el nombre del miembro.
+Indica el nombre del plan.
+Indica el nombre.
+Indica el precio especial.
+Indica el servicio.
+Indica la persona de contacto.
+Indica que la cuenta necesita revisión de cuota o pago.
+Indica tu nombre.
+Indica un número de días entre 0 y 365.
+Indica un precio válido (0 = gratis).
+Indicaciones de tono y estilo que el agente cumple siempre. Pulsa una sugerencia para añadirla o escribe las tuyas, una por línea.
+Indicadores clave
+Indicadores de agentes
+Indicadores de canales
+Indicadores de cobro
+Indicadores de la agenda
+Indicadores de suscripción
+Indicadores ejecutivos
+Información básica y línea de WhatsApp Business desde la que operará.
+Informe exportado (cifras estimadas).
+Ingresos MRR vs. costo de inferencia
+Ingresos previstos (7 días)
+Ingresos recurrentes, volumen agregado de mensajería en WhatsApp, costos de inferencia y salud de nodos.
+Iniciar sesión
+Iniciar sesión · Vestra AI
+Inmobiliaria
+Instrucciones del sistema
+Integraciones
+Integraciones conectadas
+Integraciones de la plataforma
+Intención
+Interés
+Interés detectado
+Introduce un email válido.
+Invitación creada (pendiente de envío).
+Invitación creada.
+Invitación pendiente
+Invitar administrador
+Invitar miembro
+Ir a mi panel
+Jue
+Jul
+Jun
+LLM {0} + Meta API {1} (estimado)
+La URL debe empezar por https://
+La agenda de citas y los contactos se guardan en la base de datos de Vestra, separados por negocio: no necesitas conectar ningún servicio externo.
+La cita no existe en tu organización.
+La contraseña debe tener al menos 6 caracteres.
+La conversación no existe en tu organización.
+La conversación se devolvió al agente de IA.
+La conversación vuelve al agente de IA.
+La cuenta pasará a estar en prueba gratis durante los días que indiques.
+La cuenta vuelve a operar con normalidad.
+La empresa no existe.
+La función agent-chat no está publicada en Supabase todavía.
+La hora de cierre debe ser posterior a la de apertura.
+La imagen pesa demasiado (máx. 15 MB).
+La línea dejará de estar disponible para tus agentes.
+La prueba de esta empresa terminó el {0}. Puedes activarla desde Suscripciones en el panel maestro.
+La prueba ha terminado.
+Las acciones relevantes quedarán registradas aquí.
+Las altas, upgrades y bajas aparecerán aquí.
+Las citas que reservan tus agentes de IA y las que añade tu equipo. Solo tu negocio ve estos datos.
+Las citas que reserve tu agente de IA aparecerán aquí al instante. También puedes añadirlas a mano con "Nueva cita".
+Las citas se guardan en tu
+Las claves todavía no dan acceso a ninguna API: la API pública de Vestra está en preparación.
+Las facturas son registros de ejemplo; no se realizan cobros reales.
+Las integraciones que la usen dejarán de funcionar de inmediato.
+Latencia
+Latencia media
+Latencia media de los agentes
+Lead cualificado por IA
+Leads cualificados
+Libre
+Listado de agentes
+Listado de empresas clientes
+Listado global de agentes
+Llamadas
+Llegarán aquí cuando WhatsApp esté conectado y tus agentes empiecen a atender.
+Los agentes {0} quedarán sin número y se pausarán.
+Los avisos en el panel ya funcionan.
+Los contactos que escriben por WhatsApp se crean solos. Usa este formulario para leads de otros canales.
+Los datos de Supabase aún no están cargados.
+Los días de prueba deben estar entre 0 y 365.
+Los días de prueba deben estar entre 0 y 90.
+Los mensajes por WhatsApp (recordatorio al cliente y aviso a tu móvil) se quedan programados y empezarán a enviarse cuando conectes WhatsApp. {0} recordatorio{1} programado{2}{3}.
+Lucía Fernández
+Lun
+Límite mensual de mensajes
+Límite mensual: {0}
+Límites del ciclo actual
+Línea actualizada.
+Línea eliminada.
+Línea en pausa.
+Línea no encontrada.
+Línea reanudada. Queda pendiente de conexión hasta que el backend la confirme.
+Líneas
+Líneas WhatsApp
+Líneas de WhatsApp
+Líneas de WhatsApp ({0} / {1})
+Líneas de WhatsApp Business
+Líneas de WhatsApp registradas por cada organización y estado de las integraciones de la plataforma.
+Líneas registradas
+META_SYSTEM_USER_TOKEN (servidor)
+MRR (EUR)
+MRR de la cuenta
+MRR total
+MRR: {0}
+Manual
+Mar
+Marca la factura como pagada (p. ej. por transferencia recibida). Importe: {0}. Queda registrado en auditoría.
+Marca temporal
+Marcar como pagada
+Marcar como plan recomendado
+Marcar como resuelta
+Marcar completada
+Marcar en revisión
+Marcar resuelto
+Marcar todo como leído
+Margen
+Margen %
+Margen bruto
+Margen bruto (est.)
+Margen de la cuenta
+Margen neto
+Master Admin
+May
+Media
+Mensaje automático por WhatsApp antes de su cita.
+Mensaje de bienvenida
+Mensaje de prueba
+Mensaje guardado en cola. Se enviará cuando WhatsApp Cloud API esté conectado.
+Mensaje manual
+Mensajes
+Mensajes / mes
+Mensajes WhatsApp
+Mensajes ciclo
+Mensajes del ciclo
+Mensajes entrantes
+Mensajes entrantes y respuestas generadas por IA
+Mensajes procesados
+Mensajes procesados (ciclo)
+Meta Cloud API
+Meta envía los mensajes entrantes al webhook del backend, que los asocia a tu organización.
+Mide el volumen de mensajes procesados, el consumo de tokens y la eficiencia por cada agente de WhatsApp.
+Miembro
+Miembro no encontrado.
+Miembros del equipo
+Min
+Mié
+Modelo
+Modelo asignado
+Modelo avanzado
+Modelo de respaldo
+Modelo por defecto
+Modelo principal
+Modelo rápido (económico)
+Modelo {0} · {1} s{2} · {3}
+Modelos de IA
+Modelos de lenguaje para los agentes y embeddings para la base de conocimiento.
+Modo mantenimiento
+Modo soporte
+Modo soporte: estás viendo el espacio de
+Moneda
+Mostrar contraseña
+Motivo (queda en auditoría)
+Motivo del acceso
+Movimiento
+Movimientos de suscripción
+Movimientos recientes de suscripción
+Muestra un aviso a todos los clientes. (Se aplicará desde el backend.)
+Más acciones
+Más acciones de {0}
+Más acciones para {0}
+Máximo 1024 caracteres (límite de WhatsApp).
+Método
+Método de pago
+Métricas de consumo
+Métricas de costos y margen
+Métricas de la empresa
+NIF / CIF de facturación
+NIF sin configurar
+NIF:
+NIF: B-84920143
+NIF: {0}
+Navegación maestra
+Navegación principal
+Necesitará:
+Negocio
+Ninguna cerca del límite
+Ninguna conversación abierta
+Ninguno
+Ningún agente coincide
+Niveles de suscripción
+No disponible
+No estará disponible para nuevas altas ni cambios de plan.
+No hay citas en esta vista
+No hay citas para exportar con el filtro actual.
+No hay claves activas.
+No hay contactos para exportar con el filtro actual.
+No hay incidencias con este filtro.
+No hay próximas citas
+No hay una organización activa en la sesión.
+No leída
+No puedes archivar un plan con clientes activos. Migra primero sus suscripciones.
+No puedes eliminar tu propio acceso.
+No se entendió el audio. Prueba a hablar más cerca del micrófono.
+No se envió: WhatsApp no estaba conectado.
+No se guardó: {0}
+No se pudo completar la operación.
+No se pudo copiar. Selecciónala manualmente.
+No se pudo enviar{0}.
+No se pudo leer la imagen.
+No se pudo obtener respuesta.
+No se pudo procesar el adjunto.
+No se puede eliminar al propietario de la organización.
+No se puede eliminar al propietario.
+No tienes acceso a esta sección
+No tienes líneas registradas.
+No tienes permiso para esta acción (la base de datos la rechazó).
+No uses emojis
+Nombre
+Nombre comercial
+Nombre completo
+Nombre de la clave
+Nombre de la empresa
+Nombre de la plataforma
+Nombre de tu empresa
+Nombre del agente
+Nombre del cliente
+Nombre del plan
+Nombre del servicio
+Notas
+Notas internas
+Notificaciones
+Notificaciones marcadas como leídas.
+Nov
+Nueva alta {0}{1}{2}
+Nueva automatización
+Nueva cita
+Nueva contraseña
+Nueva contraseña (mínimo 6 caracteres)
+Nueva empresa
+Nuevas organizaciones
+Nuevo
+Nuevo agente
+Nuevo agente IA
+Nuevo contacto
+Nuevo plan
+Nuevo ticket
+Número
+Número con prefijo internacional
+Número de WhatsApp Business
+Número registrado. Pendiente de conexión con Meta.
+Objetivo principal
+Objeto no soportado en Supabase: {0}
+Oct
+Ocultar
+Ocultar contraseña
+Ocupado: {0}–{1}.
+Ofrece reservar cita cuando encaje
+Ojo: las citas y clientes que cree SÍ se guardan en tu Agenda y en Contactos.
+Onboarding guiado Informes mensuales
+Opcional por ahora. Se validará desde el backend al conectar.
+OpenAI no deja consultar tu saldo desde fuera. Apunta lo que cargaste y desde cuándo, y Vestra te avisará según lo que gasten tus agentes. Los precios están en la página de precios de OpenAI para tu modelo.
+OpenAI rechazó respuestas por saldo o límite el {0}. Revisa tu cuenta de OpenAI.
+Operaciones
+Operación
+Operador
+Operador: bandeja y contactos. Supervisor: además agentes, conocimiento y estadísticas. Administrador: todo salvo la propiedad de la cuenta.
+Optimiza el flujo de conversación y métricas.
+Ordena por columna para detectar cuentas con margen bajo
+Origen
+Origen de datos
+Otro
+PAYMENTS_SECRET_KEY (servidor)
+PAYMENTS_WEBHOOK_SECRET (servidor)
+PDF, DOCX, TXT, MD o CSV · Máximo 25 MB por archivo. La indexación se activará al conectar el proveedor de IA.
+Pagada
+Paginación
+Pago registrado.
+Pagos
+Pagos exportados.
+Pagos y facturas
+Pagos · Vestra AI
+Pagos, facturas, costos y márgenes.
+Panel del Cliente
+Paquete extra contratado · {0}/mes
+Para recibir y enviar mensajes falta conectar la cuenta de WhatsApp Business con Meta. Esto se hará desde el backend (no se guardan tokens en el navegador).
+Para reservas que llegan por teléfono o en persona. Si el cliente ya existe (mismo teléfono) se usa su ficha.
+Para ver el gasto real en OpenAI, configura los precios del modelo en Consumo de IA.
+Participación
+Parámetros generales de la plataforma, valores por defecto para nuevas organizaciones y estado de integraciones.
+Pasa la conversación al equipo cuando lo pide el cliente o hay urgencia.
+Pasadas
+Pasarela de pagos
+Pasarela de pagos sin conectar.
+Pausar
+Pausar agente
+Pausar línea
+Pendiente
+Pendiente de canal
+Pendiente de cobro
+Pendiente de conexión
+Pendiente de indexación
+Pendientes de conexión
+Perderá el acceso a la consola maestra.
+Perdido
+Perfil de la organización
+Perfil de la organización guardado.
+Permite el acceso al micrófono para grabar la nota de voz.
+Permitir registro autónomo
+Persona de contacto
+Personalidad
+Personalizado
+Personas con acceso a la consola maestra y su nivel de permisos.
+Pide al propietario de la cuenta que active un plan.
+Pipeline estimado
+Plan
+Plan actual: {0}.
+Plan actualizado.
+Plan archivado.
+Plan creado.
+Plan no válido.
+Plan por defecto
+Plan restaurado.
+Plan y Suscripción
+Plan y facturación
+Plan y suscripción
+Plan y suscripción · Vestra AI
+Plan {0}
+Plan {0} · Renovación el {1}
+Plan {0}: {1} mensajes incluidos. Uso actual: {2}.
+Plan {0}: {1}/mes. Puedes dejar la cuenta gratis o cobrarle menos (por ejemplo, a amigos o clientes fundadores). Solo tú puedes cambiarlo.
+Planes
+Planes · Vestra AI
+Plataforma
+Poner en prueba gratis
+Ponle un nombre a la clave.
+Por debajo
+Por encima
+Por seguridad no volverás a ver el secreto completo.
+Português
+Português (BR)
+Precio
+Precio anual (€, opcional)
+Precio de entrada
+Precio de salida
+Precio de {0}
+Precio del plan ({0}/mes)
+Precio entrada (USD / 1M tokens)
+Precio especial
+Precio especial (EUR)
+Precio especial (€/mes)
+Precio especial / gratis
+Precio especial {0}/mes
+Precio especial {0}/mes ·
+Precio especial: {0}/mes.
+Precio mensual (€)
+Precio no válido.
+Precio por 1.000 mensajes extra (€)
+Precio salida (USD / 1M tokens)
+Precio {0}
+Precisión frente a creatividad
+Preciso
+Primera respuesta
+Primero crea un agente.
+Primeros pasos
+Primeros pasos con tu agenda
+Prioridad
+Prioritario · SLA < 2 h
+Prioriza la alerta en el panel de conversaciones y dispara la automatización de urgencias.
+Probar "{0}"
+Probar agente
+Probar el webhook
+Probar webhook
+Profesional cercano
+Programado
+Programado para el {0}. Se enviará por WhatsApp cuando esté conectado.
+Propietario
+Prospectos captados y cualificados automáticamente por tus agentes de WhatsApp, listos para seguimiento o cierre.
+Proveedor
+Proveedores de IA
+Prueba
+Prueba Vestra gratis
+Prueba con otra búsqueda o filtro.
+Prueba gratis
+Prueba gratis de {0}
+Prueba gratis hasta el {0}.
+Prueba gratis: te quedan {0}.
+Prueba gratis: {0} días
+Prueba hasta {0}
+Pruebas y cuentas suspendidas
+Próxima renovación
+Próxima: {0} a las {1} · {2}
+Próximas
+Próximos 7 días
+Puedes reemplazar las instrucciones actuales por la plantilla de este tipo de agente, o conservar las tuyas.
+Página anterior
+Página siguiente
+Quedará como invitación pendiente. El email de invitación se enviará cuando la autenticación (Supabase) esté conectada.
+Quitar acceso
+Quitar acceso a {0}
+Quitar imagen
+Quitar servicio
+Qué paga
+Reabrir
+Reabrir con operador
+Reactiva la cuenta para acceder
+Reactivación
+Reactivar
+Reanudar
+Reanudar línea
+Recepción y envío de mensajes por número de WhatsApp Business de cada organización.
+Recomendado
+Recordar la cita al cliente
+Recordatorio al cliente
+Recuperar contraseña
+Recurso
+Reembolsada
+Reembolsar
+Reenviar invitación
+Referencia de permisos previstos. En producción se aplicarán en el backend, no solo en la interfaz.
+Registra el número de WhatsApp Business de tu negocio para asignarlo a tus agentes.
+Registra los números de WhatsApp Business de tu organización y asígnalos a tus agentes. La conexión con Meta Cloud API se completa desde el backend.
+Registrada
+Registrar número
+Registrar pago de {0}
+Registrar pago manual
+Registras aquí tus números y los asignas a agentes.
+Registro de auditoría
+Registro de auditoría del sistema
+Registro de clientes
+Registro exportado.
+Registro no encontrado
+Registro no encontrado en tu organización.
+Reindexar
+Reintentar cobro
+Reintentar el cobro
+Rendimiento por agente
+Renovación
+Renovación el 01 Ene 2027
+Renovación: {0}
+Rentabilidad por cliente
+Renuevan en 7 días
+Reprogramada
+Requiere: {0}
+Requieren atención
+Requieren gestión con el cliente
+Reserva, reprograma y cancela citas revisando la agenda real del negocio.
+Reservada por {0}
+Resolución
+Resolución IA
+Resolución autónoma IA
+Resolución media
+Respecto a los {0} anteriores
+Responde con la información de los documentos vinculados.
+Responde dudas con la base de conocimiento. Puede ofrecer agendar si activas la agenda.
+Responder
+Responsable
+Respuesta registrada.
+Respuestas IA
+Respuestas frecuentes
+Respuestas más cortas (2-3 frases)
+Restauración
+Restaurar plan
+Resuelta IA
+Resueltas
+Resueltas IA
+Resuelto
+Resueltos
+Resumen IA
+Resumen operativo
+Resumen técnico
+Retail / Salud
+Revisa los campos marcados.
+Revisa los precios opcionales (números positivos o vacío).
+Revisa precio y límites (números positivos).
+Revisa tus clientes
+Revisar
+Revisión cuota
+Revocar
+Revocar clave
+Rol
+Rol actualizado.
+Rol de {0}
+Roles de la consola
+SUP-{0}
+SUPABASE_ANON_KEY (pública)
+SUPABASE_SERVICE_ROLE_KEY (solo servidor)
+Saldo
+Saldo cargado en OpenAI (USD)
+Saldo restante (aprox.)
+Saldo y precios
+Saldo y precios de OpenAI
+Saldo y precios guardados.
+Salud de infraestructura
+Score
+Score {0}/100
+Se añadirá al terminar la prueba
+Se borrará el contacto del CRM. Esta acción no se puede deshacer.
+Se conectan desde el backend
+Se crean automáticamente con cada conversación de WhatsApp, o puedes añadirlos a mano.
+Se desvinculará de: {0}. Esta acción no se puede deshacer.
+Se guardará en el ticket. El envío por email al cliente se activará con el backend.
+Se registrará como pendiente de conexión. La verificación con Meta (WhatsApp Cloud API) se completa desde el backend cuando la integración esté activa.
+Se resalta en el catálogo y en la página de cambio de plan del cliente. Solo puede haber uno.
+Se suma al MRR de la cuenta.
+Secretos (Meta, IA, pagos) solo en el servidor.
+Sector
+Sector {0}
+Seguridad
+Selecciona la empresa.
+Selecciona las fuentes documentales autorizadas y cuándo transferir a un asesor humano.
+Selecciona un plan distinto al actual.
+Selecciona una conversación
+Selecciona…
+Selector de periodo
+Semana
+Semana anterior
+Semana siguiente
+Sep
+Servicio
+Servicio (ej. Corte clásico)
+Servicios con precio y duración, horario y la herramienta "Agenda de citas" activada.
+Servicios profesionales
+Servicios y precios
+Si está desactivado, solo el equipo puede dar de alta empresas.
+Si existe una cuenta con ese email, recibirás un enlace para crear una nueva contraseña.
+Sin WhatsApp
+Sin acceso · Vestra AI
+Sin agente
+Sin agentes
+Sin agentes asignados
+Sin agentes creados.
+Sin asignar
+Sin asignar (no se puede activar)
+Sin asignar · se define en el backend
+Sin automatizaciones
+Sin coincidencias
+Sin conectar
+Sin configurar
+Sin datos
+Sin descripción. Edita el agente para definir su objetivo.
+Sin facturas
+Sin facturas (cuenta en prueba).
+Sin ingreso
+Sin ingresos
+Sin ingresos este ciclo
+Sin líneas de WhatsApp
+Sin líneas registradas.
+Sin mensajes.
+Sin movimientos
+Sin método de pago
+Sin métricas de disponibilidad: se mostrarán cuando el backend reporte el estado real de cada servicio.
+Sin notificaciones
+Sin número asignado
+Sin paquetes extra contratados
+Sin recordatorio (si acabas de crear la cita, recarga la página; revisa también
+Sin recordatorio.
+Sin registros
+Sin responder
+Sin resultados
+Sin resumen todavía.
+Sin resumen. Se generará a partir de las conversaciones cuando la IA esté conectada.
+Sin saldo apuntado
+Sin servicios. {0}
+Sin tickets
+Sin vincular
+Sistema
+Sobre {0} de MRR
+Solicitar este plan
+Solicitud del plan {0} enviada. Te contactaremos para activarlo.
+Solo lectura
+Solo si eliges «Precio especial».
+Soporte
+Soporte técnico
+Soporte y tickets
+Soporte · Vestra AI
+Su prueba ya terminó.
+Sube catálogos, tarifas, protocolos y preguntas frecuentes para que tus agentes respondan con información verificada.
+Sube tarifas, protocolos clínicos o preguntas frecuentes.
+Sube tarifas, protocolos o FAQs para que tus agentes respondan con información verificada.
+Subir a la base de conocimiento
+Subir documento
+Subir documentos
+Suma del precio de los servicios reservados
+Supabase
+Supabase no está configurado (falta la librería o la URL/clave pública).
+Supera 25 MB
+Supervisa cuentas activas, líneas de WhatsApp conectadas, consumo mensual y estado de suscripción.
+Supervisa el rendimiento de tus agentes de WhatsApp, la resolución autónoma y los leads generados en tiempo real.
+Supervisor de inbox
+Sus agentes dejarán de responder hasta reactivar la cuenta.
+Sus agentes dejarán de responder y el equipo del cliente no podrá operar. El MRR deja de contabilizarse.
+Suscripciones
+Suscripciones activas
+Suscripciones de pago
+Suscripciones exportadas.
+Suscripciones · Vestra AI
+Suscripciones, cobros recurrentes, facturas y método de pago (los datos de tarjeta nunca pasan por la app).
+Suscripción activada.
+Suscripción · {0}
+Suspender
+Suspender cuenta
+Suspender {0}
+Suspendida
+Suspendido
+Suspensión manual
+Sáb
+Sé más amable y cercano
+Tabla no soportada en Supabase: {0}
+Tamaño
+Te avisaremos en la campana al {0} % y al 100 %.
+Te enviamos un email a {0}. Abre el enlace para confirmar tu cuenta y después inicia sesión: tu empresa se creará automáticamente.
+Te enviaremos un enlace para crear una nueva contraseña.
+Teléfono
+Teléfono (WhatsApp)
+Teléfono del dueño no válido. Ej. +34 600 000 000.
+Teléfono no válido. Ej. +34 600 000 000.
+Teléfono no válido. Usa formato internacional, ej. +34 600 000 000.
+Termina con una pregunta para avanzar
+Termina el {0}. Todo lo que configures se conserva al elegir un plan.
+Ticket
+Ticket actualizado.
+Ticket no encontrado.
+Ticket reabierto.
+Ticket resuelto.
+Ticket {0} creado.
+Ticket · {0}
+Tickets de soporte (
+Tickets de soporte activos
+Tickets, agentes, canales y modo soporte (auditado).
+Tienes {0} agentes activos y el plan {1} permite {2}. Pausa agentes antes de cambiar.
+Tienes {0} líneas y el plan {1} permite {2}.
+Tipo
+Tipo de agente
+Tipo de modelo
+Todas
+Todas las citas
+Todas las empresas
+Todavía no tienes agentes
+Todos
+Todos (6)
+Todos ({0})
+Todos los agentes de IA de todas las organizaciones: estado, volumen y rendimiento.
+Todos los estados
+Token OAuth por organización (cifrado en el servidor)
+Tokens
+Tokens (30d)
+Tokens consumidos (est.)
+Tokens est.
+Tokens estimados
+Tokens que tus agentes han usado de verdad este mes, por empresa. Lo registra el servidor en cada respuesta.
+Tokens reales (mes)
+Tomar control
+Tono
+Tono activo
+Tono de comunicación
+Tono de personalidad
+Tono {0}
+Total
+Transcribiendo nota de voz…
+Transfiere la conversación al equipo de recepción en menos de 5 segundos.
+Trata al cliente de usted
+Trimestre
+Tu WhatsApp para recibir los avisos (opcional)
+Tu base de conocimiento está vacía
+Tu empresa
+Tu nombre
+Tu plan permite {0} agentes activos. Pausa otro agente o cambia de plan.
+Tu plan permite {0} líneas. Cambia de plan para añadir más.
+Tu prueba gratis ha terminado
+Tu prueba gratis terminó.
+Tu rol no incluye permisos para esta página. Si lo necesitas, pide al propietario de la cuenta que cambie tu rol.
+Tu rol no permite responder
+Tu rol no permite subir documentos.
+Tu rol no tiene permiso para esta acción
+Tus datos siguen aquí en solo lectura y el agente no responde. {0}
+Tutea al cliente
+URL del webhook (https)
+Un agente con agenda necesita al menos un servicio con su duración.
+Un agente con agenda necesita al menos uno para calcular la duración de cada cita.
+Un operador tomó el control de la conversación.
+Un último paso: indica el nombre de tu empresa para crear tu espacio.
+Upgrade
+Usa emojis con moderación
+Usa formato internacional con prefijo, ej. +34 612 345 678.
+Usar instrucciones de "{0}"
+Usar plantilla
+Uso
+Uso cuota %
+Uso de cuota
+Uso de la línea
+Uso del ciclo actual
+Uso principal
+Usuario
+Usuarios de la organización
+Vacío = precio del plan · 0 = gratis.
+Vacío = sin aviso de saldo.
+Valor est.
+Valor estimado
+Valor estimado (EUR)
+Valor estimado (€)
+Vencido {0}
+Ventajas adicionales (una por línea)
+Ventas y casos complejos
+Ver
+Ver canales
+Ver clientes del plan
+Ver contacto en CRM
+Ver contactos
+Ver detalle
+Ver ejecuciones
+Ver empresa
+Ver estadísticas
+Ver factura
+Ver ficha de {0}
+Ver ficha del cliente
+Ver integraciones
+Ver mis datos
+Ver todas
+Ver todos
+Versión
+Verás y podrás operar el panel del cliente como administrador de su organización. El acceso queda registrado en la auditoría.
+Vestra AI
+Vestra Admin
+Vie
+Vincular a agentes
+Vincular documento
+Visa Corporate •••• 4829
+Visible para tu equipo en reportes y chats.
+Vista semanal
+Volumen de conversaciones por día
+Volumen de mensajes y tokens por organización y por tipo de modelo. Cifras estimadas hasta conectar la medición real del backend.
+Volver a clientes
+Volver al inicio de sesión
+Volver al panel maestro
+Vuelve a pagar el precio del plan.
+Vuelve al precio del plan
+Vínculos actualizados.
+WEBHOOK_SIGNING_SECRET (servidor)
+Webhook
+Webhooks salientes
+WhatsApp Business conectado
+WhatsApp Cloud API
+WhatsApp Cloud API no está conectado: el mensaje no se ha enviado
+WhatsApp Cloud API pendiente de conexión
+WhatsApp aún no está conectado. Las respuestas manuales se guardan en cola y no llegan al contacto.
+WhatsApp conectado: los recordatorios y avisos se envían a su hora. {0} recordatorio{1} programado{2}.
+WhatsApp · Vista previa
+Ya estás en ese plan.
+Ya existe un contacto con ese teléfono.
+Ya existe un plan con ese nombre.
+Ya existe una cuenta con ese email. Inicia sesión.
+Ya hay una cita en ese horario.
+Zona horaria
+Zona horaria por defecto
+admin:*
+agenda-{0}.csv
+agent.{0}
+appointment.{0}
+aria-current="page"
+aria-current="true"
+auditoria-{0}.csv
+body{font-family:Inter,Arial,sans-serif;color:#171923;margin:48px;max-width:720px}h1{font-family:Manrope,Arial;font-weight:600} table{width:100%;border-collapse:collapse;margin-top:24px}td,th{padding:10px;border-bottom:1px solid #E7E8ED;text-align:left}.r{text-align:right}.m{color:#697386}.note{margin-top:32px;padding:12px;background:#FEF3C7;border-radius:8px;font-size:13px}
+button, a, input, select, label
+button[data-act]
+button[data-id]
+calendar_id y spreadsheet_id por organización
+cliente usa
+clientes usan
+clientes-{0}.csv
+con RLS en PostgreSQL.
+contactos-{0}.csv
+disabled title="
+disabled title="Reactiva la cuenta para acceder"
+documento registrado
+documentos registrados
+día
+días
+en-US
+es-ES
+estadisticas-{0}-{1}.csv
+gpt-4o-mini / claude
+herramientas: {0} (agenda y contactos)
+hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle
+hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change
+id, organization_id, appointment_id, contact_id, kind, recipient, send_at, status, error, sent_at
+id, organization_id, label, prefix, last_used_at, created_at
+id="{0}" name="{1}" {2} {3}
+input, select, textarea, .tone-btn
+input:not([type=hidden])
+input:not([type=hidden]):not([disabled]), select, textarea
+input[name], select[name], textarea[name]
+línea
+línea registrada
+líneas
+líneas registradas
+main > div
+marginPct
+max="{0}"
+min="{0}"
+o escríbenos a
+o escríbenos a {0}
+org_{0}_{1}
+organization_id, provider, status, settings
+organization_id, role
+pagos-{0}.csv
+phone_number_id por línea
+plan.{0}
+planName
+precio especial {0}
+rect[data-i]
+sb_publishable_E25Bwk4IKFD3Vg_dwYo7Uw_46Zh_WUs
+select[name="service"]
+shadow-[0_8px_24px_rgba(17,24,39,0.12)]
+sin herramientas activas
+step="{0}"
+suscripciones-{0}.csv
+text/csv;charset=utf-8
+text/html;charset=utf-8
+text/plain;charset=utf-8
+th[data-sort]
+thead th
+ticket.{0}
+tmp_{0}
+tr[data-id]
+uFEFF
+vst_{0}{1}
+y los clientes en
+{0} (SLA {1})
+{0} (copia)
+{0} (precio {1} → {2} €)
+{0} (registro manual)
+{0} ({1} → {2} msgs)
+{0} + {1} extra
+{0} / año{1}
+{0} KB
+{0} MB
+{0} activas
+{0} archivos
+{0} atendidas por IA · {1} con equipo humano
+{0} cambió de plan.
+{0} cerradas sin agente humano
+{0} contactos en total
+{0} conversaciones cerradas por IA
+{0} creada en periodo de prueba.
+{0} creada y activa.
+{0} cuentas
+{0} de la media ({1})
+{0} de {1} completados. Sigue estos pasos para que tu agente empiece a reservar citas.
+{0} días
+{0} en pausa
+{0} en prueba · {1} suspendidas
+{0} facturas emitidas
+{0} facturas pagadas
+{0} ganado
+{0} habilitadas · sin conectar
+{0} habilitadas · {1}
+{0} llamadas a OpenAI
+{0} líneas WhatsApp{1}
+{0} mensajes por agente
+{0} min
+{0} msgs · {1} resolución
+{0} neto
+{0} organizaciones
+{0} por IA
+{0} por mensaje de referencia
+{0} queda gratis.
+{0} requiere {1}
+{0} tok
+{0} tokens estimados
+{0} tokens medios por mensaje
+{0} {1} este plan. Los nuevos límites se aplican al momento; el nuevo precio se cobrará desde su próxima renovación. En producción el precio también debe actualizarse en la pasarela de pagos.
+{0} {1} – {2} {3} {4} · zona horaria {5}
+{0} {1}. Quedan pendientes de indexación hasta conectar el proveedor de IA.
+{0} · Equipo
+{0} · IA
+{0} · Plan {1}
+{0} · Plan {1}{2}
+{0} · Vestra AI
+{0} · Vista previa
+{0} · WhatsApp Cloud
+{0} · precio del plan
+{0} · {1}, {2} a las {3}. El hueco quedará libre para otros clientes.
+{0} · {1}/mes
+{0} → {1} días de prueba
+{0}% conv.
+{0}% del total
+{0}.insert
+{0}.remove
+{0}.update
+{0}/día
+{0}: indica un número positivo.
+{0}px
+{0}{1} mensajes WhatsApp / mes
+{0}–{1} de {2}
+{0}••••{1} · creada {2}
+· Enviado
+· Score {0}/100
+· ahorro {0}%
+· invitación pendiente
+· sin conectar
+· {0} min
+· {0} no enviado{1} por falta de WhatsApp
+· {0} tokens
+¿Confirmar acción?
+¿La olvidaste?
+¿No tienes cuenta?
+¿Ya tienes cuenta?
+Últimas interacciones atendidas por tus agentes de WhatsApp
+Último acceso
+Último paso: tus clientes reservarán solos desde WhatsApp, a cualquier hora.
+≈ {0} a 15 €/h (estimación)

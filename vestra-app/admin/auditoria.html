@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría · Vestra AI</title>
+  <script>try{if(localStorage.getItem('vestra:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-panel="admin" data-page="auditoria">
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Master Admin</span>
+              <span class="text-light-on-surface-disabled dark:text-dark-on-surface-disabled">/</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Auditoría</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Registro de auditoría</h1>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">
+              Historial de acciones administrativas y de clientes: cambios de plan, cuotas, accesos en modo soporte, altas y bajas. En producción será de solo inserción (inmutable).
+            </p>
+          </div>
+        <button id="export-audit" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle transition-colors duration-state-change"><i data-lucide="download" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i><span class="font-label text-label-lg">Exportar CSV</span></button></header>
+
+        <!-- Priority Support Tickets -->
+        
+
+        <!-- Security Audit Log -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-base"><div class="w-full sm:max-w-xs relative flex items-center"><span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-muted dark:text-dark-on-surface-muted pointer-events-none flex items-center"><i data-lucide="search" class="w-4 h-4 stroke-[1.75]"></i></span><input id="audit-search" type="search" placeholder="Buscar acción, operador o recurso..." aria-label="Buscar acción, operador o recurso..." class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-disabled dark:placeholder:text-dark-on-surface-disabled focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change"></div><div id="audit-filters" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline"></div></section>
+        <section aria-label="Registro de auditoría" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] overflow-hidden">
+          <div class="px-gutter-lg py-gutter-base border-b border-light-outline dark:border-dark-outline">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Registro de auditoría del sistema</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle">
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Operador</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Acción</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Recurso</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Empresa</th>
+                  <th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Marca temporal</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-light-outline dark:divide-dark-outline">
+</tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/core/config.js"></script>
+  <script src="../assets/js/core/i18n.js"></script>
+  <script src="../assets/js/core/utils.js"></script>
+  <script src="../assets/js/core/session.js"></script>
+  <script src="../assets/js/adapters/supabase.js"></script>
+  <script src="../assets/js/services/base.js"></script>
+  <script src="../assets/js/integrations/registry.js"></script>
+  <script src="../assets/js/services/auth.js"></script>
+  <script src="../assets/js/services/organization.js"></script>
+  <script src="../assets/js/services/agents.js"></script>
+  <script src="../assets/js/services/conversations.js"></script>
+  <script src="../assets/js/services/contacts.js"></script>
+  <script src="../assets/js/services/appointments.js"></script>
+  <script src="../assets/js/services/knowledge.js"></script>
+  <script src="../assets/js/services/channels.js"></script>
+  <script src="../assets/js/services/automations.js"></script>
+  <script src="../assets/js/services/subscriptions.js"></script>
+  <script src="../assets/js/services/analytics.js"></script>
+  <script src="../assets/js/services/notifications.js"></script>
+  <script src="../assets/js/services/admin.js"></script>
+  <script src="../assets/js/components/ui.js"></script>
+  <script src="../assets/js/components/table.js"></script>
+  <script src="../assets/js/components/chart.js"></script>
+  <script src="../assets/js/components/layout.js"></script>
+  <script src="../assets/js/pages/admin/auditoria.js"></script>
+</body>
+</html>

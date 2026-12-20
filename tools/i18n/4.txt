@@ -1,0 +1,272 @@
+Reabrir con operador || Reopen with operator || Открыть снова с оператором || Operatörle yeniden aç
+Reactiva la cuenta para acceder || Reactivate the account to access || Активируйте аккаунт снова, чтобы войти || Erişmek için hesabı yeniden etkinleştirin
+Reactivación || Reactivation || Повторная активация || Yeniden etkinleştirme
+Reanudar línea || Resume line || Возобновить линию || Hattı devam ettir
+Recepción y envío de mensajes por número de WhatsApp Business de cada organización. || Receiving and sending messages through each organisation's WhatsApp Business number. || Приём и отправка сообщений через номер WhatsApp Business каждой организации. || Her kuruluşun WhatsApp Business numarası üzerinden mesaj alma ve gönderme.
+Recordar la cita al cliente || Remind the client of the appointment || Напоминать клиенту о записи || Müşteriye randevuyu hatırlat
+Recordatorio al cliente || Client reminder || Напоминание клиенту || Müşteri hatırlatması
+Recuperar contraseña || Recover password || Восстановить пароль || Şifreyi kurtar
+Reenviar invitación || Resend invitation || Отправить приглашение снова || Daveti yeniden gönder
+Referencia de permisos previstos. En producción se aplicarán en el backend, no solo en la interfaz. || Reference of planned permissions. In production they are enforced in the backend, not only in the interface. || Справка по правам доступа. В рабочей среде они применяются на сервере, а не только в интерфейсе. || Planlanan izinlerin özeti. Canlı ortamda yalnızca arayüzde değil, sunucuda uygulanır.
+Registra el número de WhatsApp Business de tu negocio para asignarlo a tus agentes. || Register your business's WhatsApp Business number to assign it to your agents. || Зарегистрируйте номер WhatsApp Business вашего бизнеса, чтобы назначить его агентам. || Asistanlarınıza atamak için işletmenizin WhatsApp Business numarasını kaydedin.
+Registra los números de WhatsApp Business de tu organización y asígnalos a tus agentes. La conexión con Meta Cloud API se completa desde el backend. || Register your organisation's WhatsApp Business numbers and assign them to your agents. The Meta Cloud API connection is completed from the backend. || Зарегистрируйте номера WhatsApp Business вашей организации и назначьте их агентам. Подключение к Meta Cloud API выполняется на сервере. || Kuruluşunuzun WhatsApp Business numaralarını kaydedin ve asistanlarınıza atayın. Meta Cloud API bağlantısı sunucudan tamamlanır.
+Registrar número || Register number || Зарегистрировать номер || Numarayı kaydet
+Registrar pago manual || Record manual payment || Записать платёж вручную || Manuel ödeme kaydet
+Registras aquí tus números y los asignas a agentes. || Register your numbers here and assign them to agents. || Здесь вы регистрируете номера и назначаете их агентам. || Numaralarınızı burada kaydedip asistanlara atarsınız.
+Registro de auditoría || Audit log || Журнал аудита || Denetim kaydı
+Registro de auditoría del sistema || System audit log || Системный журнал аудита || Sistem denetim kaydı
+Registro de clientes || Client sign-ups || Регистрация клиентов || Müşteri kaydı
+Registro exportado. || Log exported. || Журнал экспортирован. || Kayıt dışa aktarıldı.
+Registro no encontrado || Record not found || Запись не найдена || Kayıt bulunamadı
+Registro no encontrado en tu organización. || Record not found in your organisation. || Запись не найдена в вашей организации. || Kayıt kuruluşunuzda bulunamadı.
+Reintentar cobro || Retry charge || Повторить списание || Tahsilatı yeniden dene
+Reintentar el cobro || Retry the charge || Повторить списание || Tahsilatı yeniden dene
+Rendimiento por agente || Performance by agent || Эффективность по агентам || Asistana göre performans
+Renovación || Renewal || Продление || Yenileme
+Rentabilidad por cliente || Profitability by client || Рентабельность по клиентам || Müşteriye göre kârlılık
+Renuevan en 7 días || Renewing in 7 days || Продление через 7 дней || 7 gün içinde yenilenecek
+Reparto de referencia. Los modelos concretos se configuran en Configuración global; el backend medirá el uso real por llamada. || Reference split. Specific models are set in Global settings; the backend will measure real usage per call. || Справочное распределение. Конкретные модели задаются в глобальных настройках; сервер будет измерять реальный расход по каждому вызову. || Referans dağılım. Belirli modeller Genel ayarlar'da belirlenir; sunucu her çağrıdaki gerçek kullanımı ölçecek.
+Requieren atención || Need attention || Требуют внимания || İlgi gerektiriyor
+Requieren gestión con el cliente || Need follow-up with the client || Требуют работы с клиентом || Müşteriyle görüşme gerektiriyor
+Reserva, reprograma y cancela citas revisando la agenda real del negocio. || Books, reschedules and cancels appointments by checking the business's real calendar. || Записывает, переносит и отменяет записи по реальному календарю бизнеса. || İşletmenin gerçek ajandasını kontrol ederek randevu alır, erteler ve iptal eder.
+Resolución || Resolution || Решение || Çözüm
+Resolución IA || AI resolution || Решено ИИ || Yapay zeka çözümü
+Resolución autónoma IA || AI autonomous resolution || Самостоятельные решения ИИ || Yapay zekanın kendi başına çözümü
+Resolución media || Average resolution || Среднее время решения || Ortalama çözüm
+Respecto a los {0} anteriores || Versus the previous {0} || По сравнению с предыдущими {0} || Önceki {0} ile karşılaştırıldığında
+Responde con la información de los documentos vinculados. || Answers using the linked documents. || Отвечает по информации из связанных документов. || Bağlı belgelerdeki bilgilerle yanıt verir.
+Responde dudas con la base de conocimiento. Puede ofrecer agendar si activas la agenda. || Answers questions using the knowledge base. It can offer to book if you enable the calendar. || Отвечает на вопросы по базе знаний. Может предлагать запись, если включить календарь. || Soruları bilgi bankasıyla yanıtlar. Ajandayı etkinleştirirseniz randevu önerebilir.
+Respuesta registrada. || Reply saved. || Ответ сохранён. || Yanıt kaydedildi.
+Respuestas IA || AI replies || Ответы ИИ || Yapay zeka yanıtları
+Respuestas frecuentes || Frequent answers || Частые ответы || Sık verilen yanıtlar
+Respuestas más cortas (2-3 frases) || Shorter replies (2–3 sentences) || Ответы короче (2–3 предложения) || Daha kısa yanıtlar (2-3 cümle)
+Restauración || Restaurants || Рестораны || Restoran
+Restaurar plan || Restore plan || Восстановить тариф || Planı geri yükle
+Resuelta IA || Resolved by AI || Решено ИИ || Yapay zeka çözdü
+Resueltas IA || Resolved by AI || Решено ИИ || Yapay zekanın çözdükleri
+Resumen IA || AI summary || Сводка ИИ || Yapay zeka özeti
+Resumen operativo || Operational summary || Оперативная сводка || Operasyon özeti
+Resumen técnico || Technical summary || Техническая сводка || Teknik özet
+Retail / Salud || Retail / Health || Розница / Здоровье || Perakende / Sağlık
+Revisa los campos marcados. || Check the highlighted fields. || Проверьте отмеченные поля. || İşaretli alanları kontrol edin.
+Revisa los precios opcionales (números positivos o vacío). || Check the optional prices (positive numbers or empty). || Проверьте необязательные цены (положительные числа или пусто). || İsteğe bağlı fiyatları kontrol edin (pozitif sayı veya boş).
+Revisa precio y límites (números positivos). || Check price and limits (positive numbers). || Проверьте цену и лимиты (положительные числа). || Fiyatı ve sınırları kontrol edin (pozitif sayılar).
+Revisa tus clientes || Check your clients || Проверьте клиентов || Müşterilerinizi kontrol edin
+Revisión cuota || Quota review || Проверка квоты || Kota incelemesi
+Revocar clave || Revoke key || Отозвать ключ || Anahtarı iptal et
+Rol actualizado. || Role updated. || Роль обновлена. || Rol güncellendi.
+Roles de la consola || Console roles || Роли консоли || Konsol rolleri
+Salud de infraestructura || Infrastructure health || Состояние инфраструктуры || Altyapı sağlığı
+Score {0}/100 || Score {0}/100 || Оценка {0}/100 || Puan {0}/100
+Se añadirá al terminar la prueba || Will be added when the trial ends || Будет добавлено после окончания пробного периода || Deneme bitince eklenecek
+Se borrará el contacto del CRM. Esta acción no se puede deshacer. || The contact will be deleted from the CRM. This action cannot be undone. || Контакт будет удалён из CRM. Это действие нельзя отменить. || Kişi CRM'den silinecek. Bu işlem geri alınamaz.
+Se conectan desde el backend || Connected from the backend || Подключаются на сервере || Sunucudan bağlanır
+Se crean automáticamente con cada conversación de WhatsApp, o puedes añadirlos a mano. || They're created automatically with each WhatsApp conversation, or you can add them manually. || Создаются автоматически с каждым разговором в WhatsApp, или их можно добавить вручную. || Her WhatsApp konuşmasıyla otomatik oluşturulur veya elle ekleyebilirsiniz.
+Se desvinculará de: {0}. Esta acción no se puede deshacer. || It will be unlinked from: {0}. This action cannot be undone. || Будет отвязан от: {0}. Это действие нельзя отменить. || Şunlarla bağlantısı kaldırılacak: {0}. Bu işlem geri alınamaz.
+Se guardará en el ticket. El envío por email al cliente se activará con el backend. || It will be saved in the ticket. Emailing the client will be enabled with the backend. || Будет сохранено в тикете. Отправка клиенту по email заработает с сервером. || Talebe kaydedilecek. Müşteriye e-posta gönderimi sunucu ile etkinleşecek.
+Se registrará como pendiente de conexión. La verificación con Meta (WhatsApp Cloud API) se completa desde el backend cuando la integración esté activa. || It will be registered as pending connection. Verification with Meta (WhatsApp Cloud API) is completed from the backend once the integration is active. || Будет зарегистрирован как ожидающий подключения. Проверка в Meta (WhatsApp Cloud API) выполняется на сервере, когда интеграция активна. || Bağlantı bekliyor olarak kaydedilecek. Meta (WhatsApp Cloud API) doğrulaması entegrasyon etkinleştiğinde sunucudan tamamlanır.
+Se resalta en el catálogo y en la página de cambio de plan del cliente. Solo puede haber uno. || Highlighted in the catalogue and on the client's plan change page. There can only be one. || Выделяется в каталоге и на странице смены тарифа клиента. Может быть только один. || Katalogda ve müşterinin plan değiştirme sayfasında öne çıkar. Yalnızca bir tane olabilir.
+Se suma al MRR de la cuenta. || Added to the account's MRR. || Добавляется к MRR аккаунта. || Hesabın MRR'sine eklenir.
+Secretos (Meta, IA, pagos) solo en el servidor. || Secrets (Meta, AI, payments) only on the server. || Секреты (Meta, ИИ, платежи) только на сервере. || Gizli anahtarlar (Meta, yapay zeka, ödemeler) yalnızca sunucuda.
+Selecciona la empresa. || Select the company. || Выберите компанию. || Şirketi seçin.
+Selecciona las fuentes documentales autorizadas y cuándo transferir a un asesor humano. || Select the authorised document sources and when to transfer to a human advisor. || Выберите разрешённые источники документов и когда передавать консультанту. || Yetkili belge kaynaklarını ve ne zaman bir insan danışmana aktarılacağını seçin.
+Selecciona un plan distinto al actual. || Select a plan other than the current one. || Выберите тариф, отличный от текущего. || Mevcut plandan farklı bir plan seçin.
+Selecciona una conversación || Select a conversation || Выберите разговор || Bir konuşma seçin
+Selecciona… || Select… || Выберите… || Seçin…
+Selector de periodo || Period selector || Выбор периода || Dönem seçici
+Semana anterior || Previous week || Прошлая неделя || Önceki hafta
+Semana siguiente || Next week || Следующая неделя || Sonraki hafta
+Servicio (ej. Corte clásico) || Service (e.g. Classic cut) || Услуга (напр. Классическая стрижка) || Hizmet (örn. Klasik kesim)
+Servicios con precio y duración, horario y la herramienta "Agenda de citas" activada. || Services with price and duration, opening hours and the "Appointments calendar" tool enabled. || Услуги с ценой и длительностью, график и включённый инструмент «Календарь записей». || Fiyatlı ve süreli hizmetler, çalışma saatleri ve etkin "Randevu ajandası" aracı.
+Servicios profesionales || Professional services || Профессиональные услуги || Profesyonel hizmetler
+Servicios y precios || Services and prices || Услуги и цены || Hizmetler ve fiyatlar
+Si está desactivado, solo el equipo puede dar de alta empresas. || If disabled, only the team can add companies. || Если выключено, добавлять компании может только команда. || Kapalıysa şirketleri yalnızca ekip ekleyebilir.
+Si existe una cuenta con ese email, recibirás un enlace para crear una nueva contraseña. || If an account exists with that email, you'll receive a link to create a new password. || Если аккаунт с этим email существует, вы получите ссылку для создания нового пароля. || Bu e-postayla bir hesap varsa, yeni şifre oluşturmak için bir bağlantı alacaksınız.
+Sin WhatsApp || No WhatsApp || Без WhatsApp || WhatsApp yok
+Sin acceso · Vestra AI || No access · Vestra AI || Нет доступа · Vestra AI || Erişim yok · Vestra AI
+Sin agente || No agent || Без агента || Asistan yok
+Sin agentes || No agents || Нет агентов || Asistan yok
+Sin agentes asignados || No agents assigned || Агенты не назначены || Atanmış asistan yok
+Sin agentes creados. || No agents created. || Агенты не созданы. || Oluşturulmuş asistan yok.
+Sin asignar || Unassigned || Не назначен || Atanmamış
+Sin asignar (no se puede activar) || Unassigned (cannot be activated) || Не назначен (нельзя активировать) || Atanmamış (etkinleştirilemez)
+Sin asignar · se define en el backend || Unassigned · set in the backend || Не назначен · задаётся на сервере || Atanmamış · sunucuda belirlenir
+Sin automatizaciones || No automations || Нет автоматизаций || Otomasyon yok
+Sin coincidencias || No matches || Нет совпадений || Eşleşme yok
+Sin conectar || Not connected || Не подключено || Bağlı değil
+Sin configurar || Not set up || Не настроено || Ayarlanmadı
+Sin descripción. Edita el agente para definir su objetivo. || No description. Edit the agent to set its goal. || Нет описания. Измените агента, чтобы задать его цель. || Açıklama yok. Hedefini belirlemek için asistanı düzenleyin.
+Sin facturas || No invoices || Нет счетов || Fatura yok
+Sin facturas (cuenta en prueba). || No invoices (account on trial). || Нет счетов (аккаунт на пробном периоде). || Fatura yok (hesap denemede).
+Sin ingreso || No revenue || Без дохода || Gelir yok
+Sin ingresos || No revenue || Нет дохода || Gelir yok
+Sin ingresos este ciclo || No revenue this cycle || Нет дохода в этом цикле || Bu dönem gelir yok
+Sin líneas de WhatsApp || No WhatsApp lines || Нет линий WhatsApp || WhatsApp hattı yok
+Sin líneas registradas. || No registered lines. || Нет зарегистрированных линий. || Kayıtlı hat yok.
+Sin mensajes. || No messages. || Нет сообщений. || Mesaj yok.
+Sin movimientos || No changes || Нет изменений || Hareket yok
+Sin método de pago || No payment method || Нет способа оплаты || Ödeme yöntemi yok
+Sin métricas de disponibilidad: se mostrarán cuando el backend reporte el estado real de cada servicio. || No availability metrics: they'll appear once the backend reports each service's real status. || Нет показателей доступности: они появятся, когда сервер начнёт сообщать реальный статус каждого сервиса. || Erişilebilirlik ölçümü yok: sunucu her hizmetin gerçek durumunu bildirdiğinde görünecek.
+Sin notificaciones || No notifications || Нет уведомлений || Bildirim yok
+Sin número asignado || No number assigned || Номер не назначен || Atanmış numara yok
+Sin paquetes extra contratados || No extra packages || Нет дополнительных пакетов || Ek paket yok
+Sin recordatorio (si acabas de crear la cita, recarga la página; revisa también || No reminder (if you just created the appointment, reload the page; also check || Нет напоминания (если вы только что создали запись, обновите страницу; также проверьте || Hatırlatma yok (randevuyu yeni oluşturduysanız sayfayı yenileyin; ayrıca kontrol edin:
+Sin recordatorio. || No reminder. || Нет напоминания. || Hatırlatma yok.
+Sin registros || No records || Нет записей || Kayıt yok
+Sin responder || Unanswered || Без ответа || Yanıtlanmadı
+Sin resultados || No results || Нет результатов || Sonuç yok
+Sin resumen todavía. || No summary yet. || Сводки пока нет. || Henüz özet yok.
+Sin resumen. Se generará a partir de las conversaciones cuando la IA esté conectada. || No summary. It will be generated from conversations once the AI is connected. || Нет сводки. Она будет создана по разговорам после подключения ИИ. || Özet yok. Yapay zeka bağlandığında konuşmalardan oluşturulacak.
+Sin tickets || No tickets || Нет тикетов || Talep yok
+Sin vincular || Not linked || Не привязано || Bağlanmadı
+Sobre {0} de MRR || Of {0} MRR || От {0} MRR || {0} MRR üzerinden
+Solicitar este plan || Request this plan || Запросить этот тариф || Bu planı talep et
+Solicitud del plan {0} enviada. Te contactaremos para activarlo. || Request for the {0} plan sent. We'll contact you to activate it. || Заявка на тариф {0} отправлена. Мы свяжемся с вами для активации. || {0} planı talebi gönderildi. Etkinleştirmek için sizinle iletişime geçeceğiz.
+Solo lectura || Read-only || Только чтение || Salt okunur
+Solo si eliges «Precio especial». || Only if you choose "Special price". || Только если выбрана «Особая цена». || Yalnızca "Özel fiyat" seçerseniz.
+Soporte técnico || Technical support || Техподдержка || Teknik destek
+Soporte y tickets || Support and tickets || Поддержка и тикеты || Destek ve talepler
+Soporte · Vestra AI || Support · Vestra AI || Поддержка · Vestra AI || Destek · Vestra AI
+Su prueba ya terminó. || Their trial has already ended. || Пробный период уже закончился. || Denemesi zaten bitti.
+Sube catálogos, tarifas, protocolos y preguntas frecuentes para que tus agentes respondan con información verificada. || Upload catalogues, price lists, protocols and FAQs so your agents answer with verified information. || Загружайте каталоги, прайсы, регламенты и FAQ, чтобы агенты отвечали проверенной информацией. || Asistanlarınızın doğrulanmış bilgilerle yanıt vermesi için kataloglar, fiyat listeleri, protokoller ve SSS yükleyin.
+Sube tarifas, protocolos clínicos o preguntas frecuentes. || Upload price lists, clinical protocols or FAQs. || Загрузите прайсы, клинические протоколы или FAQ. || Fiyat listeleri, klinik protokoller veya SSS yükleyin.
+Sube tarifas, protocolos o FAQs para que tus agentes respondan con información verificada. || Upload price lists, protocols or FAQs so your agents answer with verified information. || Загрузите прайсы, регламенты или FAQ, чтобы агенты отвечали проверенной информацией. || Asistanlarınızın doğrulanmış bilgilerle yanıt vermesi için fiyat listeleri, protokoller veya SSS yükleyin.
+Subir a la base de conocimiento || Upload to the knowledge base || Загрузить в базу знаний || Bilgi bankasına yükle
+Subir documento || Upload document || Загрузить документ || Belge yükle
+Subir documentos || Upload documents || Загрузить документы || Belge yükle
+Suma del precio de los servicios reservados || Sum of booked services' prices || Сумма цен записанных услуг || Alınan hizmetlerin fiyat toplamı
+Supabase no está configurado (falta la librería o la URL/clave pública). || Supabase is not configured (the library or URL/public key is missing). || Supabase не настроен (нет библиотеки или URL/публичного ключа). || Supabase yapılandırılmadı (kütüphane veya URL/genel anahtar eksik).
+Supera 25 MB || Over 25 MB || Больше 25 МБ || 25 MB'ı aşıyor
+Supervisa cuentas activas, líneas de WhatsApp conectadas, consumo mensual y estado de suscripción. || Monitor active accounts, connected WhatsApp lines, monthly usage and subscription status. || Следите за активными аккаунтами, подключёнными линиями WhatsApp, расходом за месяц и статусом подписки. || Aktif hesapları, bağlı WhatsApp hatlarını, aylık kullanımı ve abonelik durumunu izleyin.
+Supervisa el rendimiento de tus agentes de WhatsApp, la resolución autónoma y los leads generados en tiempo real. || Monitor your WhatsApp agents' performance, autonomous resolution and leads generated in real time. || Следите за работой агентов WhatsApp, самостоятельными решениями и лидами в реальном времени. || WhatsApp asistanlarınızın performansını, kendi başına çözümleri ve oluşan potansiyel müşterileri anlık izleyin.
+Supervisor de inbox || Inbox supervisor || Супервайзер входящих || Gelen kutusu süpervizörü
+Sus agentes dejarán de responder hasta reactivar la cuenta. || Their agents will stop replying until the account is reactivated. || Агенты перестанут отвечать до повторной активации аккаунта. || Hesap yeniden etkinleştirilene kadar asistanları yanıt vermeyecek.
+Sus agentes dejarán de responder y el equipo del cliente no podrá operar. El MRR deja de contabilizarse. || Their agents will stop replying and the client's team won't be able to work. MRR stops being counted. || Агенты перестанут отвечать, а команда клиента не сможет работать. MRR перестаёт учитываться. || Asistanları yanıt vermeyi bırakacak ve müşterinin ekibi çalışamayacak. MRR sayılmaz.
+Suscripciones activas || Active subscriptions || Активные подписки || Aktif abonelikler
+Suscripciones de pago || Paid subscriptions || Платные подписки || Ücretli abonelikler
+Suscripciones exportadas. || Subscriptions exported. || Подписки экспортированы. || Abonelikler dışa aktarıldı.
+Suscripciones · Vestra AI || Subscriptions · Vestra AI || Подписки · Vestra AI || Abonelikler · Vestra AI
+Suscripciones, cobros recurrentes, facturas y método de pago (los datos de tarjeta nunca pasan por la app). || Subscriptions, recurring charges, invoices and payment method (card details never pass through the app). || Подписки, регулярные списания, счета и способ оплаты (данные карты никогда не проходят через приложение). || Abonelikler, yinelenen tahsilatlar, faturalar ve ödeme yöntemi (kart bilgileri uygulamadan asla geçmez).
+Suscripción activada. || Subscription activated. || Подписка активирована. || Abonelik etkinleştirildi.
+Suspender cuenta || Suspend account || Приостановить аккаунт || Hesabı askıya al
+Suspensión manual || Manual suspension || Ручная приостановка || Manuel askıya alma
+Sáb || Sat || Сб || Cmt
+Sé más amable y cercano || Be friendlier and warmer || Будь дружелюбнее и теплее || Daha nazik ve samimi ol
+Tamaño || Size || Размер || Boyut
+Te enviamos un email a {0}. Abre el enlace para confirmar tu cuenta y después inicia sesión: tu empresa se creará automáticamente. || We sent an email to {0}. Open the link to confirm your account and then sign in: your company will be created automatically. || Мы отправили письмо на {0}. Откройте ссылку, чтобы подтвердить аккаунт, затем войдите: компания будет создана автоматически. || {0} adresine bir e-posta gönderdik. Hesabınızı onaylamak için bağlantıyı açın ve ardından giriş yapın: şirketiniz otomatik oluşturulacak.
+Te enviaremos un enlace para crear una nueva contraseña. || We'll send you a link to create a new password. || Мы отправим ссылку для создания нового пароля. || Yeni şifre oluşturmanız için bir bağlantı göndereceğiz.
+Teléfono || Phone || Телефон || Telefon
+Teléfono (WhatsApp) || Phone (WhatsApp) || Телефон (WhatsApp) || Telefon (WhatsApp)
+Teléfono del dueño no válido. Ej. +34 600 000 000. || Invalid owner phone. E.g. +34 600 000 000. || Неверный телефон владельца. Напр. +34 600 000 000. || Geçersiz sahip telefonu. Örn. +34 600 000 000.
+Teléfono no válido. Ej. +34 600 000 000. || Invalid phone. E.g. +34 600 000 000. || Неверный телефон. Напр. +34 600 000 000. || Geçersiz telefon. Örn. +34 600 000 000.
+Teléfono no válido. Usa formato internacional, ej. +34 600 000 000. || Invalid phone. Use international format, e.g. +34 600 000 000. || Неверный телефон. Используйте международный формат, напр. +34 600 000 000. || Geçersiz telefon. Uluslararası biçim kullanın, örn. +34 600 000 000.
+Termina con una pregunta para avanzar || End with a question to move forward || Заканчивай вопросом, чтобы продвигаться || İlerlemek için bir soruyla bitir
+Termina el {0}. Todo lo que configures se conserva al elegir un plan. || Ends on {0}. Everything you set up is kept when you choose a plan. || Заканчивается {0}. Всё настроенное сохранится при выборе тарифа. || {0} tarihinde bitiyor. Bir plan seçtiğinizde tüm ayarlarınız korunur.
+Ticket actualizado. || Ticket updated. || Тикет обновлён. || Talep güncellendi.
+Ticket no encontrado. || Ticket not found. || Тикет не найден. || Talep bulunamadı.
+Ticket reabierto. || Ticket reopened. || Тикет открыт снова. || Talep yeniden açıldı.
+Ticket resuelto. || Ticket resolved. || Тикет решён. || Talep çözüldü.
+Ticket {0} creado. || Ticket {0} created. || Тикет {0} создан. || {0} talebi oluşturuldu.
+Tickets de soporte ( || Support tickets ( || Тикеты поддержки ( || Destek talepleri (
+Tickets de soporte activos || Active support tickets || Активные тикеты поддержки || Aktif destek talepleri
+Tickets, agentes, canales y modo soporte (auditado). || Tickets, agents, channels and support mode (audited). || Тикеты, агенты, каналы и режим поддержки (с аудитом). || Talepler, asistanlar, kanallar ve destek modu (denetimli).
+Tienes {0} agentes activos y el plan {1} permite {2}. Pausa agentes antes de cambiar. || You have {0} active agents and the {1} plan allows {2}. Pause agents before changing. || У вас {0} активных агентов, а тариф {1} допускает {2}. Приостановите агентов перед сменой. || {0} aktif asistanınız var ve {1} planı {2} asistana izin veriyor. Değiştirmeden önce asistanları duraklatın.
+Tienes {0} líneas y el plan {1} permite {2}. || You have {0} lines and the {1} plan allows {2}. || У вас {0} линий, а тариф {1} допускает {2}. || {0} hattınız var ve {1} planı {2} hatta izin veriyor.
+Tipo de agente || Agent type || Тип агента || Asistan türü
+Tipo de modelo || Model type || Тип модели || Model türü
+Todas las citas || All appointments || Все записи || Tüm randevular
+Todas las empresas || All companies || Все компании || Tüm şirketler
+Todavía no tienes agentes || You don't have any agents yet || У вас пока нет агентов || Henüz asistanınız yok
+Todos ({0}) || All ({0}) || Все ({0}) || Tümü ({0})
+Todos (6) || All (6) || Все (6) || Tümü (6)
+Todos los agentes de IA de todas las organizaciones: estado, volumen y rendimiento. || All AI agents across all organisations: status, volume and performance. || Все ИИ-агенты всех организаций: статус, объём и эффективность. || Tüm kuruluşlardaki tüm yapay zeka asistanları: durum, hacim ve performans.
+Todos los estados || All statuses || Все статусы || Tüm durumlar
+Token OAuth por organización (cifrado en el servidor) || OAuth token per organisation (encrypted on the server) || OAuth-токен для каждой организации (зашифрован на сервере) || Kuruluş başına OAuth token'ı (sunucuda şifreli)
+Tokens (30d) || Tokens (30d) || Токены (30 дн.) || Token (30g)
+Tokens consumidos (est.) || Tokens used (est.) || Израсходовано токенов (оценка) || Kullanılan token (tah.)
+Tokens est. || Est. tokens || Токены (оценка) || Tah. token
+Tokens estimados || Estimated tokens || Оценка токенов || Tahmini token
+Tomar control || Take over || Взять управление || Kontrolü al
+Tono activo || Active tone || Активный тон || Aktif ton
+Tono de comunicación || Communication tone || Тон общения || İletişim tonu
+Tono de personalidad || Personality tone || Тон характера || Kişilik tonu
+Transcribiendo nota de voz… || Transcribing voice note… || Расшифровка голосового… || Sesli not yazıya dökülüyor…
+Transfiere la conversación al equipo de recepción en menos de 5 segundos. || Transfers the conversation to the front desk team in under 5 seconds. || Передаёт разговор администраторам менее чем за 5 секунд. || Konuşmayı 5 saniyeden kısa sürede resepsiyon ekibine aktarır.
+Trata al cliente de usted || Address the client formally || Обращайся к клиенту на «вы» || Müşteriye "siz" diye hitap et
+Tu WhatsApp para recibir los avisos (opcional) || Your WhatsApp to receive alerts (optional) || Ваш WhatsApp для уведомлений (необязательно) || Bildirim almak için WhatsApp'ınız (isteğe bağlı)
+Tu base de conocimiento está vacía || Your knowledge base is empty || Ваша база знаний пуста || Bilgi bankanız boş
+Tu empresa || Your company || Ваша компания || Şirketiniz
+Tu nombre || Your name || Ваше имя || Adınız
+Tu plan permite {0} agentes activos. Pausa otro agente o cambia de plan. || Your plan allows {0} active agents. Pause another agent or change plan. || Ваш тариф допускает {0} активных агентов. Приостановите другого агента или смените тариф. || Planınız {0} aktif asistana izin veriyor. Başka bir asistanı duraklatın veya plan değiştirin.
+Tu plan permite {0} líneas. Cambia de plan para añadir más. || Your plan allows {0} lines. Change plan to add more. || Ваш тариф допускает {0} линий. Смените тариф, чтобы добавить больше. || Planınız {0} hatta izin veriyor. Daha fazlası için plan değiştirin.
+Tu prueba gratis ha terminado || Your free trial has ended || Ваш бесплатный период закончился || Ücretsiz denemeniz sona erdi
+Tu prueba gratis terminó. || Your free trial ended. || Ваш бесплатный период закончился. || Ücretsiz denemeniz bitti.
+Tu rol no incluye permisos para esta página. Si lo necesitas, pide al propietario de la cuenta que cambie tu rol. || Your role doesn't include permission for this page. If you need it, ask the account owner to change your role. || Ваша роль не даёт доступа к этой странице. Если нужно, попросите владельца аккаунта сменить вам роль. || Rolünüz bu sayfa için izin içermiyor. Gerekirse hesap sahibinden rolünüzü değiştirmesini isteyin.
+Tu rol no permite responder || Your role can't reply || Ваша роль не позволяет отвечать || Rolünüz yanıt vermeye izin vermiyor
+Tu rol no permite subir documentos. || Your role can't upload documents. || Ваша роль не позволяет загружать документы. || Rolünüz belge yüklemeye izin vermiyor.
+Tu rol no tiene permiso para esta acción || Your role doesn't have permission for this action || У вашей роли нет прав на это действие || Rolünüzün bu işlem için izni yok
+Tutea al cliente || Address the client informally || Обращайся к клиенту на «ты» || Müşteriye "sen" diye hitap et
+URL del webhook (https) || Webhook URL (https) || URL вебхука (https) || Webhook URL'si (https)
+Un agente con agenda necesita al menos un servicio con su duración. || An agent with a calendar needs at least one service with its duration. || Агенту с календарём нужна хотя бы одна услуга с длительностью. || Ajandalı bir asistanın süresi belirli en az bir hizmeti olmalı.
+Un agente con agenda necesita al menos uno para calcular la duración de cada cita. || An agent with a calendar needs at least one to calculate each appointment's duration. || Агенту с календарём нужна хотя бы одна, чтобы рассчитывать длительность записи. || Ajandalı bir asistanın her randevunun süresini hesaplamak için en az bir hizmete ihtiyacı var.
+Un operador tomó el control de la conversación. || An operator took over the conversation. || Оператор взял разговор на себя. || Bir operatör konuşmanın kontrolünü aldı.
+Un último paso: indica el nombre de tu empresa para crear tu espacio. || One last step: enter your company name to create your workspace. || Последний шаг: укажите название компании, чтобы создать пространство. || Son adım: çalışma alanınızı oluşturmak için şirketinizin adını girin.
+Usa emojis con moderación || Use emojis sparingly || Используй эмодзи умеренно || Emojileri ölçülü kullan
+Usa formato internacional con prefijo, ej. +34 612 345 678. || Use international format with prefix, e.g. +34 612 345 678. || Используйте международный формат с кодом, напр. +34 612 345 678. || Ülke kodlu uluslararası biçim kullanın, örn. +34 612 345 678.
+Usar instrucciones de "{0}" || Use "{0}" instructions || Использовать инструкции «{0}» || "{0}" talimatlarını kullan
+Usar plantilla || Use template || Использовать шаблон || Şablonu kullan
+Uso cuota % || Quota use % || Использование квоты % || Kota kullanımı %
+Uso de cuota || Quota usage || Использование квоты || Kota kullanımı
+Uso de la línea || Line usage || Назначение линии || Hat kullanımı
+Uso del ciclo actual || Current cycle usage || Расход текущего цикла || Mevcut dönem kullanımı
+Uso principal || Main use || Основное назначение || Ana kullanım
+Usuarios de la organización || Organisation users || Пользователи организации || Kuruluş kullanıcıları
+Vacío = precio del plan · 0 = gratis. || Empty = plan price · 0 = free. || Пусто = цена тарифа · 0 = бесплатно. || Boş = plan fiyatı · 0 = ücretsiz.
+Valor est. || Est. value || Оценка суммы || Tah. değer
+Valor estimado || Estimated value || Оценочная стоимость || Tahmini değer
+Valor estimado (EUR) || Estimated value (EUR) || Оценочная стоимость (EUR) || Tahmini değer (EUR)
+Valor estimado (€) || Estimated value (€) || Оценочная стоимость (€) || Tahmini değer (€)
+Ventajas adicionales (una por línea) || Extra benefits (one per line) || Дополнительные преимущества (по одному в строке) || Ek avantajlar (her satıra bir tane)
+Ventas y casos complejos || Sales and complex cases || Продажи и сложные случаи || Satış ve karmaşık durumlar
+Ver canales || View channels || Открыть каналы || Kanalları gör
+Ver clientes del plan || View plan clients || Клиенты тарифа || Planın müşterilerini gör
+Ver contacto en CRM || View contact in CRM || Открыть контакт в CRM || Kişiyi CRM'de gör
+Ver contactos || View contacts || Открыть контакты || Kişileri gör
+Ver detalle || View details || Подробнее || Ayrıntıları gör
+Ver ejecuciones || View runs || Открыть запуски || Çalıştırmaları gör
+Ver empresa || View company || Открыть компанию || Şirketi gör
+Ver estadísticas || View statistics || Открыть статистику || İstatistikleri gör
+Ver factura || View invoice || Открыть счёт || Faturayı gör
+Ver ficha del cliente || View client record || Карточка клиента || Müşteri kartını gör
+Ver integraciones || View integrations || Открыть интеграции || Entegrasyonları gör
+Ver mis datos || View my data || Мои данные || Verilerimi gör
+Ver todas || View all || Показать все || Tümünü gör
+Ver todos || View all || Показать все || Tümünü gör
+Versión || Version || Версия || Sürüm
+Verás y podrás operar el panel del cliente como administrador de su organización. El acceso queda registrado en la auditoría. || You'll see and be able to operate the client's panel as their organisation's admin. Access is logged in the audit trail. || Вы увидите панель клиента и сможете работать в ней как администратор его организации. Доступ записывается в аудит. || Müşterinin panelini kuruluş yöneticisi olarak görüp yönetebileceksiniz. Erişim denetime kaydedilir.
+Vincular a agentes || Link to agents || Привязать к агентам || Asistanlara bağla
+Vincular documento || Link document || Привязать документ || Belgeyi bağla
+Visible para tu equipo en reportes y chats. || Visible to your team in reports and chats. || Видно вашей команде в отчётах и чатах. || Ekibiniz raporlarda ve sohbetlerde görür.
+Vista semanal || Weekly view || Неделя || Haftalık görünüm
+Volumen de conversaciones por día || Conversation volume per day || Объём разговоров по дням || Günlük konuşma hacmi
+Volumen de mensajes y tokens por organización y por tipo de modelo. Cifras estimadas hasta conectar la medición real del backend. || Message and token volume by organisation and model type. Estimated figures until real backend metering is connected. || Объём сообщений и токенов по организациям и типам моделей. Оценочные данные до подключения реального учёта на сервере. || Kuruluşa ve model türüne göre mesaj ve token hacmi. Gerçek sunucu ölçümü bağlanana kadar tahmini rakamlar.
+Volver a clientes || Back to clients || Назад к клиентам || Müşterilere dön
+Volver al inicio de sesión || Back to sign in || Назад ко входу || Girişe dön
+Volver al panel maestro || Back to master panel || Назад в главную панель || Ana panele dön
+Vuelve a pagar el precio del plan. || Goes back to paying the plan price. || Снова платит цену тарифа. || Tekrar plan fiyatını öder.
+Vuelve al precio del plan || Back to plan price || Вернуть цену тарифа || Plan fiyatına dön
+Vínculos actualizados. || Links updated. || Связи обновлены. || Bağlantılar güncellendi.
+Webhooks salientes || Outgoing webhooks || Исходящие вебхуки || Giden webhook'lar
+WhatsApp Business conectado || WhatsApp Business connected || WhatsApp Business подключён || WhatsApp Business bağlı
+WhatsApp Cloud API no está conectado: el mensaje no se ha enviado || WhatsApp Cloud API is not connected: the message was not sent || WhatsApp Cloud API не подключён: сообщение не отправлено || WhatsApp Cloud API bağlı değil: mesaj gönderilmedi
+WhatsApp Cloud API pendiente de conexión || WhatsApp Cloud API pending connection || WhatsApp Cloud API ожидает подключения || WhatsApp Cloud API bağlantı bekliyor
+WhatsApp aún no está conectado. Las respuestas manuales se guardan en cola y no llegan al contacto. || WhatsApp is not connected yet. Manual replies are queued and don't reach the contact. || WhatsApp ещё не подключён. Ручные ответы ставятся в очередь и не доходят до контакта. || WhatsApp henüz bağlı değil. Manuel yanıtlar kuyrukta bekler ve kişiye ulaşmaz.
+WhatsApp conectado: los recordatorios y avisos se envían a su hora. {0} recordatorio{1} programado{2}. || WhatsApp connected: reminders and alerts are sent on time. {0} reminder(s) scheduled. || WhatsApp подключён: напоминания и уведомления отправляются вовремя. Запланировано напоминаний: {0}. || WhatsApp bağlı: hatırlatmalar ve bildirimler zamanında gönderilir. Planlanan hatırlatma: {0}.
+WhatsApp · Vista previa || WhatsApp · Preview || WhatsApp · Предпросмотр || WhatsApp · Önizleme
+Ya estás en ese plan. || You're already on that plan. || У вас уже этот тариф. || Zaten bu plandasınız.
+Ya existe un contacto con ese teléfono. || A contact with that phone already exists. || Контакт с этим телефоном уже существует. || Bu telefonla bir kişi zaten var.
+Ya existe un plan con ese nombre. || A plan with that name already exists. || Тариф с таким названием уже существует. || Bu adla bir plan zaten var.
+Ya existe una cuenta con ese email. Inicia sesión. || An account with that email already exists. Sign in. || Аккаунт с этим email уже существует. Войдите. || Bu e-postayla bir hesap zaten var. Giriş yapın.
+Ya hay una cita en ese horario. || There's already an appointment at that time. || На это время уже есть запись. || Bu saatte zaten bir randevu var.
+Zona horaria || Time zone || Часовой пояс || Saat dilimi
+Zona horaria por defecto || Default time zone || Часовой пояс по умолчанию || Varsayılan saat dilimi
