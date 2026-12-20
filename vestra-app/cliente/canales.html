@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Canales WhatsApp · Vestra AI</title>
+  <title>Canales · Vestra AI</title>
   <script>try{if(localStorage.getItem('vestra:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/js/tailwind.config.js"></script>
@@ -25,23 +25,23 @@
             <div class="flex items-center gap-gutter-sm">
               <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Panel del Cliente</span>
               <span class="text-light-on-surface-disabled dark:text-dark-on-surface-disabled">/</span>
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Canales WhatsApp</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Canales</span>
             </div>
-            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Canales de WhatsApp</h1>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Canales: WhatsApp, Messenger e Instagram</h1>
             <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">
-              Registra los números de WhatsApp Business de tu organización y asígnalos a tus agentes. La conexión con Meta Cloud API se completa desde el backend.
+              Registra los canales de tu negocio (WhatsApp Business, Messenger e Instagram, según tu paquete) y asígnalos a tus agentes. La conexión con Meta se completa desde el servidor.
             </p>
           </div>
 
           <button id="connect-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-hover transition-colors duration-state-change">
             <i data-lucide="plus" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
-            <span class="font-label text-label-lg">Añadir número</span>
+            <span class="font-label text-label-lg">Añadir canal</span>
           </button>
         </header>
 
         <!-- WhatsApp Channels Grid -->
         <section class="flex flex-col gap-gutter-base">
-          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Líneas de WhatsApp Business</h2>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Tus canales</h2>
           <div id="channels-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
 </div>
         </section>
