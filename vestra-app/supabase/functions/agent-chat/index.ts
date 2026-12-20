@@ -512,7 +512,7 @@ async function runAgent(o: { key: string; sb: any; agent: any; org: { id: string
    - Si la conversación está en modo IA y la línea tiene un agente activo, el agente responde por WhatsApp.
    - El token de Meta de cada línea vive en channel_secrets (solo servidor). Nunca llega al navegador.
    ===================================================================================== */
-const graphBase = () => `https://graph.facebook.com/${secret('META_GRAPH_VERSION') || 'v23.0'}`;
+const graphBase = () => `https://graph.facebook.com/${secret('META_GRAPH_VERSION') || 'v25.0'}`;
 async function graph(path: string, token: string, body?: unknown) {
   const r = await fetch(`${graphBase()}/${path}`, {
     method: body === undefined ? 'GET' : 'POST',
