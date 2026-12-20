@@ -49,7 +49,6 @@ async function transcribe(key: string, b64: string, mime: string) {
     const fd = new FormData();
     fd.append('file', new Blob([bytes], { type: mime || 'audio/webm' }), `nota.${ext}`);
     fd.append('model', model);
-    fd.append('language', 'es');
     const r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: fd });
     const d = await r.json().catch(() => ({}));
     if (r.ok && typeof d.text === 'string') return { text: d.text.trim(), model };
@@ -106,6 +105,7 @@ function buildSystemPrompt(agent: any, orgName: string, tools: { agenda: boolean
     `- Tono: ${agent.tone || 'Profesional cercano'}`,
     days.length ? `- Horario de atención: ${days.join(', ')} de ${hours.open || '09:00'} a ${hours.close || '18:00'} (zona horaria ${tz})` : '- Horario de atención: no indicado',
     `- Fecha y hora actuales: ${now} (hoy es ${today.date})`,
+    `- Idioma: responde siempre en el idioma en que te escribe el cliente (español, inglés, ruso, turco, portugués…). Si cambia de idioma, cambia tú también. Los datos del negocio pueden estar en español: tradúcelos al responder.`,
   ];
   if (services.length) {
     parts.push('', '## Servicios y precios (usa SOLO estos, no inventes otros)');
