@@ -16,7 +16,9 @@
   function validate(d) {
     const errors = {};
     if (!d.name || d.name.trim().length < 2) errors.name = 'Indica el nombre del contacto.';
-    if (!phoneRe.test(String(d.phone || '').trim())) errors.phone = 'Teléfono no válido. Usa formato internacional, ej. +34 600 000 000.';
+    // Los clientes que llegan por Messenger / Instagram pueden no tener teléfono
+    const social = d.id && (() => { const c = V.services._db().get('contacts', d.id); return !!(c && (c.messenger_id || c.instagram_id)); })();
+    if (!(social && !String(d.phone || '').trim()) && !phoneRe.test(String(d.phone || '').trim())) errors.phone ='Teléfono no válido. Usa formato internacional, ej. +34 600 000 000.';
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errors.email = 'Email no válido.';
     if (d.value !== undefined && d.value !== '' && Number(d.value) < 0) errors.value = 'El valor no puede ser negativo.';
     return errors;
@@ -30,10 +32,10 @@
     async save(d) {
       const errors = validate(d);
       if (Object.keys(errors).length) { const e = new V.ServiceError('Revisa los campos marcados.', 'validation'); e.fields = errors; throw e; }
-      const payload = { name: d.name.trim(), phone: d.phone.trim(), email: (d.email || '').trim(), interest: (d.interest || '').trim(), stage: d.stage || 'new', value: Number(d.value) || 0, notes: d.notes || '' };
+      const payload = { name: d.name.trim(), phone: String(d.phone || '').trim() || null, email: (d.email || '').trim(), interest: (d.interest || '').trim(), stage: d.stage || 'new', value: Number(d.value) || 0, notes: d.notes || '' };
       if (d.id) return repo.update(d.id, payload);
       const all = await repo.list();
-      if (all.some((c) => c.phone.replace(/\s/g, '') === payload.phone.replace(/\s/g, ''))) throw new V.ServiceError('Ya existe un contacto con ese teléfono.');
+      if (all.some((c) => c.phone && c.phone.replace(/\s/g, '') === payload.phone.replace(/\s/g, '')))throw new V.ServiceError('Ya existe un contacto con ese teléfono.');
       return repo.create({ ...payload, score: 0, summary: '', source: 'Manual' });
     },
 

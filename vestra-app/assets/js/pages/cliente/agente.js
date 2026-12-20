@@ -17,8 +17,8 @@ Vestra.page(async () => {
 
   // Opciones reales: canales y objetivos de la organización
   els.objective.innerHTML = A.OBJECTIVES.map((o) => `<option>${esc(o)}</option>`).join('');
-  els.channel.innerHTML = `<option value="">Sin asignar (no se puede activar)</option>${channels.map((c) => `<option value="${esc(c.id)}">${esc(c.number)} · ${esc(c.label)}${c.status !== 'connected' ? ` (${esc(V.services.channels.STATUS[c.status].label.toLowerCase())})` : ''}</option>`).join('')}`;
-  els.channel.insertAdjacentHTML('afterend', `<span data-error-for="channel_id" hidden class="font-body text-body-sm text-error"></span>${channels.length ? '' : `<span class="${C.hint}">No tienes líneas registradas. <a href="canales.html" class="${C.btnLink}">Añadir número</a></span>`}`);
+  els.channel.innerHTML = `<option value="">Sin asignar (no se puede activar)</option>${channels.map((c) => `<option value="${esc(c.id)}">${esc(V.services.channels.typeOf(c).label)} · ${esc(c.number)} · ${esc(c.label)}${c.status !== 'connected' ? ` (${esc(V.services.channels.STATUS[c.status].label.toLowerCase())})` : ''}</option>`).join('')}`;
+  els.channel.insertAdjacentHTML('afterend', `<span data-error-for="channel_id" hidden class="font-body text-body-sm text-error"></span>${channels.length ? '' : `<span class="${C.hint}">No tienes canales registrados. <a href="canales.html" class="${C.btnLink}">Añadir canal</a></span>`}`);
   els.name.insertAdjacentHTML('afterend', '<span data-error-for="name" hidden class="font-body text-body-sm text-error"></span>');
   els.welcome.insertAdjacentHTML('afterend', '<span data-error-for="welcome" hidden class="font-body text-body-sm text-error"></span>');
   els.welcome.maxLength = 1024;
@@ -340,7 +340,7 @@ Vestra.page(async () => {
   function renderPreview() {
     $('#preview-agent-name').textContent = els.name.value.trim() || 'Nuevo agente';
     const ch = channels.find((c) => c.id === els.channel.value);
-    $('#preview-sub').textContent = ch ? `${ch.number} · Vista previa` : 'WhatsApp · Vista previa';
+    $('#preview-sub').textContent = ch ? `${V.services.channels.typeOf(ch).label} · ${ch.number} · Vista previa` : 'WhatsApp · Vista previa';
     const welcome = els.welcome.value.trim();
     $('#sandbox-messages').innerHTML = (welcome ? bubble(welcome, false) : `<p class="${C.hint} text-center">Escribe un mensaje de bienvenida para verlo aquí.</p>`) +
       sandbox.map((m) => (m.system ? `<p class="font-mono text-mono-sm ${C.muted} text-center">${esc(m.text)}</p>` : bubble(m.voice ? `🎤 ${m.text}` : m.text, !m.bot, m.image ? imgTag(m.image) : ''))).join('');

@@ -55,7 +55,7 @@ Vestra.page(async () => {
       <div class="px-gutter-lg py-gutter-base border-b border-light-outline dark:border-dark-outline flex items-center justify-between"><h2 class="font-headline text-headline-md ${C.text}">${title}</h2></div>
       <div class="divide-y divide-light-outline dark:divide-dark-outline">${rows.length ? rows.join('') : `<p class="px-gutter-lg py-gutter-base ${C.hint}">${empty}</p>`}</div></article>`;
     $('#org-assets').innerHTML =
-      listCard(`Líneas de WhatsApp (${oc.length} / ${m.plan.max_lines})`, oc.map((c) => `<div class="px-gutter-lg py-gutter-base flex items-center justify-between gap-gutter-md">
+      listCard(`Canales (${oc.length} / ${m.plan.max_lines})`, oc.map((c) => `<div class="px-gutter-lg py-gutter-base flex items-center justify-between gap-gutter-md">
         <div class="flex flex-col min-w-0"><span class="font-mono text-mono-md ${C.text} tabular-nums">${esc(c.number)}</span><span class="font-body text-body-sm ${C.muted} truncate">${esc(c.label)}</span></div>
         ${UI.statusBadge(V.services.channels.STATUS, c.status)}</div>`), 'Sin líneas registradas.') +
       listCard(`Agentes de IA (${m.activeAgents} activos / ${oa.length})`, oa.map((a) => `<div data-agent="${esc(a.id)}" class="px-gutter-lg py-gutter-base flex items-center justify-between gap-gutter-md">

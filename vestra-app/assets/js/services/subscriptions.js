@@ -9,8 +9,8 @@
   function planFeatures(p) {
     return [
       p.max_agents ? `Hasta ${p.max_agents} agentes de IA` : 'Agentes ilimitados',
-      `${V.utils.fmt.num(p.max_messages)}${p.id === 'enterprise' ? '+' : ''} mensajes WhatsApp / mes`,
-      `${p.max_lines} líneas WhatsApp${p.extra ? ` · ${p.extra}` : ''}`,
+      `${V.utils.fmt.num(p.max_messages)}${p.id === 'enterprise' ? '+' : ''} mensajes / mes`,
+      `${p.max_lines} líneas · ${(p.channel_types || ['whatsapp']).map((k) => ({ whatsapp: 'WhatsApp', messenger: 'Messenger', instagram: 'Instagram' })[k] || k).join(', ')}${p.extra ? ` · ${p.extra}` : ''}`,
       ...(p.features || []),
     ];
   }
@@ -57,6 +57,9 @@
       const m = S._orgMetrics(org);
       if (to.max_agents !== null && m.activeAgents > to.max_agents) throw new V.ServiceError(`Tienes ${m.activeAgents} agentes activos y el plan ${to.name} permite ${to.max_agents}. Pausa agentes antes de cambiar.`);
       if (m.lines > to.max_lines) throw new V.ServiceError(`Tienes ${m.lines} líneas y el plan ${to.name} permite ${to.max_lines}.`);
+      const allowed = to.channel_types || ['whatsapp', 'messenger', 'instagram'];
+      const outside = S._db().all('channels').filter((c) => c.organization_id === org.id && !allowed.includes(c.type || 'whatsapp'));
+      if (outside.length) throw new V.ServiceError(`El plan ${to.name} no incluye ${[...new Set(outside.map((c) => ({ whatsapp: 'WhatsApp', messenger: 'Messenger', instagram: 'Instagram' })[c.type || 'whatsapp']))].join(' ni ')}. Elimina esas líneas antes de cambiar.`);
       S._db().update('organizations', org.id, { plan_id: to.id, message_limit: Math.max(to.max_messages, org.addon_mrr ? org.message_limit : 0) || to.max_messages });
       const type = to.price > from.price ? 'upgrade' : 'downgrade';
       S._db().insert('subscription_events', { organization_id: org.id, type, label: `${type === 'upgrade' ? 'Upgrade' : 'Downgrade'} a ${to.name}`, impact: to.price - from.price });

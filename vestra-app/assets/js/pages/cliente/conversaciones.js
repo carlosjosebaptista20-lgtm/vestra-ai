@@ -1,4 +1,4 @@
-/* Panel del cliente — Bandeja de conversaciones de WhatsApp (?id=cv_xxx abre una conversación) */
+/* Panel del cliente — Bandeja de conversaciones de WhatsApp, Messenger e Instagram (?id=cv_xxx abre una conversación) */
 Vestra.page(async () => {
   const V = Vestra; const U = V.utils; const UI = V.ui; const $ = U.$; const C = UI.C; const esc = U.esc; const f = U.fmt;
   const S = V.services.conversations;
@@ -25,7 +25,7 @@ Vestra.page(async () => {
   function renderList() {
     const q = ($('#conv-search').value || '').trim().toLowerCase();
     const test = FILTERS.find((x) => x.value === filter).test;
-    const rows = list.filter((c) => test(c) && (!q || `${c.contact.name} ${c.contact.phone} ${c.intent}`.toLowerCase().includes(q)));
+    const rows = list.filter((c) => test(c) && (!q || `${c.contact.name || ''} ${c.contact.phone || ''} ${c.contact.instagram_username || ''} ${c.intent || ''}`.toLowerCase().includes(q)));
     $('#thread-list').innerHTML = rows.length ? rows.map((c) => {
       const on = current && current.id === c.id;
       return `<button type="button" data-id="${esc(c.id)}" ${on ? 'aria-current="true"' : ''} class="p-gutter-base text-left ${on ? 'bg-light-primary-container/40 dark:bg-dark-primary-container/40' : 'hover:bg-light-surface-secondary dark:hover:bg-dark-surface-subtle'} transition-colors duration-state-change flex flex-col gap-gutter-xs">
@@ -35,7 +35,7 @@ Vestra.page(async () => {
         </div>
         <p class="font-body text-body-sm ${C.muted} line-clamp-1">${esc(c.last ? c.last.text : '')}</p>
         <div class="flex items-center justify-between gap-gutter-sm pt-1">
-          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary truncate">${esc(c.agent.name)}</span>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary truncate">${esc(c.agent.name)}${(() => { const ch = c.channel_id ? V.services._db().get('channels', c.channel_id) : null; return ch ? ` · ${esc(V.services.channels.typeOf(ch).label)}` : ''; })()}</span>
           ${UI.statusBadge(S.STATUS, c.status)}
         </div>
       </button>`;
@@ -69,7 +69,9 @@ Vestra.page(async () => {
     }
     const c = current;
     $('#chat-name').textContent = c.contact.name;
-    $('#chat-phone').textContent = `${c.contact.phone} · WhatsApp Cloud`;
+    const ch = c.channel_id ? V.services._db().get('channels', c.channel_id) : null;
+    const who = c.contact.phone || (c.contact.instagram_username ? `@${c.contact.instagram_username}` : '');
+    $('#chat-phone').textContent = [who, ch ? V.services.channels.typeOf(ch).label : 'WhatsApp'].filter(Boolean).join(' · ');
     const box = $('#chat-messages');
     box.innerHTML = c.messages.map((m) => bubble(m, c)).join('') + (lineConnected(c) ? '' :`<p class="self-center font-body text-body-sm ${C.muted} text-center max-w-prose">WhatsApp aún no está conectado. Las respuestas manuales se guardan en cola y no llegan al contacto.</p>`);
     box.scrollTop = box.scrollHeight;

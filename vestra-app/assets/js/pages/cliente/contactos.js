@@ -7,7 +7,7 @@ Vestra.page(async () => {
 
   const fields = (c = {}) => [
     { name: 'name', label: 'Nombre completo', value: c.name, required: true },
-    { name: 'phone', label: 'Teléfono (WhatsApp)', value: c.phone, required: true, placeholder: '+34 600 000 000', half: true, mono: true },
+    { name: 'phone', label: 'Teléfono (WhatsApp)', value: c.phone || '', required: !(c.messenger_id || c.instagram_id), placeholder: '+34 600 000 000', half: true, mono: true },
     { name: 'email', label: 'Email', type: 'email', value: c.email, placeholder: 'opcional', half: true },
     { name: 'interest', label: 'Interés detectado', value: c.interest, placeholder: 'Ej. Ortodoncia invisible' },
     { name: 'stage', label: 'Etapa', type: 'select', value: c.stage || 'new', options: Object.entries(S.STAGES).map(([value, s]) => ({ value, label: s.label })), half: true },
@@ -34,7 +34,7 @@ Vestra.page(async () => {
     empty: { icon: 'users', title: 'Aún no hay contactos', text: 'Se crean automáticamente con cada conversación de WhatsApp, o puedes añadirlos a mano.' },
     onRowClick: (r) => openDetail(r.id),
     render: (r) => `<tr data-id="${esc(r.id)}" class="${C.tr}">
-      <td class="${C.tdSm}"><div class="flex flex-col"><span class="font-body text-body-md ${C.text}">${esc(r.name)}</span><span class="${C.mono}">${esc(r.phone)}</span></div></td>
+      <td class="${C.tdSm}"><div class="flex flex-col"><span class="font-body text-body-md ${C.text}">${esc(r.name || (r.instagram_username ? `@${r.instagram_username}` : 'Cliente sin nombre'))}</span><span class="${C.mono}">${esc(r.phone || (r.instagram_id ? `Instagram${r.instagram_username ? ` · @${r.instagram_username}` : ''}` : r.messenger_id ? 'Messenger' : ''))}</span></div></td>
       <td class="${C.tdSm}"><span class="font-body text-body-sm ${C.text}">${esc(r.interest || '—')}</span></td>
       <td class="${C.tdSm}">${UI.statusBadge(S.STAGES, r.stage)}</td>
       <td class="${C.tdSm} text-right"><span class="font-mono text-mono-md ${C.text} tabular-nums">${esc(f.eur(r.value || 0))}</span></td>
@@ -65,7 +65,7 @@ Vestra.page(async () => {
     history.replaceState(null, '', `?id=${encodeURIComponent(id)}`);
     const conv = await S.conversationFor(id);
     await UI.drawer({
-      title: c.name, subtitle: c.phone,
+      title: c.name || (c.instagram_username ? `@${c.instagram_username}` : 'Cliente sin nombre'), subtitle: c.phone || (c.instagram_id ? 'Instagram' : c.messenger_id ? 'Messenger' : ''),
       body: `<div class="flex flex-wrap items-center gap-gutter-sm">${UI.statusBadge(S.STAGES, c.stage)}${UI.badge(`Score ${c.score || 0}/100`, 'neutral', { mono: true })}${UI.badge(c.source || 'Manual', 'info')}</div>
         <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm ${C.muted}">Resumen IA</span><p class="font-body text-body-sm ${C.text}">${esc(c.summary || 'Sin resumen. Se generará a partir de las conversaciones cuando la IA esté conectada.')}</p></div>
         ${UI.dl([['Interés', esc(c.interest || '—')], ['Valor estimado', esc(f.eur(c.value || 0))], ['Email', esc(c.email || '—')], ['Alta', esc(f.date(c.created_at))]])}

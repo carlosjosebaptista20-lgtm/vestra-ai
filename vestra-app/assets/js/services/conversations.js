@@ -1,5 +1,5 @@
-/* Vestra AI — conversaciones (bandeja de WhatsApp).
- * Los mensajes del operador quedan "En cola" mientras WhatsApp Cloud API no esté conectado:
+/* Vestra AI — conversaciones (bandeja de WhatsApp, Messenger e Instagram).
+ * Los mensajes del operador quedan "En cola" mientras la línea no esté conectada con Meta:
  * no se simula que se hayan entregado.
  */
 (function (V) {
@@ -16,9 +16,10 @@
   async function enrich(list) {
     const contacts = S._db().all('contacts');
     const agents = S._db().all('agents');
+    const named = (x) => (x ? { ...x, name: x.name || x.phone || (x.instagram_username ? `@${x.instagram_username}` : 'Cliente sin nombre') } : null);
     return list.map((c) => ({
       ...c,
-      contact: contacts.find((x) => x.id === c.contact_id) || { name: 'Contacto desconocido', phone: '' },
+      contact: named(contacts.find((x) => x.id === c.contact_id)) || { name: 'Contacto desconocido', phone: '' },
       agent: agents.find((x) => x.id === c.agent_id) || { name: 'Sin agente' },
       last: c.messages[c.messages.length - 1] || null,
     }));

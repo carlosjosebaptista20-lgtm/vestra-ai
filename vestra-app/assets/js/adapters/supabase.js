@@ -43,10 +43,11 @@
   // cols: columnas que se envían a la base de datos (todo lo demás son métricas o datos derivados de la UI)
   // rename: { campoUI: columnaBD }   serial: id generado por la BD (bigserial)
   const SPEC = {
-    plans: { cols: ['id', 'name', 'description', 'price', 'price_yearly', 'overage_price', 'trial_days', 'max_agents', 'max_messages', 'max_lines', 'storage_mb', 'extra', 'features', 'highlighted', 'active'], clientId: true },
+    plans: { cols: ['id', 'name', 'description', 'price', 'price_yearly', 'overage_price', 'trial_days', 'max_agents', 'max_messages', 'max_lines', 'storage_mb', 'extra', 'features', 'highlighted', 'active', 'channel_types'], clientId: true },
     organizations: { cols: ['id', 'name', 'domain', 'sector', 'plan_id', 'status', 'message_limit', 'addon_mrr', 'price_override', 'tax_id', 'timezone', 'language', 'contact_name', 'contact_email', 'renews_at', 'trial_ends_at', 'notify'],
       read: (r) => ({ payment_method: null, ...r }) },
-    channels: { cols: ['id', 'organization_id', 'number', 'label', 'status', 'waba_id', 'phone_number_id'], read: (r) => ({ provider: 'WhatsApp Cloud API', ...r }) },
+    channels: { cols: ['id', 'organization_id', 'type', 'number', 'label', 'status', 'waba_id', 'phone_number_id', 'page_id', 'ig_account_id'],
+      read: (r) => ({ ...r, type: r.type || 'whatsapp', provider: { messenger: 'Messenger (Meta)', instagram: 'Instagram (Meta)' }[r.type] || 'WhatsApp Cloud API' }) },
     agents: { cols: ['id', 'organization_id', 'name', 'type', 'objective', 'channel_id', 'tone', 'temperature', 'system_prompt', 'welcome', 'rules', 'tools', 'services', 'hours', 'timezone', 'currency', 'icon', 'description', 'status', 'tagline', 'model', 'updated_at'],
       read: (r) => ({ chats: 0, resolution: null, latency: null, messages: 0, document_ids: [], ...r }) },
     documents: { cols: ['id', 'organization_id', 'name', 'size', 'type', 'storage_path', 'status', 'uploaded_by_name'], rename: { uploaded_by: 'uploaded_by_name' } },

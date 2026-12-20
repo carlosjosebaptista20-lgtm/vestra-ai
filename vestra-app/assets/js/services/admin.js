@@ -159,7 +159,10 @@
       const yearly = optNum(d.price_yearly); const trial = optNum(d.trial_days); const overage = optNum(d.overage_price); const storage = optNum(d.storage_mb);
       if ([yearly, trial, overage, storage].some((n) => n !== null && !(n >= 0))) throw new V.ServiceError('Revisa los precios opcionales (números positivos o vacío).');
       const features = String(d.features || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 8);
+      const channelTypes = ['whatsapp', 'messenger', 'instagram'].filter((k) => d[`ch_${k}`] === undefined ? true : !!d[`ch_${k}`]);
+      if (!channelTypes.length) throw new V.ServiceError('El plan debe incluir al menos un canal (WhatsApp, Messenger o Instagram).');
       const payload = {
+        channel_types: channelTypes,
         name: d.name.trim(), description: (d.description || '').trim(), price, price_yearly: yearly, trial_days: trial, overage_price: overage,
         max_messages: msgs, max_lines: lines, max_agents: agents, storage_mb: storage, extra: (d.extra || '').trim(), features, highlighted: !!d.highlighted,
       };
