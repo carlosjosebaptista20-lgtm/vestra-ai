@@ -64,11 +64,15 @@ Vestra.page(async () => {
     const r = await UI.modal({
       title: `Conectar ${CH.typeOf(c).label}`,
       description: ig
-        ? 'Instagram se conecta a través de la página de Facebook vinculada a tu cuenta profesional de Instagram. Vestra comprueba los datos con Meta y guarda el token en el servidor: nunca queda en el navegador.'
+        ? 'Tu cuenta de Instagram debe ser profesional (empresa o creador). Puedes conectarla sola, con su token de Instagram, o a través de la página de Facebook vinculada. Vestra comprueba los datos con Meta y guarda el token en el servidor: nunca queda en el navegador.'
         : 'Messenger se conecta con tu página de Facebook. Vestra comprueba los datos con Meta y guarda el token en el servidor: nunca queda en el navegador.',
       fields: [
-        { name: 'page_id', label: 'Identificador de la página de Facebook (Page ID)', placeholder: '123456789012345', required: true, mono: true, hint: 'Lo ves en tu página de Facebook → Información → Transparencia de la página, o en Meta Business Suite → Configuración.' },
-        { name: 'access_token', label: 'Token de acceso', type: 'password', placeholder: 'EAAG…', required: true, mono: true, hint: `Token de la página, o de un usuario del sistema con permisos pages_messaging, pages_manage_metadata${ig ? ', instagram_basic e instagram_manage_messages' : ''}. Vestra obtiene y guarda solo el token de la página.` },
+        ig
+          ? { name: 'page_id', label: 'Identificador de la página de Facebook (opcional)', placeholder: 'Déjalo vacío si conectas solo con Instagram', required: false, mono: true, hint: 'Solo si tu Instagram está vinculado a una página de Facebook y usas el token de esa página.' }
+          : { name: 'page_id', label: 'Identificador de la página de Facebook (Page ID)', placeholder: '123456789012345', required: true, mono: true, hint: 'Lo ves en tu página de Facebook → Información → Transparencia de la página, o en Meta Business Suite → Configuración.' },
+        { name: 'access_token', label: 'Token de acceso', type: 'password', placeholder: ig ? 'IGAA… o EAAG…' : 'EAAG…', required: true, mono: true, hint: ig
+          ? 'Sin página: el token de tu cuenta de Instagram (Meta → tu app → Instagram → Configuración de la API con inicio de sesión de Instagram → Generar token; empieza por IGAA). Con página: el token de la página.'
+          : 'Token de la página, o de un usuario del sistema con permisos pages_messaging y pages_manage_metadata. Vestra obtiene y guarda solo el token de la página.' },
       ],
       submitLabel: 'Conectar',
       onSubmit: (v) => CH.connectMeta(c.id, v),

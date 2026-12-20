@@ -536,17 +536,35 @@ async function graph(path: string, token: string, body?: unknown) {
 const digits = (s: unknown) => String(s || '').replace(/\D/g, '');
 
 /** Firma de Meta: HMAC-SHA256 del cuerpo exacto con el App Secret (secreto META_APP_SECRET) */
+//  Instagram con inicio de sesión de Instagram (sin página de Facebook) firma con la clave secreta de Instagram
+//  de la app (secreto INSTAGRAM_APP_SECRET); se acepta cualquiera de las dos claves de la propia app.
 async function validSignature(raw: Uint8Array, header: string) {
-  const appSecret = secret('META_APP_SECRET');
-  if (!appSecret || !header.startsWith('sha256=')) return false;
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(appSecret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', k, raw));
-  const hex = Array.from(mac, (b) => b.toString(16).padStart(2, '0')).join('');
+  if (!header.startsWith('sha256=')) return false;
   const given = header.slice(7).toLowerCase();
-  if (given.length !== hex.length) return false;
-  let diff = 0; for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ given.charCodeAt(i);
-  return diff === 0;
+  for (const appSecret of [secret('META_APP_SECRET'), secret('INSTAGRAM_APP_SECRET')]) {
+    if (!appSecret) continue;
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(appSecret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', k, raw));
+    const hex = Array.from(mac, (b) => b.toString(16).padStart(2, '0')).join('');
+    if (given.length !== hex.length) continue;
+    let diff = 0; for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ given.charCodeAt(i);
+    if (diff === 0) return true;
+  }
+  return false;
 }
+
+/** API de Instagram con inicio de sesión de Instagram (cuentas profesionales sin página de Facebook) */
+async function igGraph(path: string, token: string, body?: unknown) {
+  const r = await fetch(`https://graph.instagram.com/${secret('META_GRAPH_VERSION') || 'v25.0'}/${path}`, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, data, error: data?.error?.message as string | undefined };
+}
+/** Instagram conectado con su propio token (sin página): page_id vacío */
+const igDirect = (channel: any) => channel.type === 'instagram' && !channel.page_id;
 
 /** Descarga un archivo de WhatsApp (imagen / audio) con el token de la línea */
 async function downloadMedia(mediaId: string, token: string, maxBytes: number) {
@@ -605,7 +623,7 @@ async function sendText(channel: any, token: string, to: string, text: string): 
   for (const part of chunks(text, MAX_TEXT[channel.type] || 1000)) {
     const body: any = { recipient: { id: to }, message: { text: part } };
     if (channel.type === 'messenger') body.messaging_type = 'RESPONSE';
-    const r = await graph(`${channel.page_id}/messages`, token, body);
+    const r = igDirect(channel) ? await igGraph(`${channel.ig_account_id}/messages`, token, body) : await graph(`${channel.page_id}/messages`, token, body);
     last = { ok: r.ok, id: r.data?.message_id || null, error: r.ok ? '' : r.error || `Meta respondió ${r.status}` };
     if (!r.ok) break;
   }
@@ -615,7 +633,8 @@ async function sendText(channel: any, token: string, to: string, text: string): 
 /** Marca como leído y muestra "escribiendo…" mientras el agente piensa (si falla, no importa) */
 function typing(channel: any, token: string, to: string, mid: string) {
   if (channel.type === 'whatsapp' || !channel.type) return graph(`${channel.phone_number_id}/messages`, token, { messaging_product: 'whatsapp', status: 'read', message_id: mid, typing_indicator: { type: 'text' } }).catch(() => {});
-  return graph(`${channel.page_id}/messages`, token, { recipient: { id: to }, sender_action: 'typing_on' }).catch(() => {});
+  const body = { recipient: { id: to }, sender_action: 'typing_on' };
+  return (igDirect(channel) ? igGraph(`${channel.ig_account_id}/messages`, token, body) : graph(`${channel.page_id}/messages`, token, body)).catch(() => {});
 }
 
 type Who = { kind: 'phone' | 'messenger' | 'instagram'; id: string; name?: string | null };
@@ -690,7 +709,7 @@ async function handleMetaMessaging(body: any) {
         const msg = ev.message; const pb = ev.postback;
         if ((!msg && !pb) || msg?.is_echo || msg?.is_deleted || msg?.is_unsupported) continue;
         const from = String(ev.sender?.id || '');
-        if (!from || from === accountId || from === channel.page_id) continue;
+        if (!from || from === accountId || from === channel.page_id || from === channel.ig_account_id) continue;
         const mid = String(msg?.mid || pb?.mid || `pb_${from}_${ev.timestamp}`);
         await ingest(admin, channel, mid, { kind, id: from }, (_token, key) => readMetaMessage(msg, pb, key));
       } catch (e) { console.error('meta_inbound_error', e); }
@@ -717,8 +736,9 @@ async function readMetaMessage(msg: any, pb: any, key: string | undefined): Prom
 }
 
 /** Nombre del cliente de Messenger / Instagram (con el token de la página). Si Meta no lo da, se deja vacío. */
-async function metaProfile(kind: string, id: string, token: string) {
-  const r = await graph(`${encodeURIComponent(id)}?fields=${kind === 'instagram' ? 'name,username' : 'first_name,last_name,name'}`, token).catch(() => null);
+async function metaProfile(kind: string, id: string, token: string, direct = false) {
+  const path = `${encodeURIComponent(id)}?fields=${kind === 'instagram' ? 'name,username' : 'first_name,last_name,name'}`;
+  const r = await (direct ? igGraph(path, token) : graph(path, token)).catch(() => null);
   if (!r?.ok) return { name: null, username: null };
   const name = r.data.name || [r.data.first_name, r.data.last_name].filter(Boolean).join(' ') || null;
   return { name, username: r.data.username || null };
@@ -762,7 +782,7 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
     const col = who.kind === 'messenger' ? 'messenger_id' : 'instagram_id';
     contact = (await admin.from('contacts').select('id, name, phone, instagram_username').eq('organization_id', orgId).eq(col, who.id).maybeSingle()).data;
     if (!contact) {
-      const prof = token ? await metaProfile(who.kind, who.id, token) : { name: null, username: null };
+      const prof = token ? await metaProfile(who.kind, who.id, token, igDirect(channel)) : { name: null, username: null };
       const ins = await admin.from('contacts').insert({ organization_id: orgId, [col]: who.id, phone: null, name: prof.name || (prof.username ? `@${prof.username}` : null), instagram_username: prof.username, source: chName, stage: 'new', score: 0, summary: '' }).select('id, name, phone, instagram_username').single();
       if (ins.error) { console.error('contact_error', ins.error.message); return; }
       contact = ins.data;
@@ -875,9 +895,11 @@ async function metaConnect(sb: any, p: any) {
   const chk = await canManageChannel(sb, channelId); if (chk.error) return chk.error;
   const channel = chk.channel;
   if (channel.type !== 'messenger' && channel.type !== 'instagram') return json({ error: 'Esta línea no es de Messenger ni de Instagram.' }, 400);
-  if (pageId.length < 5) return json({ error: 'Pega el identificador de tu página de Facebook (solo números).' }, 400);
   if (token.length < 50 || /\s/.test(token)) return json({ error: 'El token de acceso no parece válido.' }, 400);
   const admin = adminClient(); if (!admin) return json({ error: 'Falta la configuración del servidor.' }, 503);
+  // Instagram sin página de Facebook: token de la cuenta de Instagram (inicio de sesión de Instagram)
+  if (channel.type === 'instagram' && !pageId) return igConnect(sb, admin, channel, token);
+  if (pageId.length < 5) return json({ error: 'Pega el identificador de tu página de Facebook (solo números).' }, 400);
 
   // 1) Token de la página
   let pageToken = token;
@@ -907,6 +929,27 @@ async function metaConnect(sb: any, p: any) {
   if (s2.error) return json({ error: s2.error.message }, 500);
   await sb.rpc('log_audit', { p_action: 'channel.connect', p_resource: `${CHANNEL_NAME[channel.type]} ${handle}`, p_org: channel.organization_id });
   return json({ ok: true, name: handle, page_name: page.data.name || '' });
+}
+
+/** Conecta una cuenta profesional de Instagram con su propio token (API de Instagram con inicio de sesión de Instagram) */
+async function igConnect(sb: any, admin: any, channel: any, token: string) {
+  const me = await igGraph('me?fields=user_id,username', token);
+  if (!me.ok) return json({ error: `Instagram rechazó el token: ${me.error || me.status}` }, 400);
+  const igId = String(me.data?.user_id || '');
+  if (!igId) return json({ error: 'Ese token no es de una cuenta profesional de Instagram (empresa o creador).' }, 400);
+  const handle = me.data.username ? `@${me.data.username}` : channel.number;
+  const { data: taken } = await admin.from('channels').select('id').eq('ig_account_id', igId).neq('id', channel.id).limit(1).maybeSingle();
+  if (taken) return json({ error: 'Esa cuenta de Instagram ya está conectada en otra línea de Vestra.' }, 409);
+  // Suscribir la cuenta a la app de Vestra para recibir sus mensajes directos en el webhook
+  const sub = await igGraph('me/subscribed_apps?subscribed_fields=messages,messaging_postbacks,messaging_seen', token, {});
+  if (!sub.ok) return json({ error: `No se pudo activar la recepción de mensajes: ${sub.error || sub.status}` }, 400);
+
+  const s1 = await admin.from('channel_secrets').upsert({ channel_id: channel.id, organization_id: channel.organization_id, access_token: token, updated_at: new Date().toISOString() });
+  if (s1.error) return json({ error: s1.error.message }, 500);
+  const s2 = await admin.from('channels').update({ page_id: null, ig_account_id: igId, number: handle, status: 'connected' }).eq('id', channel.id);
+  if (s2.error) return json({ error: s2.error.message }, 500);
+  await sb.rpc('log_audit', { p_action: 'channel.connect', p_resource: `Instagram ${handle}`, p_org: channel.organization_id });
+  return json({ ok: true, name: handle, page_name: '' });
 }
 
 /** Envía por el canal de la conversación los mensajes del operador que están en cola */

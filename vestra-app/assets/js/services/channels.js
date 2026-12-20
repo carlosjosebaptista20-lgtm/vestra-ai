@@ -69,9 +69,12 @@
 
     /** Conecta Messenger o Instagram con la página de Facebook. El servidor obtiene el token de la página,
      *  comprueba con Meta (y en Instagram, la cuenta vinculada) y lo guarda fuera del alcance del navegador. */
+    //  Instagram también puede conectarse sin página: solo con el token de la cuenta de Instagram (page_id vacío).
     async connectMeta(id, { page_id, access_token }) {
       const clean = (v) => String(v || '').replace(/\D/g, '');
-      if (clean(page_id).length < 5) throw new V.ServiceError('Pega el identificador de tu página de Facebook (solo números).');
+      const c = await repo.get(id);
+      const optionalPage = c && c.type === 'instagram' && !clean(page_id);
+      if (!optionalPage && clean(page_id).length < 5) throw new V.ServiceError('Pega el identificador de tu página de Facebook (solo números).');
       if (String(access_token || '').trim().length < 50) throw new V.ServiceError('Pega el token de acceso completo.');
       return S._db().invoke('agent-chat', { action: 'meta_connect', channel_id: id, page_id: clean(page_id), access_token: String(access_token).trim() });
     },
@@ -80,7 +83,7 @@
       const c = await repo.get(id);
       if (!c) throw new V.ServiceError('Línea no encontrada.');
       // Al reactivar: vuelve a "conectada" si el servidor ya la verificó con Meta; si no, queda pendiente
-      const r = await repo.update(id, { status: paused ? 'paused' : (c.phone_number_id || c.page_id ? 'connected' : 'pending') });
+      const r = await repo.update(id, { status: paused ? 'paused' : (c.phone_number_id || c.page_id || c.ig_account_id ? 'connected' : 'pending') });
       S._audit(paused ? 'channel.pause' : 'channel.resume', c.number, c.organization_id);
       return r;
     },
