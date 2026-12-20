@@ -4,7 +4,8 @@ Vestra.page(async () => {
   const S = V.services.conversations;
   const canWrite = V.session.canWrite('conversaciones');
   let list = []; let current = null; let filter = 'all';
-  const waConnected = V.integrations.status('whatsapp') === 'connected';
+  // WhatsApp está conectado si la línea de la conversación está conectada con Meta (lo marca solo el servidor)
+  const lineConnected = (c) => { const ch = c && c.channel_id ? V.services._db().get('channels', c.channel_id) : null; return !!(ch && ch.status === 'connected'); };
 
   const FILTERS = [
     { value: 'all', label: 'Todas', test: () => true },
@@ -70,7 +71,7 @@ Vestra.page(async () => {
     $('#chat-name').textContent = c.contact.name;
     $('#chat-phone').textContent = `${c.contact.phone} · WhatsApp Cloud`;
     const box = $('#chat-messages');
-    box.innerHTML = c.messages.map((m) => bubble(m, c)).join('') + (waConnected ? '' : `<p class="self-center font-body text-body-sm ${C.muted} text-center max-w-prose">WhatsApp aún no está conectado. Las respuestas manuales se guardan en cola y no llegan al contacto.</p>`);
+    box.innerHTML = c.messages.map((m) => bubble(m, c)).join('') + (lineConnected(c) ? '' :`<p class="self-center font-body text-body-sm ${C.muted} text-center max-w-prose">WhatsApp aún no está conectado. Las respuestas manuales se guardan en cola y no llegan al contacto.</p>`);
     box.scrollTop = box.scrollHeight;
     take.hidden = false;
     take.disabled = !canWrite;
@@ -143,7 +144,7 @@ Vestra.page(async () => {
     try {
       await S.sendOperatorMessage(current.id, input.value);
       input.value = '';
-      if (!waConnected) UI.toast('Mensaje guardado en cola. Se enviará cuando WhatsApp Cloud API esté conectado.', 'warning');
+      if (!lineConnected(current)) UI.toast('Mensaje guardado en cola. Se enviará cuando WhatsApp Cloud API esté conectado.', 'warning');
       await reload(current.id);
     } catch (e) { UI.error(e); }
   }
@@ -155,4 +156,29 @@ Vestra.page(async () => {
   const wanted = U.qs('id');
   if (wanted && !list.some((c) => c.id === wanted)) UI.toast('La conversación no existe en tu organización.', 'error');
   await open(wanted && list.some((c) => c.id === wanted) ? wanted : (window.innerWidth >= 1280 && list[0] ? list[0].id : null));
+
+  // Mensajes nuevos de WhatsApp: los escribe el servidor, así que se vuelven a leer cada pocos segundos
+  const db = V.services._db();
+  if (db.refreshInbox) {
+    let busy = false;
+    setInterval(async () => {
+      if (busy || document.hidden) return;
+      busy = true;
+      try {
+        if (await db.refreshInbox()) {
+          const box = $('#chat-messages'); const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+          const keepId = current && current.id;
+          list = await S.list();
+          current = keepId ? list.find((c) => c.id === keepId) || null : current;
+          summary(); renderList();
+          if (current) {
+            const top = box.scrollTop; renderChat(); if (!atBottom) box.scrollTop = top;
+            if (current.unread) { await S.markRead(current.id); current.unread = false; renderList(); }
+          }
+          V.layout.refreshBadges();
+        }
+      } catch (e) { console.warn('[conversaciones] refresco', e); }
+      busy = false;
+    }, 6000);
+  }
 });

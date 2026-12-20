@@ -326,6 +326,31 @@
       }
       return data;
     },
+    /** Vuelve a leer conversaciones, mensajes y contactos (los escribe el webhook de WhatsApp en el servidor).
+     *  Devuelve true si algo cambió. No pisa nada mientras haya escrituras propias en curso. */
+    async refreshInbox() {
+      if (!cache || pending.size) return false;
+      const c = sb();
+      const [conversations, messages, contacts, channels] = await Promise.all([
+        q(c.from('conversations').select('*')),
+        q(c.from('messages').select('*').order('created_at').limit(5000)),
+        q(c.from('contacts').select('*').order('created_at', { ascending: false })),
+        q(c.from('channels').select('*')),
+      ]);
+      if (pending.size) return false;
+      const msgsByConv = {};
+      messages.forEach((m) => { knownMsgIds.add(`m_${m.id}`); (msgsByConv[m.conversation_id] = msgsByConv[m.conversation_id] || []).push(SENDER_TO_UI(m)); });
+      const next = {
+        conversations: conversations.map((r) => ({ ...r, unread: r.unread > 0, messages: msgsByConv[r.id] || [] })),
+        contacts: contacts.map((r) => fromRow('contacts', r)),
+        channels: channels.map((r) => fromRow('channels', r)),
+      };
+      const sig = (x) => JSON.stringify(x);
+      const changed = sig(next.conversations) !== sig(cache.conversations) || next.contacts.length !== cache.contacts.length;
+      Object.assign(cache, next);
+      if (changed) V.emit('data:changed', 'conversations');
+      return changed;
+    },
     /** Espera a que terminen las escrituras en curso (antes de navegar a otra página) */
     flush() { return Promise.all([...pending]); },
 
