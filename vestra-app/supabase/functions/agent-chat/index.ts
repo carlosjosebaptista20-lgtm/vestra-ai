@@ -619,7 +619,9 @@ function chunks(text: string, max: number) {
 /** Envía un texto al cliente por el canal de la línea. Devuelve el id de Meta del último trozo enviado. */
 async function sendText(channel: any, token: string, to: string, text: string): Promise<{ ok: boolean; id: string | null; error: string }> {
   if (channel.type === 'whatsapp' || !channel.type) {
-    const r = await graph(`${channel.phone_number_id}/messages`, token, { messaging_product: 'whatsapp', recipient_type: 'individual', to: digits(to), type: 'text', text: { body: text.slice(0, 4096), preview_url: false } });
+    // Teléfono → "to"; cliente con nombre de usuario (BSUID, p. ej. "CO.123…") → "recipient"
+    const dest = /^\+?\d+$/.test(String(to).trim()) ? { to: digits(to) } : { recipient: String(to).trim() };
+    const r = await graph(`${channel.phone_number_id}/messages`, token, { messaging_product: 'whatsapp', recipient_type: 'individual', ...dest, type: 'text', text: { body: text.slice(0, 4096), preview_url: false } });
     return { ok: r.ok, id: r.data?.messages?.[0]?.id || null, error: r.ok ? '' : r.error || `Meta respondió ${r.status}` };
   }
   let last = { ok: false, id: null as string | null, error: 'Mensaje vacío' };
@@ -640,7 +642,8 @@ function typing(channel: any, token: string, to: string, mid: string) {
   return (igDirect(channel) ? igGraph(`${channel.ig_account_id}/messages`, token, body) : graph(`${channel.page_id}/messages`, token, body)).catch(() => {});
 }
 
-type Who = { kind: 'phone' | 'messenger' | 'instagram'; id: string; name?: string | null };
+//  wa_user: cliente de WhatsApp con nombre de usuario que no comparte su número (id = BSUID)
+type Who = { kind: 'phone' | 'wa_user' | 'messenger' | 'instagram'; id: string; name?: string | null; userId?: string | null };
 type Content = { text: string; image?: string };
 
 /* ---------- WhatsApp ---------- */
@@ -663,9 +666,13 @@ async function handleWhatsApp(body: any) {
       if (d === 'failed') console.error('wa_delivery_failed', JSON.stringify(st.errors || []).slice(0, 500));
     }
     for (const m of v.messages || []) {
-      if (!m?.id || !m?.from) continue;
-      const name = (v.contacts || []).find((c: any) => c.wa_id === m.from)?.profile?.name || null;
-      try { await ingest(admin, channel, m.id, { kind: 'phone', id: m.from, name }, (token, key) => readWhatsApp(m, token, key)); }
+      // Con nombre de usuario de WhatsApp el número puede no venir: entonces se usa from_user_id (BSUID)
+      const userId = m?.from_user_id ? String(m.from_user_id) : null;
+      if (!m?.id || (!m?.from && !userId)) continue;
+      const c = (v.contacts || []).find((x: any) => (m.from && x.wa_id === m.from) || (userId && x.user_id === userId));
+      const name = c?.profile?.name || (c?.profile?.username ? `@${c.profile.username}` : null);
+      const who: Who = m.from ? { kind: 'phone', id: m.from, name, userId } : { kind: 'wa_user', id: userId!, name, userId };
+      try { await ingest(admin, channel, m.id, who, (token, key) => readWhatsApp(m, token, key)); }
       catch (e) { console.error('wa_inbound_error', e); }
     }
   }
@@ -781,6 +788,16 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
     } else if (!contact.name && who.name) {
       await admin.from('contacts').update({ name: who.name }).eq('id', contact.id).eq('organization_id', orgId);
     }
+    if (who.userId) await admin.from('contacts').update({ wa_user_id: who.userId }).eq('id', contact.id).eq('organization_id', orgId).is('wa_user_id', null);
+  } else if (who.kind === 'wa_user') {
+    contact = (await admin.from('contacts').select('id, name, phone').eq('organization_id', orgId).eq('wa_user_id', who.id).maybeSingle()).data;
+    if (!contact) {
+      const ins = await admin.from('contacts').insert({ organization_id: orgId, wa_user_id: who.id, phone: null, name: who.name || null, source: chName, stage: 'new', score: 0, summary: '' }).select('id, name, phone').single();
+      if (ins.error) { console.error('contact_error', ins.error.message); return; }
+      contact = ins.data;
+    } else if (!contact.name && who.name) {
+      await admin.from('contacts').update({ name: who.name }).eq('id', contact.id).eq('organization_id', orgId);
+    }
   } else {
     const col = who.kind === 'messenger' ? 'messenger_id' : 'instagram_id';
     contact = (await admin.from('contacts').select('id, name, phone, instagram_username').eq('organization_id', orgId).eq(col, who.id).maybeSingle()).data;
@@ -822,7 +839,7 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
 
   const extra = who.kind === 'phone'
     ? `## Cliente de esta conversación (WhatsApp)\n- Teléfono: ${contact.phone}${contact.name ? `\n- Nombre en WhatsApp: ${contact.name}` : ''}\n- Usa este teléfono para citas y registros; no se lo pidas. Confirma el nombre si vas a reservar.`
-    : `## Cliente de esta conversación (${chName})\n- Escribe por ${chName}${contact.name ? `. Nombre en ${chName}: ${contact.name}` : ''}${contact.instagram_username ? ` (@${contact.instagram_username})` : ''}\n- No tenemos su teléfono${contact.phone ? ` (el CRM tiene ${contact.phone})` : ''}: si va a reservar una cita o quiere que le contacten, pídele su nombre y su número de teléfono.\n- ${chName} solo muestra texto plano: no uses tablas ni formato markdown.`;
+    : `## Cliente de esta conversación (${chName})\n- Escribe por ${chName}${contact.name ? `. Nombre en ${chName}: ${contact.name}` : ''}${contact.instagram_username ? ` (@${contact.instagram_username})` : ''}${who.kind === 'wa_user' ? ' (usa nombre de usuario de WhatsApp y no comparte su número)' : ''}\n- No tenemos su teléfono${contact.phone ? ` (el CRM tiene ${contact.phone})` : ''}: si va a reservar una cita o quiere que le contacten, pídele su nombre y su número de teléfono.\n- ${chName} solo muestra texto plano: no uses tablas ni formato markdown.`;
   const r = await runAgent({ key, sb: admin, agent, org, turns, source: 'whatsapp', agentId: agent.id, extra, contactId: contact.id });
   if (!r.ok) {
     // No se inventa una respuesta: la conversación pasa al equipo y se avisa al negocio
@@ -977,8 +994,8 @@ async function waSend(sb: any, p: any) {
   if (!channel || channel.status !== 'connected') return json({ error: 'La línea de esta conversación no está conectada.', code: 'not_connected' }, 409);
   const { data: tok } = await admin.from('channel_secrets').select('access_token').eq('channel_id', channel.id).maybeSingle();
   if (!tok) return json({ error: 'La línea no tiene token de Meta.', code: 'not_connected' }, 409);
-  const { data: contact } = await admin.from('contacts').select('phone, messenger_id, instagram_id').eq('id', conv.contact_id).maybeSingle();
-  const to = channel.type === 'messenger' ? contact?.messenger_id : channel.type === 'instagram' ? contact?.instagram_id : contact?.phone;
+  const { data: contact } = await admin.from('contacts').select('phone, messenger_id, instagram_id, wa_user_id').eq('id', conv.contact_id).maybeSingle();
+  const to = channel.type === 'messenger' ? contact?.messenger_id : channel.type === 'instagram' ? contact?.instagram_id : (contact?.phone || contact?.wa_user_id);
   // Meta solo permite texto libre dentro de las 24 h siguientes al último mensaje del cliente
   const { data: last } = await admin.from('messages').select('created_at').eq('conversation_id', convId).eq('sender', 'contact').order('created_at', { ascending: false }).limit(1).maybeSingle();
   const inWindow = last && Date.now() - Date.parse(last.created_at) < 24 * 3600 * 1000;
