@@ -82,7 +82,7 @@
       const errors = {};
       if (!data.name || data.name.trim().length < 3) errors.name = 'El nombre debe tener al menos 3 caracteres.';
       if (data.welcome && data.welcome.length > 1024) errors.welcome = 'Máximo 1024 caracteres (límite de WhatsApp).';
-      if (activating && !data.channel_id) errors.channel_id = 'Asigna un número de WhatsApp para activarlo.';
+      if (activating && !data.channel_id) errors.channel_id = 'Asigna un canal (WhatsApp, Messenger o Instagram) para activarlo.';
       const svc = validServices(data.services);
       if (svc.some((s) => !(s.duration_min > 0) || (s.price !== null && !(s.price >= 0)))) errors.services = 'Cada servicio necesita una duración en minutos y un precio válido (o vacío).';
       if (data.tools && data.tools.calendar && activating && !svc.length) errors.services = 'Un agente con agenda necesita al menos un servicio con su duración.';
@@ -116,11 +116,22 @@
       return rec;
     },
 
+    /** Asigna un canal a un agente (desde Canales → Configurar). channelId vacío = quitarle el canal (y pausarlo si estaba activo). */
+    async assignChannel(id, channelId) {
+      const a = await repo.get(id);
+      if (!a) throw new V.ServiceError('Agente no encontrado.');
+      const patch = { channel_id: channelId || null };
+      if (!channelId && a.status === 'active') patch.status = 'paused';
+      const r = await repo.update(id, patch);
+      S._audit('agent.update', a.name, a.organization_id);
+      return r;
+    },
+
     async setStatus(id, status) {
       const a = await repo.get(id);
       if (!a) throw new V.ServiceError('Agente no encontrado.');
       if (status === 'active') {
-        if (!a.channel_id) throw new V.ServiceError('Asigna un número de WhatsApp antes de activar el agente.');
+        if (!a.channel_id) throw new V.ServiceError('Asigna un canal antes de activar el agente (Canales → Configurar, o en la ficha del agente).');
         const limit = await planLimit();
         const active = (await repo.list()).filter((x) => x.status === 'active' && x.id !== id).length;
         if (limit !== null && active >= limit) throw new V.ServiceError(`Tu plan permite ${limit} agentes activos. Pausa otro agente o cambia de plan.`, 'limit');

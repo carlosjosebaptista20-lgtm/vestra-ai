@@ -113,11 +113,27 @@ Vestra.page(async () => {
       ].concat(c.phone_number_id ? [['Phone number ID', `<span class="font-mono">${esc(c.phone_number_id)}</span>`]] : [])
         .concat(c.page_id ? [['Página de Facebook (ID)', `<span class="font-mono">${esc(c.page_id)}</span>`]] : [])
         .concat(c.ig_account_id ? [['Cuenta de Instagram (ID)', `<span class="font-mono">${esc(c.ig_account_id)}</span>`]] : []))}${c.status === 'pending' || c.status === 'error' ? `<p class="${C.hint}">Para recibir y responder mensajes falta conectar la línea con Meta: menú ⋯ → «Conectar con Meta». El token se guarda en el servidor, nunca en el navegador.</p>` : ''}${c.status === 'connected' && !linked.some((a) => a.status === 'active') ? `<p class="${C.hint}">La línea está conectada, pero ningún agente activo la tiene asignada: los mensajes se guardarán en Conversaciones sin respuesta automática.</p>` : ''}</div>`,
-      fields: [{ name: 'label', label: 'Uso de la línea', value: c.label, required: true, disabled: !canWrite }],
+      fields: [
+        { name: 'label', label: 'Uso de la línea', value: c.label, required: true, disabled: !canWrite },
+        { name: 'agent_id', label: 'Agente que responde por esta línea', type: 'select', value: linked[0] ? linked[0].id : '', disabled: !canWrite,
+          options: [{ value: '', label: 'Ninguno' }].concat(agents.map((a) => ({ value: a.id, label: `${a.name}${a.status === 'active' ? '' : ` (${a.status === 'draft' ? 'borrador' : 'pausado'})`}${a.channel_id && a.channel_id !== c.id ? ' · ahora en otra línea' : ''}` }))),
+          hint: agents.length ? 'El agente queda asignado a esta línea. Para que responda tiene que estar activo (Agentes de IA → Activar).' : 'Aún no tienes agentes: créalo en Agentes de IA.' },
+      ],
       submitLabel: canWrite ? 'Guardar' : undefined,
-      onSubmit: canWrite ? (v) => CH.update(c.id, v) : undefined,
+      onSubmit: canWrite ? async (v) => {
+        await CH.update(c.id, { label: v.label });
+        const A = V.services.agents;
+        // Los que tenían esta línea y ya no la tienen quedan sin canal; el elegido pasa a esta línea
+        for (const a of linked) if (a.id !== v.agent_id) await A.assignChannel(a.id, null);
+        if (v.agent_id && !linked.some((a) => a.id === v.agent_id)) await A.assignChannel(v.agent_id, c.id);
+        return v;
+      } : undefined,
     });
-    if (r && canWrite) { UI.toast('Línea actualizada.'); await load(); }
+    if (r && canWrite) {
+      const chosen = agents.find((a) => a.id === r.agent_id);
+      UI.toast(chosen && chosen.status !== 'active' ? `Línea actualizada. Activa a ${chosen.name} para que responda.` : 'Línea actualizada.');
+      await load();
+    }
   }
 
   $('#channels-grid').addEventListener('click', (e) => {
