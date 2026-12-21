@@ -99,6 +99,12 @@ Vestra.page(async () => {
       // Esperar a que la base de datos guarde el agente antes de abrir su ficha (si no, la ficha no lo encuentra)
       const db = V.services._db();
       if (db.flush) await db.flush();
+      // Comprobar en el servidor que el agente existe de verdad: si la base de datos lo rechazó, no abrir una ficha fantasma
+      const cli = V.supabaseAdapter && V.supabaseAdapter.client && V.supabaseAdapter.client();
+      if (cli) {
+        const { data: saved } = await cli.from('agents').select('id').eq('id', rec.id).maybeSingle();
+        if (!saved) throw new V.ServiceError('No se pudo crear el agente: la base de datos lo rechazó. Recarga la página (Ctrl+Shift+R) e inténtalo de nuevo.');
+      }
       location.href = `agente.html?id=${encodeURIComponent(rec.id)}&nuevo=1#herramientas`;
     },
   }));

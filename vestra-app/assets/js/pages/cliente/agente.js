@@ -376,7 +376,9 @@ Vestra.page(async () => {
       (data.actions || []).forEach((a) => sandbox.push({ system: true, text: `${a.ok ? '✓' : '⚠'} ${a.label}` }));
       sandbox.push({ text: data.reply, bot: true });
     } catch (err) {
-      sandbox.push({ system: true, text: err.message || 'No se pudo obtener respuesta.' });
+      let msg = err.message || 'No se pudo obtener respuesta.';
+      if (/Agente no encontrado/i.test(msg)) msg = 'Este agente no está guardado (o se eliminó). Vuelve a Agentes de IA, recarga con Ctrl+Shift+R y ábrelo o créalo de nuevo.';
+      sandbox.push({ system: true, text: msg });
     } finally {
       const i = sandbox.findIndex((m) => m.typing); if (i >= 0) sandbox.splice(i, 1);
       sandboxBusy = false; renderPreview(); scroll();
