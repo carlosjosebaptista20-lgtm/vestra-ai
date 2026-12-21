@@ -828,7 +828,10 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
 
   // ---- ¿Responde el agente?
   if (!token || channel.status !== 'connected' || conv.status !== 'ai' || !agent || !key || org.status === 'suspended' || usable === false) return;
-  typing(channel, token, who.id, mid);
+  // Cliente con nombre de usuario de WhatsApp: si ya tenemos su teléfono (lo dio al agente o está en el CRM) se le
+  // responde a su número; si no, a su identificador de usuario. El número de prueba de Meta solo admite números.
+  const dest = who.kind === 'wa_user' && contact.phone ? contact.phone : who.id;
+  typing(channel, token, dest, mid);
 
   const { data: recent } = await admin.from('messages').select('sender, text').eq('conversation_id', conv.id).order('created_at', { ascending: false }).limit(20);
   const history: Msg[] = (recent || []).reverse().filter((x: any) => x.sender !== 'system')
@@ -848,7 +851,7 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
     return;
   }
   const reply = r.reply.slice(0, 4096);
-  const sent = await sendText(channel, token, who.id, reply);
+  const sent = await sendText(channel, token, dest, reply);
   if (!sent.ok) console.error('send_error', chName, sent.error);
   await admin.from('messages').insert({
     organization_id: orgId, conversation_id: conv.id, sender: 'ai', text: reply,
