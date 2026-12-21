@@ -445,7 +445,7 @@ Vestra.page(async () => {
   $('#delete-agent-btn').addEventListener('click', async () => {
     if (!agent) return;
     if (await UI.confirm({ title: `Eliminar "${agent.name}"`, message: 'El agente dejará de responder y se perderá su configuración. Las conversaciones se conservan.', confirmLabel: 'Eliminar', danger: true })) {
-      try { await A.remove(agent.id); dirty = false; UI.toast('Agente eliminado.'); setTimeout(() => { location.href = 'agentes.html'; }, 500); } catch (err) { UI.error(err); }
+      try { await A.remove(agent.id); dirty = false; UI.toast('Agente eliminado.'); const db = V.services._db(); if (db.flush) await db.flush(); location.href = 'agentes.html'; } catch (err) { UI.error(err); }
     }
   });
 

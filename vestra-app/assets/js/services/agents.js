@@ -95,7 +95,8 @@
       if (Object.keys(errors).length) { const e = new V.ServiceError('Revisa los campos marcados.', 'validation'); e.fields = errors; throw e; }
       const payload = {
         name: data.name.trim(), objective: data.objective, channel_id: data.channel_id || null, tone: data.tone,
-        temperature: Number(data.temperature), system_prompt: data.system_prompt || '', welcome: data.welcome || '',
+        // Sin temperatura (p. ej. la creación rápida) se usa 0.3; nunca se envía vacía a la base de datos
+        temperature: Number.isFinite(Number(data.temperature)) && data.temperature !== '' && data.temperature != null ? Number(data.temperature) : 0.3, system_prompt: data.system_prompt || '', welcome: data.welcome || '',
         document_ids: data.document_ids || [], rules: data.rules || {}, icon: data.icon || 'bot',
         tagline: data.tagline || `Tono ${String(data.tone || '').toLowerCase()}`, description: data.description || '',
         type: TYPES[data.type] ? data.type : 'personalizado',

@@ -96,6 +96,9 @@ Vestra.page(async () => {
     onSubmit: async (v) => {
       const t = A.TYPES[v.type] || A.TYPES.personalizado;
       const rec = await A.save({ ...v, objective: t.objective, tools: t.tools, system_prompt: t.prompt, icon: t.icon });
+      // Esperar a que la base de datos guarde el agente antes de abrir su ficha (si no, la ficha no lo encuentra)
+      const db = V.services._db();
+      if (db.flush) await db.flush();
       location.href = `agente.html?id=${encodeURIComponent(rec.id)}&nuevo=1#herramientas`;
     },
   }));
