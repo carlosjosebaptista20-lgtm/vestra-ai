@@ -1,9 +1,11 @@
-/* Panel del cliente — Estadísticas y consumo (cifras estimadas hasta conectar la medición real) */
+/* Panel del cliente — Estadísticas y consumo: mensajes, conversaciones y resolución reales de la empresa.
+ * Tokens y horas ahorradas son estimaciones (así se indica en cada tarjeta). */
 Vestra.page(async () => {
   const V = Vestra; const U = V.utils; const UI = V.ui; const $ = U.$; const C = UI.C; const esc = U.esc; const f = U.fmt;
   let period = '30d'; let stats = null;
   const settings = V.services._db().getObject('settings');
-  const model = settings.ai_default_model ? `${settings.ai_default_model}${V.integrations.status('ai') === 'connected' ? '' : ' (sin conectar)'}` : 'Sin asignar';
+  // El modelo lo decide el servidor (agent-chat); aquí solo se muestra el configurado por el administrador
+  const model = settings.ai_default_model || 'IA de Vestra';
 
   const table = new V.DataTable({
     tbody: '#agents-tbody', pageSize: 10,
@@ -21,12 +23,12 @@ Vestra.page(async () => {
     stats = await V.services.analytics.client(period);
     const k = stats.kpis;
     const sub = await V.services.subscriptions.current();
-    const d = UI.deltaBadge(k.conversationsDelta);
+    const d = UI.deltaBadge(k.messagesDelta);
     $('#kpis').innerHTML = [
       UI.kpiCard({ label: 'Mensajes procesados', value: f.num(k.messages), icon: 'message-square', badge: d.text, badgeTone: d.tone, note: 'Entrantes + respuestas del periodo' }),
       UI.kpiCard({ label: 'Tokens consumidos (est.)', value: f.compact(k.tokens), icon: 'cpu', note: `${V.services.COST.tokensPerMessage} tokens medios por mensaje` }),
       UI.kpiCard({ label: 'Resolución IA', value: f.pct(k.resolution), icon: 'check-circle-2', badge: UI.deltaBadge(k.resolutionDelta, { suffix: ' pts' }).text, badgeTone: UI.deltaBadge(k.resolutionDelta).tone, note: `${f.num(k.aiClosed)} conversaciones cerradas por IA` }),
-      UI.kpiCard({ label: 'Horas de equipo ahorradas', value: f.num(k.savedHours), icon: 'clock', iconTone: 'tertiary', note: `≈ ${f.eur(k.savedEur)} a 15 €/h (estimación)` }),
+      UI.kpiCard({ label: 'Horas de equipo ahorradas', value: f.dec(k.savedHours), icon: 'clock', iconTone: 'tertiary', note: `≈ ${f.eur(k.savedEur)} a 15 €/h (estimación: 1,5 min por respuesta)` }),
     ].join('');
     const p = V.chart.palette();
     V.chart.line($('#chart'), {
@@ -38,12 +40,14 @@ Vestra.page(async () => {
     });
     const u = sub.usage;
     $('#quotas').innerHTML = [
-      UI.progress('Mensajes WhatsApp', u.messages, u.messageLimit),
+      UI.progress('Mensajes del mes', u.messages, u.messageLimit),
       UI.progress('Agentes activos', u.activeAgents, u.agentLimit),
-      UI.progress('Líneas de WhatsApp', u.lines, u.lineLimit),
+      UI.progress('Canales', u.lines, u.lineLimit),
       UI.progress('Almacenamiento de documentos', u.storage, u.storageLimit, undefined, f.bytes),
     ].join('');
-    $('#renewal-note').textContent = sub.org.renews_at ? `Plan ${sub.plan.name} · Renovación el ${f.date(sub.org.renews_at)}` : `Plan ${sub.plan.name}`;
+    const o = sub.org;
+    $('#renewal-note').textContent = o.status === 'trial' && o.trial_ends_at ? `Plan ${sub.plan.name} · Prueba gratis hasta el ${f.date(o.trial_ends_at)}`
+      : o.renews_at ? `Plan ${sub.plan.name} · Renovación el ${f.date(o.renews_at)}` : `Plan ${sub.plan.name}`;
     $('#autorecharge').textContent = sub.org.addon_mrr ? `Paquete extra contratado · ${f.eur(sub.org.addon_mrr)}/mes` : 'Sin paquetes extra contratados';
     table.setRows([...stats.agents].sort((a, b) => (b.messages || 0) - (a.messages || 0)));
     UI.icons();
@@ -59,7 +63,7 @@ Vestra.page(async () => {
       { label: 'Derivadas', key: 'handoff' }, { label: 'Mensajes entrantes', key: 'incoming' }, { label: 'Respuestas IA', key: 'responses' },
     ]);
     U.download(`estadisticas-${period}-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8');
-    UI.toast('Informe exportado (cifras estimadas).');
+    UI.toast('Informe exportado.');
   });
 
   await render();

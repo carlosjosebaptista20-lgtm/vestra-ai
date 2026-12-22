@@ -85,12 +85,31 @@
 
   /* ---------------- Carga inicial (filtrada por RLS) ---------------- */
   async function q(promise) { const { data, error } = await promise; if (error) throw error; return data || []; }
+  // Los 5000 mensajes MÁS RECIENTES (en orden cronológico): con más historial, lo nuevo nunca se queda fuera
+  const recentMessages = (c) => q(c.from('messages').select('*').order('created_at', { ascending: false }).limit(5000)).then((r) => r.reverse());
+  const monthStart = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString(); };
+
+  /** Métricas reales por agente a partir de sus conversaciones y mensajes */
+  function agentStats(agentId, conversations, msgsByConv, since) {
+    const convs = conversations.filter((cv) => cv.agent_id === agentId);
+    let messages = 0; const lat = [];
+    convs.forEach((cv) => (msgsByConv[cv.id] || []).forEach((m) => {
+      if ((m.from === 'contact' || m.from === 'ai') && m.at >= since) messages += 1;
+      if (m.from === 'ai' && m.latency) lat.push(m.latency);
+    }));
+    const closedByAI = convs.filter((cv) => cv.status === 'ai' || cv.status === 'resolved').length;
+    return {
+      chats: convs.length, messages,
+      resolution: convs.length ? (closedByAI / convs.length) * 100 : null,
+      latency: lat.length ? lat.reduce((a, b) => a + b, 0) / lat.length : null,
+    };
+  }
 
   async function loadAll(session) {
     const c = sb();
     const isAdmin = session.role === 'platform_admin';
     const [plans, organizations, channels, agents, agentDocs, documents, contacts, conversations, messages, automations,
-      payments, events, tickets, audit, notifications, apiKeys, members, profiles, admins, settingsRows, integrations, appointments, outbox] = await Promise.all([
+      payments, events, tickets, audit, notifications, apiKeys, members, profiles, admins, settingsRows, integrations, appointments, outbox, usage] = await Promise.all([
       q(c.from('plans').select('*').order('price')),
       q(c.from('organizations').select('*').order('created_at')),
       q(c.from('channels').select('*')),
@@ -99,7 +118,7 @@
       q(c.from('documents').select('*').order('created_at', { ascending: false })),
       q(c.from('contacts').select('*').order('created_at', { ascending: false })),
       q(c.from('conversations').select('*')),
-      q(c.from('messages').select('*').order('created_at').limit(5000)),
+      recentMessages(c),
       q(c.from('automations').select('*')),
       q(c.from('payments').select('*')),
       q(c.from('subscription_events').select('*').order('created_at', { ascending: false }).limit(500)),
@@ -116,7 +135,10 @@
       q(c.from('appointments').select('*').gte('starts_at', new Date(Date.now() - 60 * 86400000).toISOString()).order('starts_at').limit(5000)),
       // Avisos y recordatorios (solo lectura: los escriben los disparadores de la base de datos)
       q(c.from('message_outbox').select('id, organization_id, appointment_id, contact_id, kind, recipient, send_at, status, error, sent_at').order('send_at', { ascending: false }).limit(1000)),
+      // Uso real del mes (entrantes + respuestas IA) por empresa; es lo que cuenta para el límite del plan
+      q(c.rpc('message_usage', { p_since: monthStart() })).catch(() => []),
     ]);
+    const usageByOrg = Object.fromEntries(usage.map((u) => [u.organization_id, u]));
     const prof = Object.fromEntries(profiles.map((p) => [p.id, p]));
     const msgsByConv = {};
     knownMsgIds.clear();
@@ -126,10 +148,11 @@
       plans: plans.map((r) => fromRow('plans', r)),
       organizations: organizations.map((r) => {
         const mine = integrations.filter((i) => i.organization_id === r.id);
-        return { ...fromRow('organizations', r), integrations: Object.fromEntries(mine.map((i) => [i.provider, i.status])), integration_settings: Object.fromEntries(mine.map((i) => [i.provider, i.settings || {}])) };
+        const u = usageByOrg[r.id];
+        return { ...fromRow('organizations', r), month_messages: u ? Number(u.messages) : 0, month_ai_messages: u ? Number(u.ai_messages) : 0, integrations: Object.fromEntries(mine.map((i) => [i.provider, i.status])), integration_settings: Object.fromEntries(mine.map((i) => [i.provider, i.settings || {}])) };
       }),
       channels: channels.map((r) => fromRow('channels', r)),
-      agents: agents.map((r) => ({ ...fromRow('agents', r), document_ids: agentDocs.filter((d) => d.agent_id === r.id).map((d) => d.document_id) })),
+      agents: agents.map((r) => ({ ...fromRow('agents', r), ...agentStats(r.id, conversations, msgsByConv, monthStart()), document_ids: agentDocs.filter((d) => d.agent_id === r.id).map((d) => d.document_id) })),
       documents: documents.map((r) => fromRow('documents', r)),
       contacts: contacts.map((r) => fromRow('contacts', r)),
       appointments: appointments.map((r) => fromRow('appointments', r)),
@@ -334,7 +357,7 @@
       const c = sb();
       const [conversations, messages, contacts, channels] = await Promise.all([
         q(c.from('conversations').select('*')),
-        q(c.from('messages').select('*').order('created_at').limit(5000)),
+        recentMessages(c),
         q(c.from('contacts').select('*').order('created_at', { ascending: false })),
         q(c.from('channels').select('*')),
       ]);

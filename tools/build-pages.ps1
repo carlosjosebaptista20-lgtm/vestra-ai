@@ -191,6 +191,8 @@ $h = Add-Attr $h '>En línea</span>' 'span' 'id="ops-badge"'
 $h = Rep $h 'href="#conocimiento"' 'href="conocimiento.html" id="kb-shortcut"'
 $h = Add-Attr $h '>Ver todas</span>' 'button' 'data-href="cliente/conversaciones.html"'
 $h = Empty-El $h '<tbody' 'recent-tbody'
+$h = Rep $h 'tus agentes de WhatsApp, la resolución' 'tus agentes, la resolución'
+$h = Rep $h 'atendidas por tus agentes de WhatsApp' 'atendidas por tus agentes'
 Save 'cliente\dashboard.html' 'Dashboard' 'cliente' 'dashboard' $h 'cliente/dashboard.js'
 
 # Agentes de IA
@@ -223,7 +225,8 @@ $h = Add-Attr $h 'placeholder="Escribe un mensaje de prueba..."' 'input' 'id="sa
 $h = Add-Attr $h 'aria-label="Enviar prueba"' 'button' 'id="sandbox-send"'
 $h = Add-Attr $h 'WhatsApp · Vista previa' 'span' 'id="preview-sub"'
 $h = Add-Attr $h 'gpt-4o-mini / claude' 'span' 'id="summary-model"'
-$h = Rep $h '>Webhook n8n</span>' '>Automatizaciones</span>'
+$h = Rep $h '>Webhook n8n</span>' '>Canal</span>'
+$h = Rep $h '>Número de WhatsApp Business</span>' '>Canal (WhatsApp, Messenger o Instagram)</span>'
 $h = Add-Attr $h '>Conectado</span>' 'span' 'id="summary-webhook"'
 Save 'cliente\agente.html' 'Configurar agente' 'cliente' 'agente' $h 'cliente/agente.js'
 
@@ -253,6 +256,7 @@ $h = Add-Attr $h 'placeholder="Buscar por nombre o servicio..."' 'input' 'id="co
 $h = Empty-El $h '<div class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded' 'stage-filters'
 $h = Rep $h 'text-right">Valor est.</th>' 'text-right" data-sort="value">Valor est.</th>'
 $h = Empty-El $h '<tbody' 'contacts-tbody'
+$h = Rep $h 'cualificados automáticamente por tus agentes de WhatsApp,' 'cualificados automáticamente por tus agentes,'
 Save 'cliente\contactos.html' 'Contactos y leads' 'cliente' 'contactos' $h 'cliente/contactos.js'
 
 # Agenda de citas (pantalla nueva con los mismos componentes del diseño)
@@ -315,6 +319,7 @@ $h = Add-Attr $h '>Auto-recarga desactivada</span>' 'span' 'id="autorecharge"'
 $h = Rep $h 'href="#facturacion"' 'href="facturacion.html"'
 $h = Rep $h '<div class="flex flex-wrap items-center gap-gutter-md shrink-0">' ('<div class="flex flex-wrap items-center gap-gutter-md shrink-0">' + (Btn 'export-report' 'download' 'Exportar CSV' $false))
 $h = Empty-El $h '<tbody' 'agents-tbody'
+$h = Rep $h 'por cada agente de WhatsApp.' 'por cada agente.'
 Save 'cliente\estadisticas.html' 'Estadísticas y consumo' 'cliente' 'estadisticas' $h 'cliente/estadisticas.js'
 
 # Plan y facturación

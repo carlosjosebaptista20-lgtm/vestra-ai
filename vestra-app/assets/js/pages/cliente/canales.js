@@ -40,6 +40,7 @@ Vestra.page(async () => {
     const sub = await V.services.subscriptions.current();
     limit = sub.usage.lineLimit;
     render();
+    renderHelp();
   }
 
   async function add() {
@@ -154,9 +155,33 @@ Vestra.page(async () => {
   });
   $('#connect-btn').addEventListener('click', add);
 
-  $('#integration-card').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">${UI.integrationCard('whatsapp')}
+  // Estado real de los canales de la empresa (no el registro técnico de integraciones)
+  function renderSummary() {
+    const live = list.filter((c) => c.status === 'connected');
+    const byType = Object.keys(CH.TYPES).map((k) => {
+      const all = list.filter((c) => (c.type || 'whatsapp') === k);
+      if (!all.length) return '';
+      const on = all.filter((c) => c.status === 'connected').length;
+      return `<li class="flex items-center justify-between gap-gutter-sm"><span class="${C.text} font-body text-body-sm">${U.esc(CH.TYPES[k].label)}</span><span class="font-mono text-mono-sm ${on ? 'text-success-text' : C.muted}">${on} / ${all.length} conectados</span></li>`;
+    }).join('');
+    return `<article class="h-full ${C.card} p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded bg-light-surface-subtle dark:bg-dark-surface-subtle flex items-center justify-center ${C.muted}"><i data-lucide="plug" class="w-4 h-4 stroke-[1.75]"></i></span>
+          <span class="font-title text-title-sm ${C.text}">Estado de tus canales</span></span>
+          ${UI.statusBadge(V.integrations.STATUS, live.length ? 'connected' : 'not_connected')}
+        </header>
+        ${byType ? `<ul class="flex flex-col gap-1">${byType}</ul>` : `<p class="${C.hint}">Aún no tienes canales. Pulsa «Añadir canal» para empezar.</p>`}
+      </div>
+      <footer class="pt-gutter-sm border-t border-light-outline dark:border-dark-outline"><span class="font-mono text-mono-sm ${C.muted}">${list.length} / ${limit ?? '∞'} canales de tu plan</span></footer>
+    </article>`;
+  }
+  function renderHelp() {
+    $('#integration-card').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">${renderSummary()}
     <article class="h-full ${C.card} p-gutter-lg flex flex-col gap-gutter-sm"><h3 class="font-title text-title-sm ${C.text}">Cómo conectar tus canales</h3>
-    <ol class="list-decimal pl-5 flex flex-col gap-1 ${C.hint}"><li>Añade el canal: tu número de WhatsApp Business, tu página de Facebook (Messenger) o tu cuenta de Instagram.</li><li>Menú ⋯ → «Conectar con Meta». WhatsApp: Phone number ID, WABA ID y token. Messenger e Instagram: el ID de la página de Facebook y su token.</li><li>En la ficha del agente, asígnale este canal y actívalo.</li><li>Listo: cada mensaje que llegue lo responde tu agente, y lo ves en Conversaciones.</li></ol></article></div>`;
+    <ol class="list-decimal pl-5 flex flex-col gap-1 ${C.hint}"><li>Añade el canal: tu número de WhatsApp Business, tu página de Facebook (Messenger) o tu cuenta de Instagram.</li><li>Menú ⋯ → «Conectar con Meta». WhatsApp: Phone number ID, WABA ID y token. Messenger: el ID de la página de Facebook y su token. Instagram: el token de tu cuenta (sin página).</li><li>Menú ⋯ → «Configurar»: elige el agente que responde por ese canal y actívalo.</li><li>Listo: cada mensaje que llegue lo responde tu agente, y lo ves en Conversaciones.</li></ol></article></div>`;
+    UI.icons();
+  }
 
   await load();
 });

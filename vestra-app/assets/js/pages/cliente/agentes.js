@@ -85,12 +85,12 @@ Vestra.page(async () => {
   // Creación rápida: crea el borrador y abre la configuración completa
   $('#open-create-modal').addEventListener('click', () => UI.modal({
     title: 'Crear nuevo agente de IA',
-    description: 'Define el rol inicial y el canal de WhatsApp. Podrás completar la personalidad y el conocimiento a continuación.',
+    description: 'Define el rol inicial y el canal (WhatsApp, Messenger o Instagram). Podrás completar la personalidad y el conocimiento a continuación.',
     submitLabel: 'Crear y configurar',
     fields: [
       { name: 'type', label: 'Tipo de agente', type: 'select', options: Object.entries(A.TYPES).map(([k, t]) => ({ value: k, label: `${t.label} — ${t.description}` })) },
       { name: 'name', label: 'Nombre del agente', placeholder: 'Ej. Asistente de Implantes', required: true },
-      { name: 'channel_id', label: 'Canal de WhatsApp', type: 'select', options: [{ value: '', label: 'Asignar más tarde' }, ...channels.map((c) => ({ value: c.id, label: `${c.number} (${c.label})` }))] },
+      { name: 'channel_id', label: 'Canal', type: 'select', options: [{ value: '', label: 'Asignar más tarde' }, ...channels.map((c) => ({ value: c.id, label: `${V.services.channels.typeOf(c).label} · ${c.number} (${c.label})` }))] },
       { name: 'tone', label: 'Tono de personalidad', type: 'select', options: A.TONES },
     ],
     onSubmit: async (v) => {

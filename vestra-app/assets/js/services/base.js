@@ -63,7 +63,8 @@
     const plan = plans.find((p) => p.id === org.plan_id) || plans[0];
     const agents = db().all('agents').filter((a) => a.organization_id === org.id);
     const channels = db().all('channels').filter((c) => c.organization_id === org.id);
-    const messages = agents.reduce((s, a) => s + (a.messages || 0), 0);
+    // Mensajes reales del mes (entrantes + respuestas IA), contados en el servidor: es lo que mide el límite del plan
+    const messages = org.month_messages != null ? org.month_messages : agents.reduce((s, a) => s + (a.messages || 0), 0);
     const billable = org.status === 'active' || org.status === 'review';
     // Precio especial del admin maestro (0 = gratis); si no hay, el precio del plan
     const special = org.price_override != null && org.price_override !== '';

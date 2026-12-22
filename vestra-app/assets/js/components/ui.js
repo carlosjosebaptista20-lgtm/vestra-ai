@@ -66,6 +66,7 @@
       </article>`;
     },
     deltaBadge(n, { suffix = '%', invert = false, digits = 1 } = {}) {
+      if (n === null || n === undefined || !Number.isFinite(Number(n))) return { text: '', tone: 'primary' }; // sin periodo previo con qué comparar
       const good = invert ? n <= 0 : n >= 0;
       return { text: `${n >= 0 ? '+' : ''}${Number(n).toFixed(digits)}${suffix}`, tone: good ? 'success' : 'error' };
     },

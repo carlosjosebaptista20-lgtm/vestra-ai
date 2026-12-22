@@ -828,6 +828,19 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
 
   // ---- ¿Responde el agente?
   if (!token || channel.status !== 'connected' || conv.status !== 'ai' || !agent || !key || org.status === 'suspended' || usable === false) return;
+
+  // Límite mensual de mensajes del plan: al llegar al tope, el agente deja de responder y la conversación pasa
+  // al equipo (que puede contestar a mano). Se avisa al negocio una vez al mes.
+  const { data: quota } = await admin.rpc('org_message_quota', { p_org: orgId });
+  if (quota && Number(quota.limit) > 0 && Number(quota.used) > Number(quota.limit)) {
+    await admin.from('conversations').update({ status: 'handoff', updated_at: new Date().toISOString() }).eq('id', conv.id);
+    const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString();
+    const title = 'Límite de mensajes del plan alcanzado';
+    const { data: told } = await admin.from('notifications').select('id').eq('organization_id', orgId).eq('title', title).gte('created_at', monthStart).limit(1).maybeSingle();
+    if (!told) await admin.from('notifications').insert({ scope: 'org', organization_id: orgId, tone: 'warning', title, body: `Has usado ${quota.used} de ${quota.limit} mensajes este mes. Tus agentes no responderán hasta el próximo mes o hasta que amplíes el plan; puedes contestar tú desde Conversaciones.`, href: 'cliente/facturacion.html' });
+    return;
+  }
+
   // Cliente con nombre de usuario de WhatsApp: si ya tenemos su teléfono (lo dio al agente o está en el CRM) se le
   // responde a su número; si no, a su identificador de usuario. El número de prueba de Meta solo admite números.
   const dest = who.kind === 'wa_user' && contact.phone ? contact.phone : who.id;

@@ -15,10 +15,10 @@
         { key: 'citas', label: 'Agenda de citas', icon: 'calendar-days', href: 'cliente/citas.html' },
         { key: 'contactos', label: 'Contactos y Leads', icon: 'users', href: 'cliente/contactos.html' },
       ] },
-      { group: 'Conocimiento y Flujos', items: [
+      // Automatizaciones se quitó del menú (la página sigue existiendo, sin enlace)
+      { group: 'Conocimiento y Canales', items: [
         { key: 'conocimiento', label: 'Base de conocimiento', icon: 'book-open', href: 'cliente/conocimiento.html' },
-        { key: 'automatizaciones', label: 'Automatizaciones', icon: 'workflow', href: 'cliente/automatizaciones.html' },
-        { key: 'canales', label: 'Canales WhatsApp', icon: 'plug', href: 'cliente/canales.html' },
+        { key: 'canales', label: 'Canales', icon: 'plug', href: 'cliente/canales.html' },
       ] },
       { group: 'Analítica y Cuenta', items: [
         { key: 'estadisticas', label: 'Estadísticas y Consumo', icon: 'bar-chart-3', href: 'cliente/estadisticas.html' },
@@ -362,6 +362,7 @@
         if (!s) return;
         await fn({ session: s, panel: document.body.dataset.panel });
         UI().icons();
+        if (window.performance && performance.mark) performance.mark('vestra:ready'); // tiempo de carga medible
       } catch (e) { console.error(e); UI().error(e); }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();

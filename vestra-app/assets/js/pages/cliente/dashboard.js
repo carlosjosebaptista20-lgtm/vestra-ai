@@ -17,7 +17,7 @@ Vestra.page(async () => {
       UI.kpiCard({ label: 'Conversaciones totales', value: f.num(k.conversations), icon: 'messages-square', badge: d1.text, badgeTone: d1.tone, note: `Respecto a los ${label} anteriores` }),
       UI.kpiCard({ label: 'Resolución autónoma IA', value: f.pct(k.resolution), icon: 'cpu', badge: d2.text, badgeTone: d2.tone, note: `${f.num(k.aiClosed)} cerradas sin agente humano` }),
       UI.kpiCard({ label: 'Primera respuesta', value: k.firstResponse ? `${f.dec(k.firstResponse)} s` : '—', icon: 'zap', iconTone: 'tertiary', note: 'Latencia media de los agentes' }),
-      UI.kpiCard({ label: 'Leads cualificados', value: f.num(k.leads), icon: 'user-check', badge: d4.text, badgeTone: d4.tone, note: 'Estimados a partir de las conversaciones' }),
+      UI.kpiCard({ label: 'Leads cualificados', value: f.num(k.leads), icon: 'user-check', badge: d4.text, badgeTone: d4.tone, note: 'Contactos nuevos del periodo' }),
     ].join('');
     V.chart.line($('#chart'), {
       labels: s.labels,
@@ -34,24 +34,24 @@ Vestra.page(async () => {
   async function renderStatus() {
     const sub = await S.subscriptions.current();
     const channels = await S.channels.list();
-    const flows = await S.automations.list();
     const docs = await S.knowledge.list();
-    const wa = V.integrations.status('whatsapp');
-    const waConnected = wa === 'connected';
+    // Estado real: hay al menos un canal (WhatsApp, Messenger o Instagram) conectado
+    const live = channels.filter((c) => c.status === 'connected');
+    const waConnected = live.length > 0;
+    const wa = waConnected ? 'connected' : 'not_connected';
     const pct = sub.usage.messageLimit ? Math.round((sub.usage.messages / sub.usage.messageLimit) * 100) : 0;
-    const main = channels[0];
+    const TYPE = { whatsapp: 'WhatsApp', messenger: 'Messenger', instagram: 'Instagram' };
+    const types = [...new Set(live.map((c) => TYPE[c.type] || c.type))].join(', ');
     $('#status-banner').innerHTML = `
       <div class="flex items-center gap-gutter-md">
         <span class="w-2 h-2 rounded-full ${waConnected ? 'bg-verde-estado' : 'bg-warning'} shrink-0" aria-hidden="true"></span>
-        <p class="font-body text-body-sm ${C.text}">${waConnected ? 'WhatsApp Business conectado' : 'WhatsApp Cloud API pendiente de conexión'} · ${channels.length} ${channels.length === 1 ? 'línea registrada' : 'líneas registradas'}${main ? ` (<span class="font-mono text-mono-sm ${C.muted}">${U.esc(main.number)}</span>)` : ''}.
+        <p class="font-body text-body-sm ${C.text}">${waConnected ? `${live.length === 1 ? '1 canal conectado' : `${live.length} canales conectados`} (${U.esc(types)})` : 'Ningún canal conectado todavía'} · ${channels.length} ${channels.length === 1 ? 'canal registrado' : 'canales registrados'}.
         ${V.session.can('canales') ? `<a href="canales.html" class="${C.btnLink}">Ver canales</a>` : ''}</p>
       </div>
       <span class="font-mono text-mono-sm ${C.muted} shrink-0 tabular-nums">Consumo mensual: ${pct}% de ${f.num(sub.usage.messageLimit)} msgs</span>`;
-    const enabled = flows.filter((x) => x.enabled).length;
     const row = (label, value, tone = '') => `<div class="py-gutter-sm flex items-center justify-between gap-gutter-sm"><span class="font-body text-body-sm ${C.text}">${label}</span><span class="font-mono text-mono-sm ${tone || C.muted} tabular-nums">${value}</span></div>`;
     $('#ops-status').innerHTML = [
-      row('WhatsApp Cloud API', V.integrations.STATUS[wa].label, waConnected ? 'text-success-text' : 'text-warning'),
-      row('Automatizaciones', `${enabled} habilitadas · ${V.integrations.STATUS[V.integrations.status('webhooks')].label.toLowerCase()}`),
+      row('Canales', `${live.length} / ${channels.length} · ${V.integrations.STATUS[wa].label.toLowerCase()}`, waConnected ? 'text-success-text' : 'text-warning'),
       row('Base de conocimiento', `${docs.length} archivos`),
       row('Agentes activos', `${sub.usage.activeAgents} / ${sub.usage.agentLimit ?? '∞'}`),
     ].join('');

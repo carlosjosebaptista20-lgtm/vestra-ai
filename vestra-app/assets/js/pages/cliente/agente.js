@@ -348,11 +348,17 @@ Vestra.page(async () => {
 
   const ai = V.integrations.status('ai');
   $('#summary-model').textContent = settings.ai_default_model ? `${settings.ai_default_model}${ai === 'connected' ? '' : ' · sin conectar'}` : 'Sin asignar · se define en el backend';
-  const nConn = V.integrations.status('webhooks') === 'connected';
-  const flows = (await V.services.automations.list()).filter((f) => f.enabled).length;
+  // Resumen: canal asignado y su estado (Automatizaciones ya no está en el menú)
   const wh = $('#summary-webhook');
-  wh.textContent = nConn ? `${flows} activas` : `${flows} habilitadas · sin conectar`;
-  wh.className = `font-mono text-mono-sm ${nConn ? 'text-success-text' : 'text-warning'}`;
+  if (wh.previousElementSibling) wh.previousElementSibling.textContent = 'Canal';
+  const showChannel = () => {
+    const ch = channels.find((c) => c.id === els.channel.value);
+    const on = ch && ch.status === 'connected';
+    wh.textContent = ch ? `${V.services.channels.typeOf(ch).label} · ${on ? 'conectado' : 'sin conectar'}` : 'Sin asignar';
+    wh.className = `font-mono text-mono-sm ${on ? 'text-success-text' : 'text-warning'}`;
+  };
+  showChannel();
+  els.channel.addEventListener('change', showChannel);
 
   // La vista previa conversa con la IA real (misma Edge Function que "Probar agente")
   $('#summary-model').textContent = 'IA real (servidor)';
@@ -428,10 +434,13 @@ Vestra.page(async () => {
       agent = rec; dirty = false;
       if (isNew) history.replaceState(null, '', `agente.html?id=${encodeURIComponent(rec.id)}`);
       header();
-      const wa = V.integrations.status('whatsapp') === 'connected';
+      // Estado real del canal asignado (no el registro genérico de integraciones)
+      const ch = channels.find((c) => c.id === rec.channel_id);
+      const live = ch && ch.status === 'connected';
       $('#save-banner-text').textContent = activate
-        ? (wa ? 'Agente guardado y activado en el canal de WhatsApp seleccionado.' : 'Agente guardado y marcado como activo. Empezará a responder cuando WhatsApp Cloud API esté conectado.')
-        : (wasActive ? 'Cambios guardados. El agente queda en pausa.' : 'Borrador guardado. Actívalo cuando tenga un número asignado.');
+        ? (live ? `Agente guardado y activado: ya responde en ${V.services.channels.typeOf(ch).label} (${ch.number}).` : 'Agente guardado y marcado como activo. Empezará a responder cuando su canal esté conectado (Canales → Conectar).')
+        : (wasActive ? 'Cambios guardados. El agente queda en pausa.' : 'Borrador guardado. Actívalo cuando tenga un canal asignado.');
+      showChannel();
       $('#save-banner').hidden = false;
       $('#save-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       UI.icons();
@@ -451,7 +460,7 @@ Vestra.page(async () => {
     }
   });
 
-  fill(agent); header(); setTone(tone); tempLabel(); renderDocs(); renderPreview();
+  fill(agent); header(); setTone(tone); tempLabel(); renderDocs(); renderPreview(); showChannel();
   renderType(); renderTools(); renderServices(); renderHours();
   if (U.qs('nuevo')) UI.toast('Borrador creado. Completa la personalidad y el conocimiento.', 'info');
   if (['#personalidad', '#herramientas'].includes(location.hash)) setTimeout(() => $(location.hash).scrollIntoView({ behavior: 'smooth' }), 100);

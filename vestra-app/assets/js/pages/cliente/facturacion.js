@@ -26,7 +26,7 @@ Vestra.page(async () => {
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-base pt-gutter-base border-t border-light-outline dark:border-dark-outline">
         ${item(org.status === 'trial' ? 'Fin de la prueba' : 'Próxima renovación', f.date(org.status === 'trial' ? org.trial_ends_at : org.renews_at))}
-        ${item('Líneas WhatsApp', `${usage.lines} / ${usage.lineLimit}`)}
+        ${item('Canales', `${usage.lines} / ${usage.lineLimit}`)}
         ${item('Soporte', plan.support || (plan.id === 'pro' ? 'Email · 24 h' : plan.id === 'enterprise' ? 'Dedicado · SLA < 1 h' : 'Prioritario · SLA < 2 h'), false)}
       </div>`;
     const pm = org.payment_method;
@@ -35,7 +35,7 @@ Vestra.page(async () => {
     $('#billing-nif').textContent = org.tax_id ? `NIF: ${org.tax_id}` : 'NIF sin configurar';
     $('#usage-card').innerHTML = `<article class="lg:col-span-3 ${C.card} p-gutter-lg flex flex-col gap-gutter-base">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm"><h2 class="font-headline text-headline-md ${C.text}">Uso del ciclo actual</h2>${V.session.can('estadisticas') ? `<a href="estadisticas.html" class="${C.btnLink}">Ver estadísticas</a>` : ''}</div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">${UI.progress('Mensajes WhatsApp', usage.messages, usage.messageLimit)}${UI.progress('Agentes activos', usage.activeAgents, usage.agentLimit)}${UI.progress('Almacenamiento', usage.storage, usage.storageLimit, undefined, f.bytes)}</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">${UI.progress('Mensajes del mes', usage.messages, usage.messageLimit)}${UI.progress('Agentes activos', usage.activeAgents, usage.agentLimit)}${UI.progress('Almacenamiento', usage.storage, usage.storageLimit, undefined, f.bytes)}</div>
     </article>`;
   }
 
