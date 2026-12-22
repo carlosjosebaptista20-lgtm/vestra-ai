@@ -21,6 +21,9 @@ window.Vestra = window.Vestra || {};
     locale: 'es-ES',
     currency: 'EUR',
     pageSize: 8,
+    // Datos públicos de las páginas legales (privacidad.html, condiciones.html, eliminar-datos.html).
+    // Rellénalos antes de publicar: Meta y los clientes los verán.
+    legal: { owner: '', email: '', updated: '2026-12-21' },
     root,
   };
 

@@ -1607,5 +1607,8 @@ Vestra.i18n.add('tr',
     "Esa persona no es administradora.": "Bu kişi yönetici değil.",
     "Esa persona ya ha iniciado sesión: entra con su propia contraseña (o usa «¿Olvidaste tu contraseña?»).": "Bu kişi zaten giriş yaptı: kendi şifresini kullanır (veya «Şifrenizi mi unuttunuz?»).",
     "Rol no válido.": "Geçersiz rol.",
-    "Elige un rol.": "Bir rol seçin."
+    "Elige un rol.": "Bir rol seçin.",
+    "Privacidad": "Gizlilik",
+    "Condiciones": "Koşullar",
+    "Eliminación de datos": "Veri silme"
   });

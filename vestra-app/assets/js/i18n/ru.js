@@ -1607,5 +1607,8 @@ Vestra.i18n.add('ru',
     "Esa persona no es administradora.": "Этот человек не администратор.",
     "Esa persona ya ha iniciado sesión: entra con su propia contraseña (o usa «¿Olvidaste tu contraseña?»).": "Этот человек уже входил: он входит со своим паролем (или через «Забыли пароль?»).",
     "Rol no válido.": "Недопустимая роль.",
-    "Elige un rol.": "Выберите роль."
+    "Elige un rol.": "Выберите роль.",
+    "Privacidad": "Конфиденциальность",
+    "Condiciones": "Условия",
+    "Eliminación de datos": "Удаление данных"
   });

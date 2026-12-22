@@ -1607,5 +1607,8 @@ Vestra.i18n.add('en',
     "Esa persona no es administradora.": "That person isn't an administrator.",
     "Esa persona ya ha iniciado sesión: entra con su propia contraseña (o usa «¿Olvidaste tu contraseña?»).": "That person has already signed in: they use their own password (or “Forgot your password?”).",
     "Rol no válido.": "Invalid role.",
-    "Elige un rol.": "Choose a role."
+    "Elige un rol.": "Choose a role.",
+    "Privacidad": "Privacy",
+    "Condiciones": "Terms",
+    "Eliminación de datos": "Data deletion"
   });

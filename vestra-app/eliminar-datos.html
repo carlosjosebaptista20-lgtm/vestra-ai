@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliminación de datos · Vestra AI</title>
+  <meta name="description" content="Cómo pedir que Vestra AI elimine tus datos y tus conversaciones de WhatsApp, Messenger e Instagram.">
+  <script>try{if(localStorage.getItem('vestra:theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .legal h2 { font-family: Manrope, sans-serif; font-weight: 600; font-size: 1.125rem; margin-top: 2rem; margin-bottom: .5rem; }
+    .legal p, .legal li { font-size: .9375rem; line-height: 1.65; }
+    .legal p + p { margin-top: .75rem; }
+    .legal ul, .legal ol { padding-left: 1.25rem; margin-top: .5rem; display: flex; flex-direction: column; gap: .375rem; }
+    .legal ul { list-style: disc; } .legal ol { list-style: decimal; }
+  </style>
+</head>
+<body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <header class="border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+    <div class="max-w-3xl mx-auto px-gutter-lg py-gutter-base flex items-center justify-between">
+      <a id="home-link" href="index.html" class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary"><i data-lucide="sparkles" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></span>
+        <span class="font-headline text-title-sm">Vestra AI</span>
+      </a>
+      <nav class="flex gap-gutter-base font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <a href="privacidad.html" class="hover:underline">Privacidad</a>
+        <a href="condiciones.html" class="hover:underline">Condiciones</a>
+        <a href="eliminar-datos.html" class="text-light-primary dark:text-dark-primary">Eliminación de datos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-gutter-lg py-gutter-xl">
+    <article class="legal bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-xl shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
+      <h1 class="font-headline text-headline-lg">Eliminación de datos</h1>
+      <p class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Última actualización: <span data-legal="updated"></span></p>
+
+      <p class="mt-gutter-base">Puedes pedir en cualquier momento que eliminemos tus datos. Según tu caso:</p>
+
+      <h2>Si escribiste a un negocio por WhatsApp, Messenger o Instagram</h2>
+      <p>Vestra guarda tus mensajes y tus datos de contacto por cuenta del negocio al que escribiste. Para eliminarlos:</p>
+      <ol>
+        <li>Escribe a <span data-legal="email"></span> con el asunto «Eliminar mis datos».</li>
+        <li>Indica el canal (WhatsApp, Messenger o Instagram), tu número de teléfono o tu nombre de usuario, y el nombre del negocio al que escribiste.</li>
+        <li>Eliminaremos tus conversaciones y tus datos de contacto de ese negocio en un plazo máximo de 30 días y te confirmaremos por email cuando esté hecho.</li>
+      </ol>
+      <p>También puedes pedírselo directamente al negocio al que escribiste.</p>
+
+      <h2>Si conectaste tu cuenta de Facebook o Instagram a Vestra</h2>
+      <ol>
+        <li>Quita el acceso de Vestra AI desde la configuración de Instagram (<em>Configuración → Apps y sitios web</em>) o de Facebook (<em>Configuración y privacidad → Configuración → Integraciones comerciales</em>).</li>
+        <li>Escríbenos a <span data-legal="email"></span> para que eliminemos también los tokens de acceso y los datos asociados que tengamos guardados. Lo haremos en un plazo máximo de 30 días.</li>
+      </ol>
+
+      <h2>Si tienes una cuenta de Vestra</h2>
+      <p>Escríbenos a <span data-legal="email"></span> desde el email de tu cuenta pidiendo el cierre. Eliminaremos tu cuenta, los datos de tu empresa, sus agentes, contactos, citas y conversaciones en un plazo máximo de 30 días, salvo los datos que la ley nos obligue a conservar (por ejemplo, las facturas).</p>
+
+      <p class="mt-gutter-lg">Más información en nuestra <a class="text-light-primary dark:text-dark-primary hover:underline" href="privacidad.html">política de privacidad</a>.</p>
+    </article>
+  </main>
+
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/pages/legal.js"></script>
+</body>
+</html>
