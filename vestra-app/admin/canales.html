@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -26,20 +26,20 @@
               <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Canales e integraciones</span>
             </div>
             <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Canales e integraciones</h1>
-            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">Líneas de WhatsApp registradas por cada organización y estado de las integraciones de la plataforma.</p>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">Canales (WhatsApp, Messenger e Instagram) de cada organización y estado de las integraciones de la plataforma.</p>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-sm shrink-0"></div>
         </header>
         <section id="kpis" aria-label="Indicadores de canales" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch"></section>
         <section aria-label="Integraciones" class="flex flex-col gap-gutter-base"><h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Integraciones de la plataforma</h2><div id="integrations" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch"></div></section>
-        <section aria-label="Líneas de WhatsApp" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] overflow-hidden">
+        <section aria-label="Canales registrados" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg shadow-[0_1px_2px_rgba(17,24,39,0.03)] overflow-hidden">
           <div class="px-gutter-lg py-gutter-base border-b border-light-outline dark:border-dark-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-            <div><h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Líneas de WhatsApp</h2></div>
+            <div><h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Canales registrados</h2></div>
             <div class="flex flex-col sm:flex-row gap-gutter-sm"><div class="w-full sm:max-w-xs relative flex items-center"><span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-muted dark:text-dark-on-surface-muted pointer-events-none flex items-center"><i data-lucide="search" class="w-4 h-4 stroke-[1.75]"></i></span><input id="line-search" type="search" placeholder="Buscar número o empresa..." aria-label="Buscar número o empresa..." class="w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-disabled dark:placeholder:text-dark-on-surface-disabled focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change"></div><div id="line-filters" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline"></div></div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
-              <thead><tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle"><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Número</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Empresa</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Uso</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Agentes</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Estado</th></tr></thead>
+              <thead><tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface-subtle"><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Número o cuenta</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Empresa</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Uso</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Agentes</th><th scope="col" class="py-gutter-md px-gutter-lg font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-right">Estado</th></tr></thead>
               <tbody id="lines-tbody" class="divide-y divide-light-outline dark:divide-dark-outline"></tbody>
             </table>
           </div>

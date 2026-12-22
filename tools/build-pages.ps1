@@ -359,6 +359,7 @@ $h = Rep $h 'Servicios críticos en tiempo real</p>' 'Estado de las integracione
 $h = Empty-El $h '<div class="flex flex-col gap-gutter-md">' 'infra'
 $h = RegexRep $h '(Empresas multi-sector con mayor actividad en los últimos 30 días</p>\s*</div>)' ('$1<button type="button" data-href="admin/clientes.html" class="shrink-0 px-gutter-md py-1.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary transition-colors duration-state-change">Ver todos</button>')
 $h = Empty-El $h '<tbody' 'top-tbody'
+$h = Rep $h 'volumen agregado de mensajería en WhatsApp' 'volumen agregado de mensajes en todos los canales'
 Save 'admin\dashboard.html' 'Dashboard general' 'admin' 'dashboard' $h 'admin/dashboard.js'
 
 # Clientes
@@ -368,6 +369,8 @@ $h = Add-Attr $h '>Nueva empresa</span>' 'button' 'id="new-org-btn"'
 $h = Empty-El $h '<div class="flex flex-wrap items-center gap-gutter-sm" role="group"' 'plan-filters'
 $h = Rep $h 'text-right">MRR</th>' 'text-right" data-sort="mrr">MRR</th>'
 $h = Empty-El $h '<tbody id="clients-tbody"' ''
+$h = Rep $h 'líneas de WhatsApp conectadas' 'canales conectados'
+$h = Rep $h '>Canales WA</th>' '>Canales</th>'
 Save 'admin\clientes.html' 'Clientes' 'admin' 'clientes' $h 'admin/clientes.js'
 
 # Detalle de empresa
@@ -390,9 +393,9 @@ Save 'admin\planes.html' 'Planes' 'admin' 'planes' $h 'admin/planes.js'
 $h = Src 'admin_maestro_consumo_global_y_rentabilidad'
 $h = Rep $h '>Consumo y rentabilidad</span>' '>Consumo de IA</span>'
 $h = Rep $h 'Economía IA y márgenes</h1>' 'Consumo de IA</h1>'
-$h = Rep $h 'Controla el gasto agregado en proveedores LLM, tarifas de Meta Cloud API y el margen neto por modelo.' 'Volumen de mensajes y tokens por organización y por tipo de modelo. Cifras estimadas hasta conectar la medición real del backend.'
+$h = Rep $h 'Controla el gasto agregado en proveedores LLM, tarifas de Meta Cloud API y el margen neto por modelo.' 'Volumen real de mensajes y tokens por organización y por modelo, registrado por el servidor.'
 $h = Empty-El $h '<section aria-label="Métricas de costos y margen"' 'kpis'
-$h = Rep $h 'Desglose por modelo y proveedor</h2>' 'Desglose por tipo de modelo</h2>'
+$h = Rep $h 'Desglose por modelo y proveedor</h2>' 'Uso real por modelo (30 días)</h2>'
 $h = Rep $h '>Modelo</th>' '>Tipo de modelo</th>'
 $h = Rep $h '>Proveedor</th>' '>Uso principal</th>'
 $h = Empty-El $h '<tbody' 'models-tbody'
@@ -403,9 +406,9 @@ Save 'admin\consumo.html' 'Consumo de IA' 'admin' 'consumo' $h 'admin/consumo.js
 $h = Src 'admin_maestro_consumo_global_y_rentabilidad'
 $h = Rep $h '>Consumo y rentabilidad</span>' '>Costos y márgenes</span>'
 $h = Rep $h 'Economía IA y márgenes</h1>' 'Costos y márgenes</h1>'
-$h = Rep $h 'Controla el gasto agregado en proveedores LLM, tarifas de Meta Cloud API y el margen neto por modelo.' 'Costos directos de IA y de WhatsApp frente a ingresos, por modelo y por cliente. Estimación con tarifas de referencia hasta conectar la facturación real de proveedores.'
+$h = Rep $h 'Controla el gasto agregado en proveedores LLM, tarifas de Meta Cloud API y el margen neto por modelo.' 'Costos directos de IA y de Meta frente a ingresos, por modelo y por cliente. El uso de OpenAI es real; el costo por cliente se estima con tarifas de referencia.'
 $h = Empty-El $h '<section aria-label="Métricas de costos y margen"' 'kpis'
-$h = Rep $h 'Desglose por modelo y proveedor</h2>' 'Costo por tipo de modelo</h2>'
+$h = Rep $h 'Desglose por modelo y proveedor</h2>' 'Uso y costo real por modelo (30 días)</h2>'
 $h = Rep $h '>Modelo</th>' '>Tipo de modelo</th>'
 $h = Rep $h '>Proveedor</th>' '>Uso principal</th>'
 $h = Rep $h '>Participación</th>' '>% del costo</th>'
@@ -446,9 +449,9 @@ $m = (PageHeader 'Master Admin' 'Agentes' 'Agentes desplegados' 'Todos los agent
   (TableSection 'Listado global de agentes' 'agents-tbody' @('Agente', 'Empresa', 'Estado', 'Mensajes|r|messages', 'Resolución|r|resolution', 'Latencia|r|latency', 'Acciones|r'))
 Save 'admin\agentes.html' 'Agentes' 'admin' 'agentes' (NewMain $m) 'admin/agentes.js'
 
-$m = (PageHeader 'Master Admin' 'Canales e integraciones' 'Canales e integraciones' 'Líneas de WhatsApp registradas por cada organización y estado de las integraciones de la plataforma.') + "`n" + (Kpis 'Indicadores de canales') + "`n" +
+$m = (PageHeader 'Master Admin' 'Canales e integraciones' 'Canales e integraciones' 'Canales (WhatsApp, Messenger e Instagram) de cada organización y estado de las integraciones de la plataforma.') + "`n" + (Kpis 'Indicadores de canales') + "`n" +
   "        <section aria-label=`"Integraciones`" class=`"flex flex-col gap-gutter-base`"><h2 class=`"$H2`">Integraciones de la plataforma</h2><div id=`"integrations`" class=`"grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch`"></div></section>`n" +
-  (TableSection 'Líneas de WhatsApp' 'lines-tbody' @('Número', 'Empresa', 'Uso', 'Agentes|r', 'Estado|r') ("<div class=`"flex flex-col sm:flex-row gap-gutter-sm`">" + (SearchBox 'line-search' 'Buscar número o empresa...') + "<div id=`"line-filters`" class=`"$PILLS`"></div></div>"))
+  (TableSection 'Canales registrados' 'lines-tbody' @('Número o cuenta', 'Empresa', 'Uso', 'Agentes|r', 'Estado|r') ("<div class=`"flex flex-col sm:flex-row gap-gutter-sm`">" + (SearchBox 'line-search' 'Buscar número o empresa...') + "<div id=`"line-filters`" class=`"$PILLS`"></div></div>"))
 Save 'admin\canales.html' 'Canales e integraciones' 'admin' 'canales' (NewMain $m) 'admin/canales.js'
 
 $m = (PageHeader 'Master Admin' 'Suscripciones' 'Suscripciones' 'Estado de la suscripción de cada organización: plan, renovación, consumo de cuota y movimientos recientes.' (Btn 'export-subs' 'download' 'Exportar CSV' $false)) + "`n" + (Kpis 'Indicadores de suscripción') + "`n" +

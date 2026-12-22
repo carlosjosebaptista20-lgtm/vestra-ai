@@ -1,4 +1,5 @@
-/* Panel maestro — Costos y márgenes (estimación con tarifas de referencia) */
+/* Panel maestro — Costos y márgenes. Uso por modelo y gasto de OpenAI: reales (ai_usage).
+ * Costo LLM/Meta por cliente: estimación con tarifas de referencia (así se indica). */
 Vestra.page(async () => {
   const V = Vestra; const U = V.utils; const UI = V.ui; const $ = U.$; const C = UI.C; const esc = U.esc; const f = U.fmt;
   const A = V.services.admin; const COST = V.services.COST;
@@ -24,13 +25,14 @@ Vestra.page(async () => {
     const txt = priced ? `Gasto real en OpenAI este mes: $${(Number(r.totals.cost) || 0).toFixed(2)} (${f.compact((Number(r.totals.prompt) || 0) + (Number(r.totals.completion) || 0))} tokens).` : 'Para ver el gasto real en OpenAI, configura los precios del modelo en Consumo de IA.';
     $('#kpis').insertAdjacentHTML('afterend', `<div class="flex flex-wrap items-center justify-between gap-gutter-sm ${C.card} px-gutter-lg py-gutter-md"><span class="font-body text-body-md ${C.text}">${esc(txt)}</span><a href="consumo.html" class="${C.btnLink}">Ver detalle</a></div>`);
   } catch (_) { /* sin datos de consumo real */ }
-  $('#models-tbody').innerHTML = models.map((m) => `<tr class="${C.tr}">
-    <td class="${C.td} font-body text-body-md ${C.text}">${esc(m.tier)}</td>
-    <td class="${C.td} font-body text-body-sm ${C.muted}">${esc(m.use)}</td>
+  // Uso real por modelo (30 días), registrado por el servidor en cada llamada a OpenAI
+  $('#models-tbody').innerHTML = models.length ? models.map((m) => `<tr class="${C.tr}">
+    <td class="${C.td} font-mono text-mono-md ${C.text}">${esc(m.tier)}</td>
+    <td class="${C.td} font-body text-body-sm ${C.muted}">${esc(m.use)} · ${esc(f.num(m.calls))} llamadas</td>
     <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${esc(f.compact(m.tokens))}</td>
-    <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${esc(f.eur(m.cost))}</td>
-    <td class="${C.td} text-right">${UI.badge(f.pct(m.costShare * 100), m.costShare > 0.4 ? 'warning' : 'neutral', { mono: true })}</td>
-  </tr>`).join('');
+    <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${m.cost == null ? '—' : `$${m.cost.toFixed(2)}`}</td>
+    <td class="${C.td} text-right">${UI.badge(f.pct((m.cost == null ? m.tokenShare : m.costShare) * 100), 'neutral', { mono: true })}</td>
+  </tr>`).join('') : `<tr><td colspan="5" class="${C.td} ${C.muted} text-center">Aún no hay llamadas a la IA en los últimos 30 días.</td></tr>`;
 
   const table = new V.DataTable({
     tbody: '#margins-tbody', search: '#margin-search', searchFields: ['name', 'planName'], sort: { key: 'marginPct', dir: 'asc' }, pageSize: 10,

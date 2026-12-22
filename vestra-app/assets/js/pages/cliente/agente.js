@@ -346,8 +346,8 @@ Vestra.page(async () => {
       sandbox.map((m) => (m.system ? `<p class="font-mono text-mono-sm ${C.muted} text-center">${esc(m.text)}</p>` : bubble(m.voice ? `🎤 ${m.text}` : m.text, !m.bot, m.image ? imgTag(m.image) : ''))).join('');
   }
 
-  const ai = V.integrations.status('ai');
-  $('#summary-model').textContent = settings.ai_default_model ? `${settings.ai_default_model}${ai === 'connected' ? '' : ' · sin conectar'}` : 'Sin asignar · se define en el backend';
+  // El modelo lo gestiona Vestra en el servidor (agent-chat); el cliente solo lo ve
+  $('#summary-model').textContent = settings.ai_default_model || 'IA de Vestra';
   // Resumen: canal asignado y su estado (Automatizaciones ya no está en el menú)
   const wh = $('#summary-webhook');
   if (wh.previousElementSibling) wh.previousElementSibling.textContent = 'Canal';

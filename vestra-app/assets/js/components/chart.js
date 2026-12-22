@@ -25,7 +25,8 @@
   function line(container, { labels, series, height = 220, yFormat = fmt.compact }) {
     const W = 720; const H = height; const L = 58; const R = 12; const T = 14; const B = 30;
     const all = series.flatMap((s) => s.values);
-    const max = nice(Math.max(...all, 1) * 1.1);
+    // Mínimo 4: con valores casi en cero, las 5 marcas del eje quedan en enteros distintos (0, 1, 2, 3, 4)
+    const max = Math.max(4, nice(Math.max(...all, 1) * 1.1));
     const n = labels.length;
     const x = (i) => L + (n <= 1 ? 0 : (i * (W - L - R)) / (n - 1));
     const y = (v) => T + (H - T - B) * (1 - v / max);

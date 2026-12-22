@@ -15,6 +15,9 @@
     if (/already registered|already been registered/i.test(m)) return new V.ServiceError('Ya existe una cuenta con ese email. Inicia sesión.');
     if (/password should be at least/i.test(m)) return new V.ServiceError('La contraseña debe tener al menos 6 caracteres.');
     if (/rate limit|too many/i.test(m)) return new V.ServiceError('Demasiados intentos. Espera unos minutos y vuelve a probar.');
+    if (/should be different/i.test(m)) return new V.ServiceError('La nueva contraseña debe ser distinta de la actual.');
+    if (/weak|pwned|leaked|easy to guess/i.test(m)) return new V.ServiceError('Esa contraseña es demasiado fácil de adivinar. Usa una más larga, con letras y números.');
+    if (/reauthenticat/i.test(m)) return new V.ServiceError('Por seguridad, cierra sesión, vuelve a entrar y repite el cambio.');
     return new V.ServiceError(m || 'No se pudo completar la operación.');
   }
 
@@ -77,6 +80,39 @@
     async updatePassword(password) {
       if (!password || password.length < 6) throw new V.ServiceError('La contraseña debe tener al menos 6 caracteres.');
       const { error } = await sb().auth.updateUser({ password });
+      if (error) throw authError(error);
+    },
+
+    /** Mi cuenta: cambia el nombre visible y el cargo del usuario que ha iniciado sesión.
+     *  RLS solo deja tocar el perfil propio, y solo esas columnas (migración 0015). */
+    async updateProfile({ name, title = '' }) {
+      const full = String(name || '').trim();
+      if (full.length < 2) throw new V.ServiceError('Indica tu nombre.');
+      if (full.length > 120) throw new V.ServiceError('El nombre es demasiado largo (máximo 120 caracteres).');
+      const role = String(title || '').trim().slice(0, 80);
+      const { data: { user } } = await sb().auth.getUser();
+      if (!user) throw new V.ServiceError('Tu sesión ha caducado. Vuelve a iniciar sesión.');
+      const { error } = await sb().from('profiles').update({ full_name: full, title: role }).eq('id', user.id);
+      if (error) throw new V.ServiceError(/permission denied|42501/i.test(`${error.message} ${error.code}`) ? 'No tienes permiso para esta acción.' : error.message);
+      try { await sb().auth.updateUser({ data: { full_name: full } }); } catch (_) { /* el perfil ya está guardado */ }
+      const s = V.session.get();
+      if (s) localStorage.setItem('vestra:session', JSON.stringify({ ...s, name: full, title: role || s.title }));
+      return { name: full, title: role };
+    },
+
+    /** Mi cuenta: cambia la contraseña. Antes comprueba la actual, para que nadie con el ordenador
+     *  desbloqueado pueda cambiarla sin conocerla. */
+    async changePassword({ current, next, confirm }) {
+      if (!current) throw new V.ServiceError('Escribe tu contraseña actual.');
+      if (!next || next.length < 8) throw new V.ServiceError('La nueva contraseña debe tener al menos 8 caracteres.');
+      if (next.length > 72) throw new V.ServiceError('La contraseña es demasiado larga (máximo 72 caracteres).');
+      if (next !== confirm) throw new V.ServiceError('Las contraseñas nuevas no coinciden.');
+      if (next === current) throw new V.ServiceError('La nueva contraseña debe ser distinta de la actual.');
+      const { data: { user } } = await sb().auth.getUser();
+      if (!user) throw new V.ServiceError('Tu sesión ha caducado. Vuelve a iniciar sesión.');
+      const check = await sb().auth.signInWithPassword({ email: user.email, password: current });
+      if (check.error) throw /invalid login credentials/i.test(check.error.message) ? new V.ServiceError('La contraseña actual no es correcta.') : authError(check.error);
+      const { error } = await sb().auth.updateUser({ password: next });
       if (error) throw authError(error);
     },
 

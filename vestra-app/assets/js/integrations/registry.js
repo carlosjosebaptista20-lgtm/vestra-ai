@@ -1,7 +1,8 @@
-/* Vestra AI — registro de integraciones externas (CONTRATOS, sin conexión real).
- * Cada integración documenta qué necesita y dónde debe vivir. Ninguna se conecta desde el navegador:
- * los secretos se guardan en el backend (Supabase Edge Functions / secrets) y el estado real
- * lo informa el servidor. Mientras tanto todas aparecen como "Sin conectar".
+/* Vestra AI — registro de integraciones externas.
+ * Cada integración documenta qué necesita y dónde vive. Ninguna se conecta desde el navegador:
+ * los secretos se guardan en el backend (Supabase Edge Functions / secrets). El estado se deduce de
+ * lo que escribe el servidor (canales verificados con Meta, respuestas de IA generadas); las que aún
+ * no existen (pagos, webhooks, Google) aparecen como "Sin conectar".
  */
 (function (V) {
   const DEFS = {
@@ -11,9 +12,9 @@
       needs: ['SUPABASE_URL', 'SUPABASE_ANON_KEY (pública)', 'SUPABASE_SERVICE_ROLE_KEY (solo servidor)'],
     },
     whatsapp: {
-      name: 'WhatsApp Cloud API', icon: 'message-circle',
-      description: 'Recepción y envío de mensajes por número de WhatsApp Business de cada organización.',
-      needs: ['META_APP_ID', 'META_SYSTEM_USER_TOKEN (servidor)', 'WEBHOOK_VERIFY_TOKEN', 'phone_number_id por línea'],
+      name: 'Meta (WhatsApp, Messenger, Instagram)', icon: 'message-circle',
+      description: 'Recepción y envío de mensajes por WhatsApp Business, Messenger e Instagram de cada organización.',
+      needs: ['META_APP_SECRET (servidor)', 'WHATSAPP_VERIFY_TOKEN (servidor)', 'Token de Meta por canal (servidor)'],
     },
     webhooks: {
       name: 'Webhooks salientes', icon: 'webhook',
@@ -33,7 +34,7 @@
     ai: {
       name: 'Proveedores de IA', icon: 'cpu',
       description: 'Modelos de lenguaje para los agentes y embeddings para la base de conocimiento.',
-      needs: ['Claves de proveedor (servidor)', 'Modelo por defecto', 'Modelo de respaldo'],
+      needs: ['OPENAI_API_KEY (servidor)', 'Modelo por defecto'],
     },
   };
 

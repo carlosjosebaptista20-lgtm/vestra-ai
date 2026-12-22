@@ -57,7 +57,7 @@ Vestra.page(async () => {
     $('#org-assets').innerHTML =
       listCard(`Canales (${oc.length} / ${m.plan.max_lines})`, oc.map((c) => `<div class="px-gutter-lg py-gutter-base flex items-center justify-between gap-gutter-md">
         <div class="flex flex-col min-w-0"><span class="font-mono text-mono-md ${C.text} tabular-nums">${esc(c.number)}</span><span class="font-body text-body-sm ${C.muted} truncate">${esc(c.label)}</span></div>
-        ${UI.statusBadge(V.services.channels.STATUS, c.status)}</div>`), 'Sin líneas registradas.') +
+        ${UI.statusBadge(V.services.channels.STATUS, c.status)}</div>`), 'Sin canales registrados.') +
       listCard(`Agentes de IA (${m.activeAgents} activos / ${oa.length})`, oa.map((a) => `<div data-agent="${esc(a.id)}" class="px-gutter-lg py-gutter-base flex items-center justify-between gap-gutter-md">
         <div class="flex flex-col min-w-0"><span class="font-body text-body-md ${C.text} truncate">${esc(a.name)}</span><span class="${C.mono}">${f.num(a.messages || 0)} msgs · ${a.resolution ? f.pct(a.resolution) : '—'} resolución</span></div>
         <div class="flex items-center gap-gutter-sm shrink-0">${UI.statusBadge(V.services.agents.STATUS, a.status)}

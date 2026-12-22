@@ -175,8 +175,15 @@
         return { id: a.user_id, role: a.role, title: p.title || titles[a.role] || '', name: p.full_name || p.email || 'Admin', email: p.email || '', status: 'active', last_seen_at: p.last_seen_at || null };
       }),
       settings: { ...SETTINGS_DEFAULTS, ...((settingsRows[0] && settingsRows[0].data) || {}),
-        // El estado de integraciones lo decide el backend; desde el navegador nunca se marca como conectado
-        integrations: { supabase: 'connected', whatsapp: 'not_connected', webhooks: 'not_connected', payments: 'not_connected', ai: 'not_connected' } },
+        // Estado de integraciones a partir de hechos que escribe el servidor (nunca de un interruptor del navegador):
+        //  · Meta: hay canales que el servidor verificó y marcó como conectados (guard_channel_connection)
+        //  · IA: el servidor generó respuestas de IA este mes (mensajes con remitente 'ai')
+        integrations: {
+          supabase: 'connected',
+          whatsapp: channels.some((ch) => ch.status === 'connected') ? 'connected' : 'not_connected',
+          webhooks: 'not_connected', payments: 'not_connected',
+          ai: usage.some((u) => Number(u.ai_messages) > 0) ? 'connected' : 'not_connected',
+        } },
     };
   }
 

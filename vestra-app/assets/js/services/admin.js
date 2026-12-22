@@ -210,17 +210,22 @@
     async channels() { guard(); return withOrg(D().all('channels')); },
 
     /* ---------- Consumo y costos ---------- */
+    /** Uso REAL por modelo en los últimos 30 días (lo registra agent-chat en ai_usage en cada llamada).
+     *  cost en USD; null si aún no se configuraron los precios del modelo. */
     async models() {
       guard();
-      const ms = D().all('organizations').map((o) => S._orgMetrics(o));
-      const tokens = ms.reduce((s, m) => s + m.tokens, 0); const llm = ms.reduce((s, m) => s + m.llm, 0);
-      // Reparto de referencia por tipo de modelo (estimación, el backend lo medirá por llamada)
-      return [
-        { tier: 'Modelo rápido (económico)', use: 'Respuestas frecuentes', tokenShare: 0.66, costShare: 0.26 },
-        { tier: 'Modelo avanzado', use: 'Ventas y casos complejos', tokenShare: 0.2, costShare: 0.52 },
-        { tier: 'Modelo de respaldo', use: 'Fallback y revisiones', tokenShare: 0.087, costShare: 0.19 },
-        { tier: 'Embeddings', use: 'Base de conocimiento (RAG)', tokenShare: 0.053, costShare: 0.03 },
-      ].map((r) => ({ ...r, tokens: tokens * r.tokenShare, cost: llm * r.costShare }));
+      let r = null;
+      try { r = await this.aiUsage(new Date(Date.now() - 30 * 86400000).toISOString()); } catch (e) { console.warn('ai_usage_report', e); }
+      const rows = (r && r.by_model) || [];
+      const priced = !!(r && r.budget && r.budget.price_in_per_m != null && r.budget.price_out_per_m != null);
+      const tokens = rows.reduce((s, x) => s + Number(x.tokens || 0), 0);
+      const cost = rows.reduce((s, x) => s + Number(x.cost || 0), 0);
+      const use = (m) => (/whisper|transcri/i.test(m) ? 'Notas de voz (transcripción)' : /embed/i.test(m) ? 'Base de conocimiento' : 'Respuestas de los agentes');
+      return rows.map((x) => ({
+        tier: x.model, use: use(String(x.model)), calls: Number(x.calls || 0), tokens: Number(x.tokens || 0),
+        cost: priced ? Number(x.cost || 0) : null,
+        tokenShare: tokens ? Number(x.tokens || 0) / tokens : 0, costShare: priced && cost ? Number(x.cost || 0) / cost : 0,
+      }));
     },
 
     /* ---------- Soporte ---------- */

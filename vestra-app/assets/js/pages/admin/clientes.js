@@ -14,7 +14,7 @@ Vestra.page(async () => {
       <td class="${C.td}"><div class="flex flex-col"><span class="font-body text-body-md ${C.text}">${esc(o.name)}</span><span class="${C.mono}">${esc(o.domain || o.id)}</span></div></td>
       <td class="${C.td} font-body text-body-sm ${C.muted}">${esc(o.sector)}</td>
       <td class="${C.td}">${UI.badge(o.planName, 'primary')}</td>
-      <td class="${C.td} font-mono text-mono-sm ${C.text} tabular-nums">${o.metrics.lines} ${o.metrics.lines === 1 ? 'línea' : 'líneas'}</td>
+      <td class="${C.td} font-mono text-mono-sm ${C.text} tabular-nums">${o.metrics.lines} ${o.metrics.lines === 1 ? 'canal' : 'canales'}</td>
       <td class="${C.td}">${UI.statusBadge(A.ORG_STATUS, o.status)}</td>
       <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${o.mrr ? esc(f.eur(o.mrr)) : '—'}</td>
     </tr>`,
@@ -35,7 +35,7 @@ Vestra.page(async () => {
   $('#export-orgs').addEventListener('click', () => {
     const csv = U.toCSV(table.filtered(), [
       { label: 'ID', key: 'id' }, { label: 'Empresa', key: 'name' }, { label: 'Dominio', key: 'domain' }, { label: 'Sector', key: 'sector' },
-      { label: 'Plan', key: 'planName' }, { label: 'Estado', value: (r) => A.ORG_STATUS[r.status].label }, { label: 'Líneas', value: (r) => r.metrics.lines },
+      { label: 'Plan', key: 'planName' }, { label: 'Estado', value: (r) => A.ORG_STATUS[r.status].label }, { label: 'Canales', value: (r) => r.metrics.lines },
       { label: 'Mensajes ciclo', value: (r) => r.metrics.messages }, { label: 'MRR (EUR)', key: 'mrr' }, { label: 'Contacto', key: 'contact_email' },
     ]);
     U.download(`clientes-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8');

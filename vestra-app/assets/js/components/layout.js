@@ -184,6 +184,8 @@
       <div class="px-gutter-base py-gutter-md border-b border-light-outline dark:border-dark-outline"><p class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">${esc(s.name)}</p><p class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${esc(s.email)}</p>
       <p class="mt-1">${UI().badge(V.session.ROLES[s.role].label, 'primary')}</p></div>
       <div class="py-1" role="menu">
+        ${item('data-profile', 'user-round', 'Mi perfil')}
+        ${item('data-password', 'key-round', 'Cambiar contraseña')}
         ${panel === 'cliente' && V.session.can('configuracion') ? item('data-go="cliente/configuracion.html"', 'settings', 'Configuración de la cuenta') : ''}
         ${panel === 'admin' ? item('data-go="admin/configuracion.html"', 'settings', 'Configuración global') : ''}
         <label class="w-full flex items-center gap-gutter-md px-gutter-base py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><i data-lucide="languages" class="w-4 h-4 stroke-[1.75] shrink-0"></i><span class="sr-only">Idioma</span>
@@ -192,7 +194,49 @@
       </div>`, { width: 260 });
     if (V.i18n) V.i18n.bind(el);
     U.$$('[data-go]', el).forEach((b) => b.addEventListener('click', () => { location.href = V.url(b.dataset.go); }));
+    el.querySelector('[data-profile]').addEventListener('click', () => { closePopover(); editProfile(); });
+    el.querySelector('[data-password]').addEventListener('click', () => { closePopover(); changePassword(); });
     el.querySelector('[data-logout]').addEventListener('click', async () => { await V.services.auth.signOut(); location.href = V.url('index.html'); });
+  }
+
+  /* ---------------- Mi cuenta (cualquier usuario, en las 2 consolas) ---------------- */
+  async function editProfile() {
+    const s = V.session.get();
+    const r = await UI().modal({
+      title: 'Mi perfil', size: 'sm',
+      description: 'Tu nombre es el que ven tu equipo y el administrador de Vestra.',
+      fields: [
+        { name: 'name', label: 'Nombre completo', value: s.name, required: true, autocomplete: 'name' },
+        { name: 'title', label: 'Cargo (opcional)', value: s.title && s.title !== V.session.ROLES[s.role].label && s.title !== 'Admin maestro' ? s.title : '', placeholder: 'Ej.: Gerente, Recepción…' },
+        { name: 'email', label: 'Email de acceso', value: s.email, disabled: true, hint: 'Es tu usuario para iniciar sesión.' },
+      ],
+      submitLabel: 'Guardar cambios',
+      onSubmit: (v) => V.services.auth.updateProfile({ name: v.name, title: v.title }),
+    });
+    if (!r) return;
+    const btn = U.$('#user-menu-btn');
+    if (btn) {
+      const now = V.session.get();
+      const spans = btn.querySelectorAll('span');
+      if (spans[0]) spans[0].textContent = now.name;
+      if (spans[1]) spans[1].textContent = now.title || V.session.ROLES[now.role].label;
+    }
+    UI().toast('Perfil actualizado.');
+  }
+
+  async function changePassword() {
+    const r = await UI().modal({
+      title: 'Cambiar contraseña', size: 'sm',
+      description: 'Por seguridad te pedimos tu contraseña actual. Usa al menos 8 caracteres y no la repitas en otras webs.',
+      fields: [
+        { name: 'current', label: 'Contraseña actual', type: 'password', required: true, autocomplete: 'current-password' },
+        { name: 'next', label: 'Nueva contraseña', type: 'password', required: true, autocomplete: 'new-password' },
+        { name: 'confirm', label: 'Repite la nueva contraseña', type: 'password', required: true, autocomplete: 'new-password' },
+      ],
+      submitLabel: 'Cambiar contraseña',
+      onSubmit: async (v) => { await V.services.auth.changePassword(v); return true; },
+    });
+    if (r) UI().toast('Contraseña cambiada. Úsala la próxima vez que inicies sesión.');
   }
 
   async function showWorkspaceMenu(anchor) {

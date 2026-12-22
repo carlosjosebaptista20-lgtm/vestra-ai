@@ -103,7 +103,7 @@ Vestra.page(async () => {
 
   await renderReal();
 
-  /* ---------------- Estimaciones por mensajes (cuota de los planes) ---------------- */
+  /* ---------------- Mensajes reales del mes por empresa (cuota de los planes); tokens por empresa estimados ---------------- */
   const orgs = (await A.organizations()).map((o) => ({ ...o, planName: o.metrics.plan.name, messages: o.metrics.messages, usagePct: o.metrics.usagePct, tokens: o.metrics.tokens }));
   const models = await A.models();
   const msgs = orgs.reduce((s, o) => s + o.messages, 0);
@@ -112,21 +112,21 @@ Vestra.page(async () => {
   const over = orgs.filter((o) => o.usagePct >= 80);
 
   $('#kpis').innerHTML = [
-    UI.kpiCard({ label: 'Mensajes procesados (ciclo)', value: f.compact(msgs), icon: 'message-square', note: `${orgs.length} organizaciones` }),
-    UI.kpiCard({ label: 'Tokens estimados', value: f.compact(tokens), icon: 'cpu', note: `${V.services.COST.tokensPerMessage} tokens medios por mensaje` }),
+    UI.kpiCard({ label: 'Mensajes procesados (mes)', value: f.compact(msgs), icon: 'message-square', note: `Entrantes + respuestas IA · ${orgs.length} organizaciones` }),
+    UI.kpiCard({ label: 'Tokens estimados', value: f.compact(tokens), icon: 'cpu', note: `${V.services.COST.tokensPerMessage} tokens medios por mensaje (los reales, arriba)` }),
     UI.kpiCard({ label: 'Agentes activos', value: f.num(agents.length), icon: 'bot', iconTone: 'tertiary', note: `${f.num(Math.round(msgs / Math.max(1, agents.length)))} mensajes por agente` }),
     UI.kpiCard({ label: 'Cuentas con cuota ≥ 80 %', value: f.num(over.length), icon: 'gauge', badge: over.length ? 'Revisar' : 'OK', badgeTone: over.length ? 'warning' : 'success', note: over.map((o) => o.name).slice(0, 2).join(', ') || 'Ninguna cerca del límite' }),
   ].join('');
 
-  $('#models-tbody').innerHTML = models.map((m) => `<tr class="${C.tr}">
-    <td class="${C.td} font-body text-body-md ${C.text}">${esc(m.tier)}</td>
-    <td class="${C.td} font-body text-body-sm ${C.muted}">${esc(m.use)}</td>
+  $('#models-tbody').innerHTML = models.length ? models.map((m) => `<tr class="${C.tr}">
+    <td class="${C.td} font-mono text-mono-md ${C.text}">${esc(m.tier)}</td>
+    <td class="${C.td} font-body text-body-sm ${C.muted}">${esc(m.use)} · ${esc(f.num(m.calls))} llamadas</td>
     <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${esc(f.compact(m.tokens))}</td>
-    <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${esc(f.eur(m.cost))}</td>
-    <td class="${C.td} text-right">${UI.badge(f.pct(m.tokenShare * 100), m.tokenShare > 0.5 ? 'success' : 'neutral', { mono: true })}</td>
-  </tr>`).join('');
+    <td class="${C.td} font-mono text-mono-sm ${C.text} text-right tabular-nums">${m.cost == null ? '—' : `$${m.cost.toFixed(2)}`}</td>
+    <td class="${C.td} text-right">${UI.badge(f.pct(m.tokenShare * 100), 'neutral', { mono: true })}</td>
+  </tr>`).join('') : `<tr><td colspan="5" class="${C.td} ${C.muted} text-center">Aún no hay llamadas a la IA en los últimos 30 días.</td></tr>`;
   const sec = $('#models-tbody').closest('section');
-  sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="${C.hint}">Estimación por mensajes con tarifas de referencia. El gasto real de OpenAI está arriba.</p>`);
+  sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="${C.hint}">Uso real por modelo en los últimos 30 días (lo registra el servidor en cada respuesta). El costo aparece al configurar los precios en «Saldo y precios».</p>`);
 
   const table = new V.DataTable({
     tbody: '#usage-tbody', search: '#usage-search', searchFields: ['name', 'planName'], sort: { key: 'messages', dir: 'desc' },
