@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Leer la configuración pública de la app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           sparse-checkout: vestra-app/assets/js/core/config.js
           sparse-checkout-cone-mode: false
