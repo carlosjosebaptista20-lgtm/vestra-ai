@@ -382,6 +382,8 @@ Deno.serve(async (req) => {
   if (payload.action === 'wa_connect') return waConnect(sb, payload);
   if (payload.action === 'wa_send') return waSend(sb, payload);
   if (payload.action === 'meta_connect') return metaConnect(sb, payload);
+  // ---- Equipo del panel maestro (solo el administrador propietario)
+  if (payload.action === 'admin_invite') return adminInvite(userData.user.id, payload);
   const agentId = String(payload.agent_id || '');
   const draftOrgId = String(payload.organization_id || '');
   // Se puede probar un agente guardado (agent_id) o uno sin guardar (organization_id + draft)
@@ -922,6 +924,64 @@ async function waConnect(sb: any, p: any) {
   await admin.from('org_integrations').upsert({ organization_id: channel.organization_id, provider: 'whatsapp', status: 'connected', settings: { verified_name: info.data.verified_name || '', quality: info.data.quality_rating || '' }, updated_at: new Date().toISOString() });
   await sb.rpc('log_audit', { p_action: 'channel.connect', p_resource: channel.number, p_org: channel.organization_id });
   return json({ ok: true, display_phone_number: info.data.display_phone_number, verified_name: info.data.verified_name || '' });
+}
+
+/* Añade un administrador al panel maestro. Solo lo puede pedir un administrador PROPIETARIO.
+   - Si el email no tiene cuenta, la crea (sin contraseña) y devuelve un enlace de un solo uso para que esa
+     persona ponga SU propia contraseña. El propietario se lo envía (p. ej. por WhatsApp); caduca.
+   - Si ya tiene cuenta, solo le da acceso: entra con su contraseña de siempre (no se genera enlace,
+     para que nadie pueda entrar en una cuenta ajena).
+   - resend: true → enlace nuevo para un administrador que aún no ha entrado nunca. */
+async function adminInvite(callerId: string, p: any) {
+  const admin = adminClient(); if (!admin) return json({ error: 'Falta la configuración del servidor.' }, 503);
+  const { data: me } = await admin.from('platform_admins').select('role').eq('user_id', callerId).maybeSingle();
+  if (!me || me.role !== 'owner') return json({ error: 'Solo el administrador propietario de Vestra puede añadir administradores.' }, 403);
+
+  const email = String(p.email || '').trim().toLowerCase();
+  const name = String(p.name || '').trim().slice(0, 120);
+  const role = String(p.role || 'support');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json({ error: 'Email no válido.' }, 400);
+  if (!['owner', 'operations', 'support', 'finance'].includes(role)) return json({ error: 'Rol no válido.' }, 400);
+  // A dónde vuelve el enlace: solo la página de acceso de la propia app (Supabase además exige que esté permitida)
+  let redirectTo: string | undefined;
+  try { const u = new URL(String(p.redirect_to || '')); if (/^https?:$/.test(u.protocol) && /\/index\.html$/.test(u.pathname)) redirectTo = `${u.origin}${u.pathname}?paso=nueva-clave`; } catch { /* sin redirección: usa la URL del sitio */ }
+
+  const { data: prof } = await admin.from('profiles').select('id, full_name').eq('email', email).maybeSingle();
+  let target = prof?.id as string | undefined;
+  let created = false;
+
+  if (p.resend) {
+    if (!target) return json({ error: 'No hay ninguna cuenta con ese email.' }, 404);
+    const { data: isAdm } = await admin.from('platform_admins').select('user_id').eq('user_id', target).maybeSingle();
+    if (!isAdm) return json({ error: 'Esa persona no es administradora.' }, 400);
+  } else {
+    if (name.length < 2) return json({ error: 'Indica el nombre.' }, 400);
+    if (!target) {
+      const { data: cu, error: ce } = await admin.auth.admin.createUser({ email, email_confirm: true, user_metadata: { full_name: name } });
+      if (ce || !cu?.user) return json({ error: /already|registered|exists/i.test(ce?.message || '') ? 'Ese email ya tiene cuenta pero no se encontró su perfil. Revísalo en Supabase → Authentication.' : `No se pudo crear la cuenta: ${ce?.message || 'error'}` }, 400);
+      target = cu.user.id; created = true;
+      await admin.from('profiles').upsert({ id: target, email, full_name: name }, { onConflict: 'id' });
+    }
+    const { data: already } = await admin.from('platform_admins').select('role').eq('user_id', target).maybeSingle();
+    if (already) return json({ error: 'Esa persona ya es administradora de Vestra.' }, 409);
+    const { error: ie } = await admin.from('platform_admins').insert({ user_id: target, role });
+    if (ie) return json({ error: `No se pudo dar el acceso: ${ie.message}` }, 400);
+    const { data: who } = await admin.from('profiles').select('full_name, email').eq('id', callerId).maybeSingle();
+    await admin.from('audit_logs').insert({ actor_id: callerId, actor_name: who?.full_name || who?.email || null, actor_type: 'platform_admin', action: 'admin.invite', resource: `${email} (${role})${created ? ' · cuenta nueva' : ''}` });
+  }
+
+  // Enlace para poner contraseña: solo si la cuenta es nueva o nunca ha iniciado sesión
+  const { data: ud } = await admin.auth.admin.getUserById(target!);
+  const neverSignedIn = !ud?.user?.last_sign_in_at;
+  let link: string | null = null;
+  if (created || neverSignedIn) {
+    const { data: gl, error: le } = await admin.auth.admin.generateLink({ type: 'recovery', email, options: redirectTo ? { redirectTo } : undefined });
+    if (le) console.error('admin_invite_link', le.message);
+    link = (gl as any)?.properties?.action_link || null;
+  } else if (p.resend) {
+    return json({ error: 'Esa persona ya ha iniciado sesión: entra con su propia contraseña (o usa «¿Olvidaste tu contraseña?»).' }, 400);
+  }
+  return json({ ok: true, created, existing: !created, link });
 }
 
 /** Conectar Messenger o Instagram: con el id de la página de Facebook y un token con acceso a ella.

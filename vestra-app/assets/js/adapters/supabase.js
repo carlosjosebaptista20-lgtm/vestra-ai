@@ -172,7 +172,8 @@
       admin_team: admins.map((a) => {
         const p = prof[a.user_id] || {};
         const titles = { owner: 'Propietario', operations: 'Operaciones', support: 'Soporte', finance: 'Finanzas' };
-        return { id: a.user_id, role: a.role, title: p.title || titles[a.role] || '', name: p.full_name || p.email || 'Admin', email: p.email || '', status: 'active', last_seen_at: p.last_seen_at || null };
+        // Sin última conexión = aún no ha entrado nunca (invitación pendiente)
+        return { id: a.user_id, role: a.role, title: p.title || titles[a.role] || '', name: p.full_name || p.email || 'Admin', email: p.email || '', status: p.last_seen_at ? 'active' : 'invited', last_seen_at: p.last_seen_at || null };
       }),
       settings: { ...SETTINGS_DEFAULTS, ...((settingsRows[0] && settingsRows[0].data) || {}),
         // Estado de integraciones a partir de hechos que escribe el servidor (nunca de un interruptor del navegador):

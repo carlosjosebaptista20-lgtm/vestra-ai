@@ -259,28 +259,46 @@
 
     /* ---------- Equipo administrativo ---------- */
     async team() { guard(); return D().all('admin_team'); },
+    /** ¿El administrador actual es propietario? Solo él gestiona el equipo (lo exige también la base de datos). */
+    isOwner() { const s = V.session.get(); return !!s && s.role === 'platform_admin' && s.admin_role === 'owner'; },
+    /** Alta real en el servidor (agent-chat · admin_invite). Devuelve { created, existing, link }:
+     *  link = enlace de un solo uso para que la persona ponga su contraseña (solo en cuentas nuevas). */
     async inviteAdmin({ name, email, role }) {
       guard();
+      if (!this.isOwner()) throw new V.ServiceError('Solo el administrador propietario puede añadir administradores.');
       if (!name || name.trim().length < 2) throw new V.ServiceError('Indica el nombre.');
       if (!emailRe.test(email || '')) throw new V.ServiceError('Email no válido.');
-      if (D().all('admin_team').some((m) => m.email.toLowerCase() === email.toLowerCase())) throw new V.ServiceError('Ese email ya está en el equipo.');
-      const m = D().insert('admin_team', { name: name.trim(), email: email.trim().toLowerCase(), role, title: ADMIN_ROLES.find((r) => r.value === role).label, status: 'invited', last_seen_at: null });
-      S._audit('admin.invite', `${m.email} (${role})`);
+      if (!ADMIN_ROLES.some((r) => r.value === role)) throw new V.ServiceError('Elige un rol.');
+      if (D().all('admin_team').some((m) => (m.email || '').toLowerCase() === email.trim().toLowerCase())) throw new V.ServiceError('Esa persona ya es administradora.');
+      const r = await V.supabaseAdapter.invoke('agent-chat', { action: 'admin_invite', name: name.trim(), email: email.trim().toLowerCase(), role, redirect_to: V.url('index.html') });
+      await V.supabaseAdapter.reboot();
+      return r;
+    },
+    /** Enlace nuevo para un administrador que aún no ha entrado nunca (el anterior caducó o se perdió) */
+    async resendAdminLink(email) {
+      guard();
+      if (!this.isOwner()) throw new V.ServiceError('Solo el administrador propietario puede hacerlo.');
+      return V.supabaseAdapter.invoke('agent-chat', { action: 'admin_invite', resend: true, email, redirect_to: V.url('index.html') });
     },
     async updateAdmin(id, role) {
       guard();
       const m = D().get('admin_team', id);
-      if (m.role === 'owner') throw new V.ServiceError('El rol del propietario no se puede cambiar.');
-      D().update('admin_team', id, { role, title: ADMIN_ROLES.find((r) => r.value === role).label });
-      S._audit('admin.role', `${m.email} → ${role}`);
+      if (id === V.session.get().user_id) throw new V.ServiceError('No puedes cambiar tu propio rol.');
+      if (!ADMIN_ROLES.some((r) => r.value === role)) throw new V.ServiceError('Elige un rol.');
+      const { error } = await V.supabaseAdapter.client().from('platform_admins').update({ role }).eq('user_id', id);
+      if (error) throw new V.ServiceError(/permission|42501|row-level/i.test(error.message) ? 'Solo el administrador propietario puede cambiar roles.' : error.message);
+      S._audit('admin.role', `${m ? m.email : id} → ${role}`);
+      await V.supabaseAdapter.reboot();
     },
     async removeAdmin(id) {
       guard();
       const m = D().get('admin_team', id);
-      if (m.role === 'owner') throw new V.ServiceError('No se puede eliminar al propietario.');
-      if (m.id === V.session.get().user_id) throw new V.ServiceError('No puedes eliminar tu propio acceso.');
-      D().remove('admin_team', id);
-      S._audit('admin.remove', m.email);
+      if (id === V.session.get().user_id) throw new V.ServiceError('No puedes eliminar tu propio acceso.');
+      const { data, error } = await V.supabaseAdapter.client().from('platform_admins').delete().eq('user_id', id).select('user_id');
+      if (error) throw new V.ServiceError(error.message);
+      if (!data || !data.length) throw new V.ServiceError('Solo el administrador propietario puede quitar accesos.');
+      S._audit('admin.remove', m ? m.email : id);
+      await V.supabaseAdapter.reboot();
     },
 
     /* ---------- Configuración global ---------- */
