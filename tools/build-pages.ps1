@@ -151,7 +151,7 @@ function Wrap([string]$title, [string]$panel, [string]$page, [string]$main, [str
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-light-surface-secondary dark:bg-dark-surface-secondary text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-panel="$panel" data-page="$page">
-  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+  <div id="app" class="min-h-screen flex flex-col">
     $main
   </div>
 
@@ -228,6 +228,8 @@ $h = Add-Attr $h 'gpt-4o-mini / claude' 'span' 'id="summary-model"'
 $h = Rep $h '>Webhook n8n</span>' '>Canal</span>'
 $h = Rep $h '>Número de WhatsApp Business</span>' '>Canal (WhatsApp, Messenger o Instagram)</span>'
 $h = Add-Attr $h '>Conectado</span>' 'span' 'id="summary-webhook"'
+# La vista previa queda fija por debajo de la barra superior
+$h = Rep $h 'xl:top-gutter-xl' 'xl:top-[132px]'
 Save 'cliente\agente.html' 'Configurar agente' 'cliente' 'agente' $h 'cliente/agente.js'
 
 # Conversaciones

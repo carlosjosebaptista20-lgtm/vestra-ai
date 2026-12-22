@@ -36,7 +36,7 @@ vestra-app/
 │   │                       channels, automations, subscriptions, analytics, notifications, admin
 │   ├── integrations/       registry: estado honesto de cada integración (todas "Sin conectar")
 │   ├── components/         ui (modales, toasts, drawer, badges) · table (búsqueda, filtros, orden, paginación)
-│   │                       chart (gráfico SVG) · layout (barra lateral, móvil, tema, notificaciones, guardas)
+│   │                       chart (gráfico SVG) · layout (barra superior, menú móvil, tema, notificaciones, guardas)
 │   └── pages/              Un script por pantalla (cliente/*, admin/*, login)
 └── docs/ARQUITECTURA.md    Modelo de datos, multiempresa, RLS y contratos de integración
 ```
@@ -69,7 +69,7 @@ El script conserva el marcado y las clases originales. Solo añade los `id` y co
 | Métricas, costos y márgenes | Estimaciones deterministas con tarifas de referencia |
 
 ## Idiomas (español, inglés, ruso, turco)
-- Selector en el inicio de sesión y en el menú de usuario (abajo en la barra lateral). Se recuerda en el navegador; la primera vez se usa el idioma del navegador.
+- Selector en el inicio de sesión y en el menú de usuario (arriba a la derecha; en móvil, abajo en el menú). Se recuerda en el navegador; la primera vez se usa el idioma del navegador.
 - La app se escribe en español; `assets/js/core/i18n.js` traduce lo que se ve en pantalla sin tocar el diseño. Los datos de cada cliente (nombres, mensajes) no se traducen.
 - Las traducciones están en `tools/i18n/*.txt` (una línea: `español || inglés || ruso || turco`; los datos variables van como `{0}`, `{1}`…).
 - Tras cambiar textos de la app: `tools\extract-i18n.ps1` (lista los textos), añade las líneas que falten y ejecuta `tools\build-i18n.ps1` (genera `assets/js/i18n/*.js` y avisa de lo que falta).

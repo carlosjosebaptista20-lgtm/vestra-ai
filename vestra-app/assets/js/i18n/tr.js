@@ -1610,5 +1610,12 @@ Vestra.i18n.add('tr',
     "Elige un rol.": "Bir rol seçin.",
     "Privacidad": "Gizlilik",
     "Condiciones": "Koşullar",
-    "Eliminación de datos": "Veri silme"
+    "Eliminación de datos": "Veri silme",
+    "Contactos": "Kişiler",
+    "Conocimiento": "Bilgi",
+    "Estadísticas": "İstatistikler",
+    "Costos": "Maliyetler",
+    "Tickets": "Talepler",
+    "Más": "Daha fazla",
+    "Plan y Suscripción": "Plan ve Abonelik"
   });

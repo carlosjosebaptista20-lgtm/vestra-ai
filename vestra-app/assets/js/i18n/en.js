@@ -1610,5 +1610,12 @@ Vestra.i18n.add('en',
     "Elige un rol.": "Choose a role.",
     "Privacidad": "Privacy",
     "Condiciones": "Terms",
-    "Eliminación de datos": "Data deletion"
+    "Eliminación de datos": "Data deletion",
+    "Contactos": "Contacts",
+    "Conocimiento": "Knowledge",
+    "Estadísticas": "Statistics",
+    "Costos": "Costs",
+    "Tickets": "Tickets",
+    "Más": "More",
+    "Plan y Suscripción": "Plan and Subscription"
   });

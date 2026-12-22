@@ -1,6 +1,8 @@
 /* Vestra AI — estilos globales complementarios a Tailwind (tokens en tailwind.config.js) */
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+/* La barra superior queda fija: los saltos a una sección no deben quedar debajo de ella */
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (min-width: 1024px) { html { scroll-padding-top: 124px; } }
 body { min-height: 100vh; }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
@@ -36,5 +38,5 @@ tr[data-row-link] { cursor: pointer; }
 
 /* Impresión de facturas */
 @media print {
-  #app-sidebar, #mobile-topbar, .no-print { display: none !important; }
+  #app-topbar, #app-drawer, .no-print { display: none !important; }
 }

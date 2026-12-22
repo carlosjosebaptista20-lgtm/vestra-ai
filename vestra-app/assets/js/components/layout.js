@@ -1,4 +1,4 @@
-/* Vestra AI — layout compartido: barra lateral, barra móvil, tema, notificaciones,
+/* Vestra AI — layout compartido: barra superior, menú móvil, tema, notificaciones,
  * menú de usuario, modo soporte y protección de rutas. Una sola fuente para las 2 consolas.
  * Cada página declara en <body>: data-panel="cliente|admin" y data-page="<clave>".
  */
@@ -6,32 +6,33 @@
   const U = V.utils; const esc = U.esc;
   const UI = () => V.ui;
 
+  // label = nombre completo (menú móvil y ayuda al pasar el ratón) · short = nombre en la barra superior
   const NAV = {
     cliente: [
       { group: 'Operación', items: [
         { key: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', href: 'cliente/dashboard.html' },
         { key: 'agentes', label: 'Agentes de IA', icon: 'bot', href: 'cliente/agentes.html', also: ['agente'] },
         { key: 'conversaciones', label: 'Conversaciones', icon: 'message-circle', href: 'cliente/conversaciones.html', badge: 'conversations' },
-        { key: 'citas', label: 'Agenda de citas', icon: 'calendar-days', href: 'cliente/citas.html' },
-        { key: 'contactos', label: 'Contactos y Leads', icon: 'users', href: 'cliente/contactos.html' },
+        { key: 'citas', label: 'Agenda de citas', short: 'Agenda', icon: 'calendar-days', href: 'cliente/citas.html' },
+        { key: 'contactos', label: 'Contactos y Leads', short: 'Contactos', icon: 'users', href: 'cliente/contactos.html' },
       ] },
       // Automatizaciones se quitó del menú (la página sigue existiendo, sin enlace)
       { group: 'Conocimiento y Canales', items: [
-        { key: 'conocimiento', label: 'Base de conocimiento', icon: 'book-open', href: 'cliente/conocimiento.html' },
+        { key: 'conocimiento', label: 'Base de conocimiento', short: 'Conocimiento', icon: 'book-open', href: 'cliente/conocimiento.html' },
         { key: 'canales', label: 'Canales', icon: 'plug', href: 'cliente/canales.html' },
       ] },
       { group: 'Analítica y Cuenta', items: [
-        { key: 'estadisticas', label: 'Estadísticas y Consumo', icon: 'bar-chart-3', href: 'cliente/estadisticas.html' },
-        { key: 'facturacion', label: 'Plan y Suscripción', icon: 'credit-card', href: 'cliente/facturacion.html' },
+        { key: 'estadisticas', label: 'Estadísticas y Consumo', short: 'Estadísticas', icon: 'bar-chart-3', href: 'cliente/estadisticas.html' },
+        { key: 'facturacion', label: 'Plan y Suscripción', short: 'Plan', icon: 'credit-card', href: 'cliente/facturacion.html' },
         { key: 'configuracion', label: 'Configuración', icon: 'settings', href: 'cliente/configuracion.html' },
       ] },
     ],
     admin: [
       { group: 'Plataforma', items: [
-        { key: 'dashboard', label: 'Dashboard general', icon: 'layout-dashboard', href: 'admin/dashboard.html' },
+        { key: 'dashboard', label: 'Dashboard general', short: 'Dashboard', icon: 'layout-dashboard', href: 'admin/dashboard.html' },
         { key: 'clientes', label: 'Clientes', icon: 'building-2', href: 'admin/clientes.html', badge: 'orgs', also: ['empresa'] },
         { key: 'agentes', label: 'Agentes', icon: 'bot', href: 'admin/agentes.html' },
-        { key: 'canales', label: 'Canales e integraciones', icon: 'plug', href: 'admin/canales.html' },
+        { key: 'canales', label: 'Canales e integraciones', short: 'Canales', icon: 'plug', href: 'admin/canales.html' },
       ] },
       { group: 'Negocio', items: [
         { key: 'planes', label: 'Planes', icon: 'layers', href: 'admin/planes.html' },
@@ -40,87 +41,165 @@
       ] },
       { group: 'Economía IA', items: [
         { key: 'consumo', label: 'Consumo de IA', icon: 'cpu', href: 'admin/consumo.html' },
-        { key: 'costos', label: 'Costos y márgenes', icon: 'trending-up', href: 'admin/costos.html' },
+        { key: 'costos', label: 'Costos y márgenes', short: 'Costos', icon: 'trending-up', href: 'admin/costos.html' },
       ] },
       { group: 'Operaciones', items: [
         { key: 'modo-soporte', label: 'Modo soporte', icon: 'eye', action: 'support' },
-        { key: 'soporte', label: 'Soporte y tickets', icon: 'life-buoy', href: 'admin/soporte.html', badge: 'tickets', badgeTone: 'warning' },
-        { key: 'equipo', label: 'Equipo administrativo', icon: 'shield-check', href: 'admin/equipo.html' },
+        { key: 'soporte', label: 'Soporte y tickets', short: 'Tickets', icon: 'life-buoy', href: 'admin/soporte.html', badge: 'tickets', badgeTone: 'warning' },
+        { key: 'equipo', label: 'Equipo administrativo', short: 'Equipo', icon: 'shield-check', href: 'admin/equipo.html' },
         { key: 'auditoria', label: 'Auditoría', icon: 'lock', href: 'admin/auditoria.html' },
-        { key: 'configuracion', label: 'Configuración global', icon: 'settings', href: 'admin/configuracion.html' },
+        { key: 'configuracion', label: 'Configuración global', short: 'Configuración', icon: 'settings', href: 'admin/configuracion.html' },
       ] },
     ],
   };
 
   const linkBase = 'flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded transition-colors duration-state-change';
+  const topBase = 'inline-flex items-center gap-gutter-sm h-9 px-gutter-sm 2xl:px-gutter-md rounded whitespace-nowrap shrink-0 transition-colors duration-state-change';
   const linkOn = 'bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container';
   const linkOff = 'text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle';
+  const iconBtn = 'items-center justify-center w-9 h-9 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0';
 
+  const isOn = (it, page) => it.key === page || (it.also || []).includes(page);
+  const navGroups = (panel) => NAV[panel]
+    .map((g) => ({ group: g.group, items: g.items.filter((it) => V.session.can(it.key, panel)) }))
+    .filter((g) => g.items.length);
+  const navBadge = (it) => (it.badge ? `<span data-nav-badge="${it.badge}" hidden class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full ${it.badgeTone === 'warning' ? 'bg-warning-soft text-light-on-surface' : 'bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface'} tabular-nums"></span>` : '');
+
+  /** Menú vertical por grupos (panel lateral que se abre en móvil) */
   function navHTML(panel, page) {
-    return NAV[panel].map((g) => {
-      const items = g.items.filter((it) => V.session.can(it.key, panel));
-      if (!items.length) return '';
-      return `<div class="flex flex-col gap-gutter-xs">
+    return navGroups(panel).map((g) => `<div class="flex flex-col gap-gutter-xs">
         <span class="px-gutter-md font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">${esc(g.group)}</span>
-        ${items.map((it) => {
-          const on = it.key === page || (it.also || []).includes(page);
-          if (it.action) {
-            return `<button type="button" data-nav-action="${esc(it.action)}" class="${linkBase} w-full text-left ${linkOff}">
-              <span class="flex items-center gap-gutter-md min-w-0"><i data-lucide="${it.icon}" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i><span class="font-label text-label-lg truncate">${esc(it.label)}</span></span></button>`;
-          }
-          return `<a href="${V.url(it.href)}" ${on ? 'aria-current="page"' : ''} class="${linkBase} justify-between ${on ? linkOn : linkOff}">
-            <span class="flex items-center gap-gutter-md min-w-0"><i data-lucide="${it.icon}" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i><span class="font-label text-label-lg truncate">${esc(it.label)}</span></span>
-            ${it.badge ? `<span data-nav-badge="${it.badge}" hidden class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full ${it.badgeTone === 'warning' ? 'bg-warning-soft text-light-on-surface' : 'bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface'} tabular-nums"></span>` : ''}
-          </a>`;
-        }).join('')}</div>`;
-    }).join('');
+        ${g.items.map((it) => {
+          const label = `<span class="flex items-center gap-gutter-md min-w-0"><i data-lucide="${it.icon}" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i><span class="font-label text-label-lg truncate">${esc(it.label)}</span></span>`;
+          if (it.action) return `<button type="button" data-nav-action="${esc(it.action)}" class="${linkBase} w-full text-left ${linkOff}">${label}</button>`;
+          const on = isOn(it, page);
+          return `<a href="${V.url(it.href)}" ${on ? 'aria-current="page"' : ''} class="${linkBase} justify-between ${on ? linkOn : linkOff}">${label}${navBadge(it)}</a>`;
+        }).join('')}</div>`).join('');
+  }
+
+  /** Menú horizontal de la barra superior. Lo que no cabe a lo ancho pasa a «Más» (fitNav). */
+  function topNavHTML(panel, page) {
+    const sep = '<span data-nav-sep aria-hidden="true" class="flex justify-center w-[9px] shrink-0"><span class="w-px h-5 bg-light-outline dark:bg-dark-outline"></span></span>';
+    return navGroups(panel).map((g) => g.items.map((it) => {
+      const label = `<i data-lucide="${it.icon}" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i><span class="font-label text-label-lg">${esc(it.short || it.label)}</span>`;
+      const tip = it.short ? `title="${esc(it.label)}"` : '';
+      if (it.action) return `<button type="button" data-nav-item data-nav-action="${esc(it.action)}" ${tip} class="${topBase} ${linkOff}">${label}</button>`;
+      const on = isOn(it, page);
+      return `<a data-nav-item href="${V.url(it.href)}" ${tip} ${on ? 'aria-current="page"' : ''} class="${topBase} ${on ? linkOn : linkOff}">${label}${navBadge(it)}</a>`;
+    }).join('')).join(sep)
+      + `<button type="button" id="nav-more" hidden aria-haspopup="menu" class="${topBase} ${linkOff}"><span class="font-label text-label-lg">Más</span><span data-more-dot hidden class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span><i data-lucide="chevron-down" class="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true"></i></button>`;
+  }
+
+  /** Muestra en la barra las secciones que caben y guarda el resto en «Más» */
+  function fitNav() {
+    const nav = U.$('#app-nav');
+    if (!nav || !nav.clientWidth) return; // en móvil la barra horizontal no se ve
+    const more = U.$('#nav-more');
+    const cells = [...nav.children].filter((el) => el !== more);
+    cells.forEach((el) => { el.hidden = false; });
+    more.hidden = false;
+    const gap = parseFloat(getComputedStyle(nav).columnGap) || 0;
+    const width = (el) => el.getBoundingClientRect().width + gap;
+    const widths = cells.map(width);
+    let cut = cells.length;
+    if (widths.reduce((a, b) => a + b, 0) - gap > nav.clientWidth) {
+      const room = nav.clientWidth - width(more);
+      let used = 0; cut = 0;
+      while (cut < cells.length && used + widths[cut] <= room) { used += widths[cut]; cut += 1; }
+      while (cut > 0 && cells[cut - 1].hasAttribute('data-nav-sep')) cut -= 1; // sin separador suelto al final
+    }
+    const rest = cells.slice(cut);
+    rest.forEach((el) => { el.hidden = true; });
+    more.hidden = !rest.length;
+    const active = rest.some((el) => el.getAttribute('aria-current') === 'page');
+    more.className = `${topBase} ${active ? linkOn : linkOff}`;
+    more.querySelector('[data-more-dot]').hidden = !rest.some((el) => el.querySelector('[data-nav-badge]:not([hidden])'));
+  }
+
+  function showMoreMenu(anchor) {
+    const el = popover(anchor, '<div class="p-gutter-sm flex flex-col gap-gutter-xs"></div>', { width: 250, align: 'right' });
+    U.$$('#app-nav > [data-nav-item][hidden]').forEach((src) => {
+      const it = src.cloneNode(true);
+      it.hidden = false;
+      it.className = `${linkBase} w-full text-left ${src.getAttribute('aria-current') === 'page' ? linkOn : linkOff}`;
+      const b = it.querySelector('[data-nav-badge]'); if (b) b.classList.add('ml-auto');
+      el.firstElementChild.appendChild(it);
+    });
+  }
+
+  /** La barra se reajusta sola al cambiar el ancho, la fuente, el idioma o los contadores */
+  function watchNav() {
+    const nav = U.$('#app-nav');
+    let queued = false;
+    const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; fitNav(); }); };
+    const ro = new ResizeObserver(later);
+    ro.observe(nav);
+    [...nav.children].forEach((el) => ro.observe(el));
+    fitNav();
   }
 
   function shellHTML(panel, page, s, org) {
     const isAdmin = panel === 'admin';
-    const brandIcon = isAdmin ? 'shield-check' : 'sparkles';
-    const brandBg = isAdmin ? 'bg-azul-noche dark:bg-dark-primary' : 'bg-light-primary dark:bg-dark-primary';
-    const bell = (id) => `<button id="${id}" type="button" data-notif-toggle aria-label="Notificaciones" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+    const home = V.url(isAdmin ? 'admin/dashboard.html' : 'cliente/dashboard.html');
+    const muted = 'text-light-on-surface-muted dark:text-dark-on-surface-muted';
+    const strong = 'text-light-on-surface dark:text-dark-on-surface';
+    const logo = `<div class="w-8 h-8 rounded ${isAdmin ? 'bg-azul-noche dark:bg-dark-primary' : 'bg-light-primary dark:bg-dark-primary'} flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0"><i data-lucide="${isAdmin ? 'shield-check' : 'sparkles'}" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></div>`;
+    const brand = `${logo}
+            <div class="flex flex-col min-w-0"><span class="font-headline text-title-sm ${strong} leading-tight">Vestra AI</span>
+              <span class="font-mono text-mono-sm whitespace-nowrap ${isAdmin ? 'text-light-primary dark:text-dark-primary' : muted}">v${esc(V.config.version)} · ${isAdmin ? 'Master Admin' : 'Client'}</span></div>`;
+    const bell = `<button type="button" data-notif-toggle aria-label="Notificaciones" class="relative inline-flex ${iconBtn}">
         <i data-lucide="bell" class="w-4 h-4 stroke-[1.75]"></i><span data-notif-dot hidden class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-light-primary dark:bg-dark-primary text-white font-mono text-[10px] leading-[18px] text-center"></span></button>`;
-    const workspace = isAdmin
-      ? `<div class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-secondary dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline">
-          <div class="flex flex-col min-w-0"><span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">Consola Maestra</span><span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">Entorno global · Datos reales</span></div>
-          <span class="w-2 h-2 rounded-full bg-verde-estado shrink-0" title="Conectado a la base de datos (Supabase)" aria-hidden="true"></span></div>`
-      : `<button type="button" id="workspace-btn" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-secondary dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change text-left">
-          <div class="flex flex-col min-w-0"><span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate" data-org-name>${esc(org ? org.name : '')}</span><span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate" data-org-plan>${esc(org ? `Plan ${org.metrics.plan.name}` : '')}</span></div>
-          <i data-lucide="chevrons-up-down" class="w-4 h-4 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0 stroke-[1.75]" aria-hidden="true"></i></button>`;
+    const theme = (cls) => `<button type="button" data-theme-toggle aria-label="Cambiar modo claro u oscuro" class="${cls} ${iconBtn}">
+          <i data-lucide="${document.documentElement.classList.contains('dark') ? 'sun' : 'moon'}" class="w-4 h-4 stroke-[1.75]"></i></button>`;
+    const user = (cls) => `<button type="button" data-user-menu class="${cls} items-center gap-gutter-md min-w-0 text-left rounded hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle p-1 -m-1 transition-colors duration-state-change" aria-haspopup="menu">
+          ${UI().avatar(s.name, { dark: isAdmin })}
+          <div class="flex flex-col min-w-0"><span data-user-name class="font-label text-label-sm ${strong} truncate">${esc(s.name)}</span><span data-user-title class="font-body text-body-sm ${muted} truncate">${esc(s.title || V.session.ROLES[s.role].label)}</span></div>
+        </button>`;
+    // Espacio de trabajo: en una línea en la barra superior, en dos en el menú móvil
+    const wsBox = 'items-center gap-gutter-sm rounded bg-light-surface-secondary dark:bg-dark-surface-subtle border border-light-outline dark:border-dark-outline';
+    const wsHover = 'hover:border-light-outline-strong dark:hover:border-dark-outline-strong transition-colors duration-state-change text-left';
+    const wsText = isAdmin
+      ? `<span class="font-label text-label-sm ${strong} truncate">Consola Maestra</span><span class="font-body text-body-sm ${muted} truncate">Entorno global · Datos reales</span>`
+      : `<span class="font-label text-label-sm ${strong} truncate" data-org-name>${esc(org ? org.name : '')}</span><span class="font-body text-body-sm ${muted} truncate" data-org-plan>${esc(org ? `Plan ${org.metrics.plan.name}` : '')}</span>`;
+    const wsEnd = isAdmin
+      ? '<span class="w-2 h-2 rounded-full bg-verde-estado shrink-0" title="Conectado a la base de datos (Supabase)" aria-hidden="true"></span>'
+      : `<i data-lucide="chevrons-up-down" class="w-4 h-4 ${muted} shrink-0 stroke-[1.75]" aria-hidden="true"></i>`;
+    const workspace = (box, text) => {
+      const inner = `<div class="flex min-w-0 ${text}">${wsText}</div>${wsEnd}`;
+      return isAdmin ? `<div class="${box} ${wsBox}">${inner}</div>` : `<button type="button" data-workspace class="${box} ${wsBox} ${wsHover}">${inner}</button>`;
+    };
     return `
-    <header id="mobile-topbar" class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline sticky top-0 z-30">
-      <a href="${V.url(isAdmin ? 'admin/dashboard.html' : 'cliente/dashboard.html')}" class="flex items-center gap-gutter-sm">
-        <div class="w-8 h-8 rounded ${brandBg} flex items-center justify-center text-light-on-primary dark:text-dark-on-primary"><i data-lucide="${brandIcon}" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></div>
-        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">${isAdmin ? 'Vestra Admin' : 'Vestra AI'}</span>
-      </a>
-      <div class="flex items-center gap-gutter-sm">${bell('notif-btn-mobile')}
-        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-controls="app-sidebar" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface"><i data-lucide="menu" class="w-4 h-4 stroke-[1.75]"></i></button>
+    <header id="app-topbar" class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
+      <div class="flex items-center justify-between gap-gutter-base px-gutter-base lg:px-gutter-xl py-gutter-md lg:py-0 lg:h-14">
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <a href="${home}" class="lg:hidden flex items-center gap-gutter-sm">${logo}<span class="font-headline text-headline-md ${strong}">${isAdmin ? 'Vestra Admin' : 'Vestra AI'}</span></a>
+          <a href="${home}" class="hidden lg:flex items-center gap-gutter-sm shrink-0">${brand}</a>
+          ${workspace('hidden lg:flex h-9 px-gutter-md min-w-0 max-w-[420px]', 'items-center gap-gutter-sm')}
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          ${bell}
+          ${theme('hidden lg:inline-flex')}
+          ${user('hidden lg:flex max-w-[240px] lg:ml-gutter-sm')}
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-controls="app-drawer" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface ${strong}"><i data-lucide="menu" class="w-4 h-4 stroke-[1.75]"></i></button>
+        </div>
+      </div>
+      <div class="hidden lg:block px-gutter-xl pb-gutter-sm">
+        <nav id="app-nav" aria-label="${isAdmin ? 'Navegación maestra' : 'Navegación principal'}" class="flex items-center gap-gutter-xs">${topNavHTML(panel, page)}</nav>
       </div>
     </header>
-    <div id="sidebar-backdrop" hidden class="v-backdrop lg:hidden fixed inset-0 z-40 bg-azul-noche/40"></div>
-    <aside id="app-sidebar" class="hidden lg:flex flex-col w-sidebar shrink-0 h-screen lg:sticky top-0 overflow-y-auto v-scroll bg-light-surface dark:bg-dark-surface border-r border-light-outline dark:border-dark-outline justify-between">
+    <div id="drawer-backdrop" hidden class="v-backdrop lg:hidden fixed inset-0 z-40 bg-azul-noche/40"></div>
+    <aside id="app-drawer" hidden class="v-drawer lg:hidden fixed inset-y-0 left-0 z-50 flex flex-col justify-between w-sidebar overflow-y-auto v-scroll bg-light-surface dark:bg-dark-surface border-r border-light-outline dark:border-dark-outline shadow-[0_8px_24px_rgba(17,24,39,0.12)]">
       <div class="flex flex-col">
         <div class="px-gutter-lg py-gutter-lg border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm min-w-0">
-            <div class="w-8 h-8 rounded ${brandBg} flex items-center justify-center text-light-on-primary dark:text-dark-on-primary shrink-0"><i data-lucide="${brandIcon}" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></div>
-            <div class="flex flex-col min-w-0"><span class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface leading-tight">Vestra AI</span>
-              <span class="font-mono text-mono-sm whitespace-nowrap ${isAdmin ? 'text-light-primary dark:text-dark-primary' : 'text-light-on-surface-muted dark:text-dark-on-surface-muted'}">v${esc(V.config.version)} · ${isAdmin ? 'Master Admin' : 'Client'}</span></div>
-          </div>
-          <button type="button" id="sidebar-close" aria-label="Cerrar menú" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-muted"><i data-lucide="x" class="w-4 h-4 stroke-[1.75]"></i></button>
+          <div class="flex items-center gap-gutter-sm min-w-0">${brand}</div>
+          <button type="button" id="drawer-close" aria-label="Cerrar menú" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-muted"><i data-lucide="x" class="w-4 h-4 stroke-[1.75]"></i></button>
         </div>
-        <div class="px-gutter-base pt-gutter-base pb-gutter-sm">${workspace}</div>
+        <div class="px-gutter-base pt-gutter-base pb-gutter-sm">${workspace('flex w-full justify-between px-gutter-md py-gutter-sm', 'flex-col')}</div>
         <nav aria-label="${isAdmin ? 'Navegación maestra' : 'Navegación principal'}" class="px-gutter-base py-gutter-sm flex flex-col gap-gutter-lg">${navHTML(panel, page)}</nav>
       </div>
       <div class="p-gutter-base border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm">
-        <button type="button" id="user-menu-btn" class="flex items-center gap-gutter-md min-w-0 text-left rounded hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle p-1 -m-1 transition-colors duration-state-change" aria-haspopup="menu">
-          ${UI().avatar(s.name, { dark: isAdmin })}
-          <div class="flex flex-col min-w-0"><span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">${esc(s.name)}</span><span class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">${esc(s.title || V.session.ROLES[s.role].label)}</span></div>
-        </button>
-        <div class="flex items-center gap-gutter-xs shrink-0"><div class="hidden lg:block">${bell('notif-btn').replace('w-9 h-9', 'w-8 h-8')}</div>
-        <button id="theme-toggle" type="button" aria-label="Cambiar modo claro u oscuro" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change shrink-0">
-          <i data-lucide="${document.documentElement.classList.contains('dark') ? 'sun' : 'moon'}" class="w-4 h-4 stroke-[1.75]"></i></button></div>
+        ${user('flex')}
+        ${theme('inline-flex')}
       </div>
     </aside>`;
   }
@@ -191,7 +270,7 @@
         <label class="w-full flex items-center gap-gutter-md px-gutter-base py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><i data-lucide="languages" class="w-4 h-4 stroke-[1.75] shrink-0"></i><span class="sr-only">Idioma</span>
           ${V.i18n ? V.i18n.selectHTML('flex-1 min-w-0 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-sm py-1 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary') : ''}</label>
         ${item('data-logout', 'log-out', 'Cerrar sesión', 'text-error')}
-      </div>`, { width: 260 });
+      </div>`, { width: 260, align: anchor.closest('#app-topbar') ? 'right' : 'left' });
     if (V.i18n) V.i18n.bind(el);
     U.$$('[data-go]', el).forEach((b) => b.addEventListener('click', () => { location.href = V.url(b.dataset.go); }));
     el.querySelector('[data-profile]').addEventListener('click', () => { closePopover(); editProfile(); });
@@ -214,13 +293,9 @@
       onSubmit: (v) => V.services.auth.updateProfile({ name: v.name, title: v.title }),
     });
     if (!r) return;
-    const btn = U.$('#user-menu-btn');
-    if (btn) {
-      const now = V.session.get();
-      const spans = btn.querySelectorAll('span');
-      if (spans[0]) spans[0].textContent = now.name;
-      if (spans[1]) spans[1].textContent = now.title || V.session.ROLES[now.role].label;
-    }
+    const now = V.session.get();
+    U.$$('[data-user-name]').forEach((el) => { el.textContent = now.name; });
+    U.$$('[data-user-title]').forEach((el) => { el.textContent = now.title || V.session.ROLES[now.role].label; });
     UI().toast('Perfil actualizado.');
   }
 
@@ -276,6 +351,7 @@
       } else if (V.session.can('conversaciones')) {
         set('conversations', (await V.services.conversations.list()).filter((c) => c.status === 'handoff' || c.unread).length);
       }
+      fitNav();
     } catch (e) { console.warn(e); }
   }
 
@@ -283,20 +359,18 @@
   function setTheme(dark) {
     document.documentElement.classList.toggle('dark', dark);
     localStorage.setItem('vestra:theme', dark ? 'dark' : 'light');
-    U.$$('#theme-toggle').forEach((b) => { b.innerHTML = `<i data-lucide="${dark ? 'sun' : 'moon'}" class="w-4 h-4 stroke-[1.75]"></i>`; });
+    U.$$('[data-theme-toggle]').forEach((b) => { b.innerHTML = `<i data-lucide="${dark ? 'sun' : 'moon'}" class="w-4 h-4 stroke-[1.75]"></i>`; });
     UI().icons();
     V.emit('theme:changed', dark);
   }
 
   /* ---------------- Menú móvil ---------------- */
   function setDrawer(open) {
-    const sb = U.$('#app-sidebar'); const bd = U.$('#sidebar-backdrop'); const btn = U.$('#mobile-menu-btn');
-    if (!sb) return;
-    sb.classList.toggle('hidden', !open);
-    ['flex', 'fixed', 'inset-y-0', 'left-0', 'z-50', 'v-drawer', 'shadow-[0_8px_24px_rgba(17,24,39,0.12)]'].forEach((c) => sb.classList.toggle(c, open));
-    if (!open) sb.classList.add('lg:flex');
-    bd.hidden = !open;
-    if (btn) btn.setAttribute('aria-expanded', String(open));
+    const drawer = U.$('#app-drawer');
+    if (!drawer) return;
+    drawer.hidden = !open;
+    U.$('#drawer-backdrop').hidden = !open;
+    U.$('#mobile-menu-btn').setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('overflow-hidden', open);
   }
 
@@ -330,16 +404,22 @@
     if (panel === 'cliente' && org && org.status === 'trial' && org.trial_ends_at) trialNotice(main, page, org, s);
 
     // Eventos del shell
-    U.$('#theme-toggle').addEventListener('click', () => setTheme(!document.documentElement.classList.contains('dark')));
+    U.$$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => setTheme(!document.documentElement.classList.contains('dark'))));
     U.$('#mobile-menu-btn').addEventListener('click', () => setDrawer(true));
-    U.$('#sidebar-close').addEventListener('click', () => setDrawer(false));
-    U.$('#sidebar-backdrop').addEventListener('click', () => setDrawer(false));
-    window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && !U.$('#sidebar-backdrop').hidden) setDrawer(false); });
+    U.$('#drawer-close').addEventListener('click', () => setDrawer(false));
+    U.$('#drawer-backdrop').addEventListener('click', () => setDrawer(false));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && !U.$('#app-drawer').hidden) setDrawer(false); });
     U.$$('[data-notif-toggle]').forEach((b) => b.addEventListener('click', () => (openPopover ? closePopover() : showNotifications(b))));
-    U.$('#user-menu-btn').addEventListener('click', (e) => (openPopover ? closePopover() : showUserMenu(e.currentTarget, panel)));
-    const ws = U.$('#workspace-btn'); if (ws) ws.addEventListener('click', () => (openPopover ? closePopover() : showWorkspaceMenu(ws)));
+    U.$$('[data-user-menu]').forEach((b) => b.addEventListener('click', () => (openPopover ? closePopover() : showUserMenu(b, panel))));
+    U.$$('[data-workspace]').forEach((b) => b.addEventListener('click', () => (openPopover ? closePopover() : showWorkspaceMenu(b))));
+    const more = U.$('#nav-more');
+    more.addEventListener('click', () => (openPopover ? closePopover() : showMoreMenu(more)));
 
-    U.$$('[data-nav-action="support"]').forEach((b) => b.addEventListener('click', () => { setDrawer(false); adminActions.pickSupport(); }));
+    // Delegado: el botón también puede estar dentro del menú «Más»
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-nav-action="support"]')) return;
+      closePopover(); setDrawer(false); adminActions.pickSupport();
+    });
 
     // Navegación declarativa: <button data-href="cliente/agente.html">
     document.addEventListener('click', (e) => {
@@ -351,8 +431,9 @@
 
     V.on('data:changed', U.debounce(refreshBadges, 100));
     V.on('data:changed', (t) => { if (t === 'organizations' && org) V.services.organization.current().then((o) => { U.$$('[data-org-name]').forEach((e) => { e.textContent = o.name; }); U.$$('[data-org-plan]').forEach((e) => { e.textContent = `Plan ${o.metrics.plan.name}`; }); }); });
-    refreshBadges();
     UI().icons();
+    watchNav();
+    refreshBadges();
     return s;
   }
 

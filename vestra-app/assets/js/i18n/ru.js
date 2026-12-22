@@ -1610,5 +1610,12 @@ Vestra.i18n.add('ru',
     "Elige un rol.": "Выберите роль.",
     "Privacidad": "Конфиденциальность",
     "Condiciones": "Условия",
-    "Eliminación de datos": "Удаление данных"
+    "Eliminación de datos": "Удаление данных",
+    "Contactos": "Контакты",
+    "Conocimiento": "Знания",
+    "Estadísticas": "Статистика",
+    "Costos": "Затраты",
+    "Tickets": "Тикеты",
+    "Más": "Ещё",
+    "Plan y Suscripción": "Тариф и подписка"
   });
