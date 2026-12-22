@@ -34,7 +34,7 @@
     ai: {
       name: 'Proveedores de IA', icon: 'cpu',
       description: 'Modelos de lenguaje para los agentes y embeddings para la base de conocimiento.',
-      needs: ['OPENAI_API_KEY (servidor)', 'Modelo por defecto'],
+      needs: ['AGENTE_KEY (servidor)', 'Modelo por defecto'],
     },
   };
 

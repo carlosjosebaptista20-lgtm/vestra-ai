@@ -7,7 +7,7 @@
 //    y enviar los mensajes del operador por el canal de la conversación (wa_send).
 // - El chat de prueba exige un usuario autenticado (JWT de Supabase Auth).
 // - Lee y escribe CON LOS PERMISOS DEL USUARIO (RLS): solo datos de su organización.
-// - Claves solo en secretos del servidor (OPENAI_API_KEY). Nunca llegan al navegador.
+// - Claves solo en secretos del servidor (AGENTE_KEY, o OPENAI_API_KEY). Nunca llegan al navegador.
 // - Si el agente tiene las herramientas activas, consulta disponibilidad, crea/busca/cancela citas
 //   (tabla appointments) y registra clientes (tabla contacts) DE VERDAD en la base de datos de Vestra.
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -35,7 +35,11 @@ function secret(...names: string[]): string | undefined {
   return undefined;
 }
 
-type Msg = { role: 'user' | 'assistant'; content: string; image?: string };
+// Clave de OpenAI: la vigente está en el secreto AGENTE_KEY (2026-12-22); OPENAI_API_KEY queda como respaldo.
+// Para cambiarla, edita AGENTE_KEY en Supabase → Edge Functions → Secrets.
+const openaiKey = () => [secret('AGENTE_KEY'), secret('OPENAI_API_KEY')].find((k) => k?.startsWith('sk-'));
+
+type Msg ={ role: 'user' | 'assistant'; content: string; image?: string };
 const MAX_IMAGE_CHARS = 3_000_000; // ~2,2 MB por imagen (el navegador las reduce antes de enviarlas)
 const MAX_IMAGES = 3;              // solo las imágenes más recientes viajan al modelo
 const MAX_AUDIO_CHARS = 8_000_000; // ~6 MB de audio en base64
@@ -365,8 +369,8 @@ Deno.serve(async (req) => {
     return new Response('ok', { status: 200 });
   }
 
-  const key = secret('OPENAI_API_KEY');
-  if (!key) return json({ error: 'Falta la clave de OpenAI en el servidor (secreto OPENAI_API_KEY).', code: 'no_ai_key' }, 503);
+  const key = openaiKey();
+  if (!key) return json({ error: 'Falta la clave de OpenAI en el servidor (secreto AGENTE_KEY).', code: 'no_ai_key' }, 503);
 
   const authHeader = req.headers.get('Authorization') || '';
   const anon = Deno.env.get('SUPABASE_ANON_KEY') || req.headers.get('apikey') || '';
@@ -769,7 +773,7 @@ async function ingest(admin: any, channel: any, mid: string, who: Who, read: (to
   const { data: org } = await admin.from('organizations').select('id, name, status').eq('id', orgId).maybeSingle();
   if (!org) return;
   const { data: usable } = await admin.rpc('org_is_usable', { p_org: orgId });
-  const key = secret('OPENAI_API_KEY');
+  const key = openaiKey();
 
   const content = await read(token, key);
   const shown = (content.text || (content.image ? '[Imagen]' : '')).slice(0, 4000) || '[Mensaje vacío]';
