@@ -337,6 +337,8 @@ Vestra.page(async () => {
   // Vista previa de WhatsApp: muestra el saludo configurado. Las respuestas de prueba requieren el proveedor de IA.
   const bubble = (text, mine, extra = '') => `<div class="flex ${mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] px-gutter-md py-gutter-sm rounded-lg ${mine ? 'bg-light-primary text-light-on-primary rounded-br-sm' : `bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline ${C.text} rounded-bl-sm`} font-body text-body-sm whitespace-pre-wrap">${esc(text)}${extra}</div></div>`;
   const sandbox = [];
+  // Altura máxima con scroll propio: en charlas largas la caja de escribir sigue a la vista
+  $('#sandbox-messages').classList.add('max-h-[46vh]', 'overflow-y-auto', 'v-scroll');
   function renderPreview() {
     $('#preview-agent-name').textContent = els.name.value.trim() || 'Nuevo agente';
     const ch = channels.find((c) => c.id === els.channel.value);
