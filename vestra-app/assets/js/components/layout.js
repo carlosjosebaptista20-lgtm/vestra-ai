@@ -35,6 +35,7 @@
         { key: 'canales', label: 'Canales e integraciones', short: 'Canales', icon: 'plug', href: 'admin/canales.html' },
       ] },
       { group: 'Negocio', items: [
+        { key: 'prospectos', label: 'Buscar clientes', icon: 'map-pin', href: 'admin/prospectos.html' },
         { key: 'planes', label: 'Planes', icon: 'layers', href: 'admin/planes.html' },
         { key: 'suscripciones', label: 'Suscripciones', icon: 'repeat', href: 'admin/suscripciones.html' },
         { key: 'pagos', label: 'Pagos', icon: 'receipt', href: 'admin/pagos.html', badge: 'payments' },

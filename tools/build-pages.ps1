@@ -130,9 +130,12 @@ $SCRIPTS = @(
   'services/automations.js', 'services/subscriptions.js', 'services/analytics.js', 'services/notifications.js', 'services/admin.js',
   'components/ui.js', 'components/table.js', 'components/chart.js', 'components/layout.js'
 )
+# Servicios que solo usa una página (clave = data-page)
+$EXTRA_SCRIPTS = @{ 'prospectos' = @('services/leads.js') }
 function Wrap([string]$title, [string]$panel, [string]$page, [string]$main, [string]$pageJs) {
   $r = '../'
-  $scripts = ($SCRIPTS | ForEach-Object { "  <script src=`"${r}assets/js/$_`"></script>" }) -join "`n"
+  $list = if ($EXTRA_SCRIPTS.ContainsKey($page)) { $SCRIPTS + $EXTRA_SCRIPTS[$page] } else { $SCRIPTS }
+  $scripts = ($list | ForEach-Object { "  <script src=`"${r}assets/js/$_`"></script>" }) -join "`n"
   return @"
 <!DOCTYPE html>
 <html lang="es">
@@ -475,5 +478,16 @@ $m = (PageHeader 'Master Admin' 'Configuración global' 'Configuración global' 
   "        <section class=`"grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start`"><form id=`"settings-form`" novalidate class=`"lg:col-span-2 $CARD p-gutter-lg flex flex-col gap-gutter-lg`"></form><aside id=`"settings-side`" class=`"flex flex-col gap-gutter-lg`"></aside></section>`n" +
   "        <section aria-label=`"Integraciones`" class=`"flex flex-col gap-gutter-base`"><h2 class=`"$H2`">Integraciones</h2><div id=`"integrations`" class=`"grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch`"></div></section>"
 Save 'admin\configuracion.html' 'Configuración global' 'admin' 'configuracion' (NewMain $m) 'admin/configuracion.js'
+
+$SEL = 'max-w-full rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-gutter-md py-1.5 pr-8 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface'
+$m = (PageHeader 'Master Admin' 'Buscar clientes' 'Buscar clientes' 'Encuentra negocios en Google Maps, mira quién tiene página web y quién no, y decide a quién ofrecerle Vestra. Todo queda guardado en tu base de datos.' ((Btn 'export-leads' 'download' 'Exportar CSV' $false) + (Btn 'new-search-btn' 'search' 'Nueva búsqueda'))) + "`n" +
+  "        <p id=`"apify-usage`" hidden class=`"$MUTED`"></p>`n        <section id=`"setup`" hidden aria-label=`"Conexión con Apify`"></section>`n        <section id=`"activity`" hidden aria-live=`"polite`" class=`"flex flex-col gap-gutter-base`"></section>`n" +
+  (Kpis 'Indicadores de posibles clientes') + "`n" +
+  "        <section id=`"breakdown`" hidden aria-label=`"Resumen de negocios`" class=`"grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch`"></section>`n" +
+  "        <section id=`"lead-toolbar`" class=`"scroll-mt-24 flex flex-col gap-gutter-md`"><div class=`"flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-base`">$(SearchBox 'lead-search' 'Buscar negocio, zona o teléfono...')<div id=`"potential-filters`" class=`"$PILLS`"></div></div>" +
+  "<div class=`"flex flex-wrap items-center gap-gutter-sm`"><select id=`"web-filter`" aria-label=`"Filtrar por página web`" class=`"$SEL`"></select><select id=`"stage-filter`" aria-label=`"Filtrar por etapa`" class=`"$SEL`"></select><select id=`"search-filter`" aria-label=`"Filtrar por búsqueda`" class=`"$SEL`"></select><select id=`"extra-filter`" aria-label=`"Más filtros`" class=`"$SEL`"></select></div></section>`n" +
+  (TableSection 'Posibles clientes' 'leads-tbody' @('Negocio', 'Potencial||rank', 'Valoración||rating', 'Página web', 'Teléfono', 'Zona', 'Etapa|r') '' 'Pulsa un negocio para ver el análisis, el mensaje sugerido y sus datos') + "`n" +
+  (TableSection 'Historial de búsquedas' 'searches-tbody' @('Búsqueda', 'Estado', 'Encontrados|r', 'Nuevos|r', 'Costo (USD)|r', 'Fecha', 'Acciones|r'))
+Save 'admin\prospectos.html' 'Buscar clientes' 'admin' 'prospectos' (NewMain $m) 'admin/prospectos.js'
 
 Write-Host 'Páginas generadas.'

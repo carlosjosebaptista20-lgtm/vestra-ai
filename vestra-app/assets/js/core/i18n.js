@@ -86,19 +86,31 @@
   function translateTree(root) {
     if (!root) return;
     if (root.nodeType === 3) { if (root.parentElement && !skipped(root.parentElement)) translateText(root); return; }
-    if (root.nodeType !== 1 || skipped(root)) return;
+    if (root.nodeType !== 1) return;
+    if (skipped(root)) { fieldAttrs(root); return; }
     translateAttrs(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.nodeType === 1 && skipped(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => { if (n.nodeType !== 1 || !skipped(n)) return NodeFilter.FILTER_ACCEPT; fieldAttrs(n); return NodeFilter.FILTER_REJECT; },
     });
     let n = w.nextNode();
     while (n) { if (n.nodeType === 3) translateText(n); else translateAttrs(n); n = w.nextNode(); }
   }
   function skipped(el) { return SKIP.has(el.tagName) || el.isContentEditable || (el.closest && el.closest('[data-no-i18n]')); }
 
+  // Lo que se escribe en un <textarea> no se traduce, pero su texto de ejemplo y su etiqueta sí
+  function fieldAttrs(el) { if (el.tagName === 'TEXTAREA' && !el.closest('[data-no-i18n]')) translateAttrs(el); }
+
   let observer = null; let queued = new Set(); let scheduled = false;
+  function collect(muts) {
+    muts.forEach((m) => {
+      if (m.type === 'childList') m.addedNodes.forEach((n) => queued.add(n));
+      else queued.add(m.target);
+    });
+  }
   function flush() {
     scheduled = false;
+    // Cambios hechos entre el aviso y este momento: disconnect() los descartaría y se quedarían sin traducir
+    collect(observer.takeRecords());
     const list = [...queued]; queued = new Set();
     observer.disconnect();
     list.forEach((n) => { if (n.isConnected) translateTree(n); });
@@ -113,10 +125,7 @@
     translateTree(document.body);
     document.title = t(document.title);
     observer = new MutationObserver((muts) => {
-      muts.forEach((m) => {
-        if (m.type === 'childList') m.addedNodes.forEach((n) => queued.add(n));
-        else queued.add(m.target);
-      });
+      collect(muts);
       if (!scheduled) { scheduled = true; queueMicrotask(flush); }
     });
     observe();

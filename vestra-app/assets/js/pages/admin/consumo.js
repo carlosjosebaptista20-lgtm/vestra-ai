@@ -65,7 +65,7 @@ Vestra.page(async () => {
               <th class="${C.th}">Empresa</th><th class="${C.th} text-right">Llamadas</th><th class="${C.th} text-right">Tokens</th><th class="${C.th} text-right">Gasto (USD)</th><th class="${C.th} text-right">% del gasto</th>
             </tr></thead>
             <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
-              ${rows.length ? rows.map((o) => `<tr data-id="${esc(o.id)}" class="${C.tr} cursor-pointer">
+              ${rows.length ? rows.map((o) => `<tr ${o.id ? `data-id="${esc(o.id)}"` : ''} class="${C.tr} ${o.id ? 'cursor-pointer' : ''}">
                 <td class="${C.td} font-body text-body-md ${C.text}">${esc(o.name)}</td>
                 <td class="${C.td} text-right font-mono text-mono-sm ${C.muted} tabular-nums">${esc(f.num(o.calls))}</td>
                 <td class="${C.td} text-right font-mono text-mono-sm ${C.text} tabular-nums">${esc(f.compact(o.tokens))}</td>
